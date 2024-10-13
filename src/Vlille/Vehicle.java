@@ -1,5 +1,54 @@
 package Vlille;
 
 public interface Vehicle {
-
+	
+	/**
+	 * Returns true if the Vehicle is usable, false otherwise.
+	 * @return True if the Vehicle is usable, False otherwise
+	 */
+	public boolean isUsable();
+	
+	/**
+	 * apply the effect of the Vehicle being used, over a certain period of time
+	 * being used can affect the state of the Vehicle 
+	 * @param nbPeriod the number of period the Vehicle has been used
+	 */
+	public void use(int nbPeriod);
+	
+	/**
+	 * permit the actor to know dynamically what is the exact class of the Vehicle 
+	 * @param actor, the actor that need to perform an action on the vehicle
+	 */
+	public void accept(ActorOnVehicle actor);
+	
+	/**
+	 * Returns the current state of the Vehicle
+	 * @return the current state of the Vehicle
+	 */
+	public VehicleState getVehicleState();
+	
+	/**
+	 * Returns a string describing the specific characteristics or features of the Vehicle.
+	 * @return a string describing the Vehicle's specificity
+	 */
+	public String vehicleSpecificity();
+	
+	/**
+	 * Returns the current durability of the Vehicle.
+	 * @return the current durability of the Vehicle
+	 */
+	public int getDurability();
+	
+	/**
+	 * Sets the durability of the Vehicle.
+	 * @param durability the new durability of the Vehicle
+	 */
+	public void setDurability(int durability);
+	
+	/**
+	 * Returns the maximum durability the Vehicle can have when it is in perfect condition.
+	 * @return the maximum durability of the Vehicle
+	 */
+	public int getMaxDurability();
+	
 }
