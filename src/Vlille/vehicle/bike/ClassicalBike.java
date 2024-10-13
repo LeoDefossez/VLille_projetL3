@@ -9,7 +9,11 @@ public class ClassicalBike extends BikeFrame {
 	 */
 	public static final int DURABILITY_MAX = 0; //TODO
 	
-	
+	/**
+	 * constructor of ClassicalBike
+	 * Initialize the durability and max durability with the attribute ClassicalBike.DURABILITY_MAX
+	 * Initialize it's state with a functional state common between all vehicle.
+	 */
 	protected ClassicalBike() {
 		super(0);
 		// TODO Auto-generated constructor stub

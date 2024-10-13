@@ -22,7 +22,7 @@ public abstract class BikeFrame implements Bike {
 	 * Constructor of BikeFrame.
 	 * Initializes the BikeFrame with the specified maximum durability.
 	 * The current durability is set to the maximum durability
-	 * And the initialize it's state with a functional state common between all bike .
+	 * And the initialize it's state with a functional state common between all vehicle .
 	 * 
 	 * @param max_dura the maximum durability of the vehicle
 	 */
