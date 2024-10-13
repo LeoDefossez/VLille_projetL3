@@ -40,7 +40,7 @@ public abstract class BikeFrame implements Bike {
 	public void use(int nbPeriod) {
 		// TODO Auto-generated method stub
 
-	}
+	} 
 	
 	@Override
 	public VehicleState getVehicleState() {
