@@ -27,7 +27,7 @@ public abstract class BikeFrame implements Bike {
 	 * @param max_dura the maximum durability of the vehicle
 	 */
 	protected BikeFrame(int max_dura) {
-		
+		//TODO
 	}
 	
 	@Override
