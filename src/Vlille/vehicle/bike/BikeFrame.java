@@ -41,6 +41,12 @@ public abstract class BikeFrame implements Bike {
 		// TODO Auto-generated method stub
 
 	}
+	
+	@Override
+	public VehicleState getVehicleState() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 	@Override
 	public int getDurability() {
