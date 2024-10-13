@@ -12,7 +12,7 @@ public class BikeEquipment implements Bike {
 	protected Bike bike;
 	
 	/**
-	 * constructor a BikeEquipment
+	 * constructor a BikeEquipment, which is a decorator of bike
 	 * @param bike, the bike which is equipped with the BikeEquipement
 	 */
 	protected BikeEquipment(Bike bike) {
