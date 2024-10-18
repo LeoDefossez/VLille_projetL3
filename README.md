@@ -12,7 +12,7 @@
 # Journal de bord
 
 ## Semaine du 16 au 22 septembre 
-#### Debut du projet:
+#### Debut du projet
 - Lecture et compréhension du projet
 - Debut d'un diagramme UML
 - Mise en place du Git
@@ -22,12 +22,12 @@
 - Mise en place d'un pattern decorateur pour les vélos
 - Mise en place d'un pattern visitor entre les travaileurs et les vélos
 
-#### Decision sur une première découpe du projet:
+#### Decision sur une première découpe du projet
 - première étape : Vélos/Vehicules, états des Véhicules et réparateurs
 
 
 ## Semaine du 30 septembre au 6 octobre
-##### Problème sur la mise en place de certains points critique
+#### Problème sur la mise en place de certains points critique
 1. Les états des véhicules: les vehicules peuvent avoir plusieurs "casse" simultanéments, empêchant le pattern state
 2. Les emplacement de stoquage de vehicules: comme certains vélos peuvent être élécrtiques, on doit pouvoir les recharger.
 Princice qui s'appliquerai d'une manière similaire aux travailleurs
