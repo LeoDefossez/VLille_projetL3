@@ -1,0 +1,47 @@
+package Vlille;
+
+import Vlille.vehicle.bike.ClassicalBike;
+import Vlille.vehicle.bike.ElectricalBike;
+
+public interface VehicleEmplacement {
+	
+	/**
+	 * apply the action of the emplacement on the Vehicle, with a visitor pattern
+	 * @param v the vehicle to act on 
+	 * @return the number of period remaining to finish the work
+	 */
+	public int actOnVehicle(Vehicle v);
+	
+	/**
+	 * apply the action of the emplacement on the ElectricalBike
+	 * @param v the vehicle to act on 
+	 * @return the number of period remaining to finish the work
+	 */
+	public int actOnVehicle(ElectricalBike v);
+	
+	/**
+	 * apply the action of the emplacement on the ClassicalBike
+	 * @param v the vehicle to act on 
+	 * @return the number of period remaining to finish the work
+	 */
+	public int actOnVehicle(ClassicalBike v);
+	
+	/**
+	 * set the current vehicle in the emplacement
+	 * @param v the vehicle to put in the emplacement 
+	 */
+	public void setVehicle(Vehicle v);
+		
+	/**
+	 * remove and get the vehicle in the emplacement 
+	 * @return the current vehicle in the emplacement 
+	 * @throws IllegalStateException, if there is no vehicle on the emplacement
+	 */
+	public Vehicle removeVehicle() throws IllegalStateException;
+	
+	/**
+	 * get the vehicle in the emplacement, null if the emplacement is empty
+	 * @return the current vehicle in the emplacement 
+	 */
+	public Vehicle getVehicle();
+}
