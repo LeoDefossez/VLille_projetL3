@@ -9,7 +9,7 @@ public class VehicleBrokenState extends VehicleState {
 	 * Constructor of VehicleBrokenState
 	 * @param vehicle, the vehicle the state is related to
 	 */
-	protected VehicleBrokenState(Vehicle vehicle) {
+	public VehicleBrokenState(Vehicle vehicle) {
 		super(vehicle);
 		// TODO Auto-generated constructor stub
 	}
