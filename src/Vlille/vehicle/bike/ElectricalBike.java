@@ -55,17 +55,6 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 		return 0;
 	}
 
-	@Override
-	public void recharge(int battery) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void discharge(int battery) {
-		// TODO Auto-generated method stub
-
-	}
 
 	@Override
 	public int getMaxDurability() {

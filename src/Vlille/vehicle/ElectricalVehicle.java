@@ -17,19 +17,6 @@ public interface ElectricalVehicle extends Vehicle {
 	public int getMaxBattery();
 	
 	/**
-	 * Recharges the vehicle's battery, by a given number of level
-	 * @param battery, the recharges applied to the Vehicle
-	 */
-	public void recharge(int battery);
-	
-	
-	/**
-	 * Discharges the vehicle's battery, by a given number of level
-	 * @param battery, the discharges applied to the Vehicle
-	 */
-	public void discharge(int battery);
-	
-	/**
 	 * set the battery to the given number
 	 * @param battery, the discharges applied to the Vehicle
 	 */
