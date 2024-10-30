@@ -29,13 +29,14 @@ public interface VehicleEmplacement {
 	/**
 	 * set the current vehicle in the emplacement
 	 * @param v the vehicle to put in the emplacement 
+	 * @throws IllegalStateException if there is already a vehicle in the emplacement
 	 */
-	public void setVehicle(Vehicle v);
+	public void setVehicle(Vehicle v) throws IllegalStateException;
 		
 	/**
 	 * remove and get the vehicle in the emplacement 
 	 * @return the current vehicle in the emplacement 
-	 * @throws IllegalStateException, if there is no vehicle on the emplacement
+	 * @throws IllegalStateException if there is no vehicle in the emplacement
 	 */
 	public Vehicle removeVehicle() throws IllegalStateException;
 	
