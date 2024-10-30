@@ -26,7 +26,7 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	 * Initialize the battery and max battery with the attribute ElectricalBike.BATTERY_MAX
 	 * Initialize it's state with a functional state common between all vehicle and the state common with every electrical vehicles.
 	 */
-	protected ElectricalBike() {
+	public ElectricalBike() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
