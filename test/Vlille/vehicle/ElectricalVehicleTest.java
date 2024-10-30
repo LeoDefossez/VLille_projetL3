@@ -18,7 +18,19 @@ public abstract class ElectricalVehicleTest extends VehicleTest {
 	}
 	
 	protected abstract ElectricalVehicle createElectricalVehicle();
-
+	
+	@Test
+	public void testIsUsableWhenBatteryIsZero(){
+		this.electricVehicle.setBattery(0);
+		assertFalse(this.electricVehicle.isUsable());
+	}
+	
+	@Test
+	public void testIsUsableWhenBatteryIsNotZero(){
+		this.electricVehicle.setBattery(1);
+		assertTrue(this.vehicle.isUsable());
+	}
+	
 	@Test
 	public void testMaxBatteryShouldBeStricltyPositive() {
 		Boolean b = this.electricVehicle.getMaxBattery() > 0;
