@@ -45,4 +45,10 @@ public interface VehicleEmplacement {
 	 * @return the current vehicle in the emplacement 
 	 */
 	public Vehicle getVehicle();
+	
+	/**
+	 * Returns true iff the emplacement contain a vehicle
+	 * @return true iff the emplacement contain a vehicle
+	 */
+	public Boolean isUsed();
 }

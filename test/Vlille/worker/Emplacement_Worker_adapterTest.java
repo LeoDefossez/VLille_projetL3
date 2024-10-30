@@ -91,5 +91,10 @@ class MockCounterVehicleEmplacement extends AbstractEmplacement {
 	public Vehicle getVehicle() {
 		return this.v;
 	}
+
+	@Override
+	public Boolean isUsed() {
+		return !( v == null);
+	}
 	
 }
