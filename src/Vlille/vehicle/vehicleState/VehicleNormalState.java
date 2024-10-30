@@ -26,13 +26,13 @@ public class VehicleNormalState extends VehicleState {
 	}
 
 	@Override
-	public void setDurability(int durability) {
+	public void updateDurability() {
 		// TODO Auto-generated method stub
 
 	}
 
 	@Override
-	public void setBattery(int battery) throws IllegalStateException {
+	public void updateBattery() throws IllegalStateException {
 		// TODO Auto-generated method stub
 
 	}
