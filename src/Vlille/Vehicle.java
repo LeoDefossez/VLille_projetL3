@@ -19,7 +19,7 @@ public interface Vehicle {
 	 * permit the actor to know dynamically what is the exact class of the Vehicle 
 	 * @param actor, the actor that need to perform an action on the vehicle
 	 */
-	public void accept(ActorOnVehicle actor);
+	public void accept(Worker worker);
 	
 	/**
 	 * Returns the current state of the Vehicle

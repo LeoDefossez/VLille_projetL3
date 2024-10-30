@@ -1,6 +1,6 @@
 package Vlille.vehicle.bike;
 
-import Vlille.ActorOnVehicle;
+import Vlille.Worker;
 
 public class ClassicalBike extends BikeFrame {
 	
@@ -20,7 +20,7 @@ public class ClassicalBike extends BikeFrame {
 	}
 
 	@Override
-	public void accept(ActorOnVehicle actor) {
+	public void accept(Worker worker) {
 		// TODO Auto-generated method stub
 
 	}
