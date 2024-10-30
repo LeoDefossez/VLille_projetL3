@@ -29,8 +29,11 @@ public abstract class VehicleState {
 	/**
 	 * apply the effect of being used to the vehicle
 	 * @param nbPeriod the number of period the vehicle has been used
+	 * @throws IllegalArgumentException when the period given is zero or negative
+	 * @throws IllegalStateException if the vehicle is unusable
 	 */
-	public abstract void use(int nbPeriod);
+	public abstract void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException;
+	
 	
 	
 	/**
@@ -39,10 +42,12 @@ public abstract class VehicleState {
 	 */
 	public abstract void setDurability(int durability);
 	
+	
 	/**
 	 * set the new battery value of the vehicle
 	 * @param battery, the new battery value of the vehicle
+	 * @throws IllegalStateException if the vehicle is unusable 
 	 */
-	public abstract void setBattery(int battery);
+	public abstract void setBattery(int battery) throws IllegalStateException;
 	
 }

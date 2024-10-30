@@ -21,7 +21,7 @@ public class VehicleDischargedState extends VehicleState {
 	}
 
 	@Override
-	public void use(int nbPeriod) {
+	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
 		// TODO Auto-generated method stub
 
 	}
@@ -33,7 +33,7 @@ public class VehicleDischargedState extends VehicleState {
 	}
 
 	@Override
-	public void setBattery(int battery) {
+	public void setBattery(int battery) throws IllegalStateException {
 		// TODO Auto-generated method stub
 
 	}
