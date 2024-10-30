@@ -8,6 +8,11 @@ import Vlille.vehicle.bike.ElectricalBike;
 public class Emplacement_Worker_adapter implements Worker {
 	
 	/**
+	 * the emplacement to adapt as a worker
+	 */
+	private VehicleEmplacement emplacement;
+	
+	/**
 	 * constructor of Emplacement_Worker_adapter
 	 * @param e, the emplacement to use as a worker
 	 */
