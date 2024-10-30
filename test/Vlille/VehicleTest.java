@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Vlille.vehicle.bike.ClassicalBike;
+import Vlille.vehicle.bike.ElectricalBike;
+
 public abstract class VehicleTest {
 	
 	protected Vehicle vehicle;
@@ -71,4 +74,60 @@ public abstract class VehicleTest {
 		Boolean b = this.vehicle.getMaxDurability() > 0;
 		assertTrue(b);
 	}
+	
+	
+	@Test 
+	public void testAcceptUsesActOnVehicleForSubClasses() {
+		mockWorkerCounter mock = new mockWorkerCounter();
+		int count_vehicle = mock.get_count_vehicle();
+		int count_subclasses = mock.get_count_subClasses();
+		
+		this.vehicle.accept(mock);
+		assertEquals(count_vehicle, mock.get_count_vehicle());
+		assertEquals(count_subclasses +1 , mock.get_count_subClasses());
+	}
+}
+
+
+class mockWorkerCounter implements Worker {
+	
+	private int count_vehicle;
+	private int count_subClasses;
+	
+	
+	public mockWorkerCounter() {
+		this.set_count_to_zero();
+	}
+	
+	@Override
+	public int actOnVehicle(Vehicle v) {
+		this.count_vehicle++;
+		return 0;
+	}
+
+	@Override
+	public int actOnVehicle(ElectricalBike v) {
+		this.count_subClasses++;
+		return 0;
+	}
+
+	@Override
+	public int actOnVehicle(ClassicalBike v) {
+		this.count_subClasses++;
+		return 0;
+	}
+	
+	public int get_count_vehicle() {
+		return this.count_vehicle;
+	}
+	
+	public int get_count_subClasses() {
+		return this.count_subClasses;
+	}
+	
+	public void set_count_to_zero() {
+		this.count_vehicle = 0;
+		this.count_subClasses = 0;
+	}
+
 }
