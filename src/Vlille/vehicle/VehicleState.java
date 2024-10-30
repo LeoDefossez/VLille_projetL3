@@ -19,6 +19,15 @@ public abstract class VehicleState {
 		this.vehicle = vehicle ;
 	}
 	
+	/**
+	 * Returns the vehicle associated to the state
+	 * @return the vehicle associated to the state
+	 */
+	public Vehicle getVehicle() {
+		//TODO
+		return null;
+	}
+	
 	
 	/**
 	 * Returns True iff the state of the vehicle permit the Vehicle to be used
