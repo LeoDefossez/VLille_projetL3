@@ -2,8 +2,6 @@ package Vlille.worker;
 
 import Vlille.Vehicle;
 import Vlille.Worker;
-import Vlille.vehicle.bike.ClassicalBike;
-import Vlille.vehicle.bike.ElectricalBike;
 
 public abstract class AbstractWorker implements Worker {
 	

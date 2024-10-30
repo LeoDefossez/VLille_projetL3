@@ -1,6 +1,7 @@
 package Vlille.vehicle.bike;
 
 import Vlille.vehicle.Bike;
+import Vlille.vehicle.VehicleState;
 
 public abstract class BikeFrame implements Bike {
 	

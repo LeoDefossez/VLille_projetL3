@@ -1,8 +1,8 @@
 package Vlille.vehicle.bike;
 
-import Vlille.VehicleState;
 import Vlille.Worker;
 import Vlille.vehicle.Bike;
+import Vlille.vehicle.VehicleState;
 
 public class BikeEquipment implements Bike {
 	

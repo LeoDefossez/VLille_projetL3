@@ -1,5 +1,7 @@
 package Vlille;
 
+import Vlille.vehicle.VehicleState;
+
 public interface Vehicle {
 	
 	/**

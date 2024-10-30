@@ -2,8 +2,6 @@ package Vlille.vehicleEmplacement;
 
 import Vlille.Vehicle;
 import Vlille.VehicleEmplacement;
-import Vlille.vehicle.bike.ClassicalBike;
-import Vlille.vehicle.bike.ElectricalBike;
 
 public abstract class AbstractEmplacement implements VehicleEmplacement {
 	
