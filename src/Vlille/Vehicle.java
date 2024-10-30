@@ -15,8 +15,9 @@ public interface Vehicle {
 	 * being used can affect the state of the Vehicle 
 	 * @param nbPeriod the number of period the Vehicle has been used
 	 * @throws IllegalArgumentException when the period given is zero or negative
+	 * @throws IllegalStateException if the vehicle is unusable
 	 */
-	public void use(int nbPeriod) throws IllegalArgumentException;
+	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException;
 	
 	/**
 	 * permit the actor to know dynamically what is the exact class of the Vehicle 
