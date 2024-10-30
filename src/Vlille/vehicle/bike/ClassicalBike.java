@@ -15,7 +15,7 @@ public class ClassicalBike extends BikeFrame {
 	 * Initialize it's state with a functional state common between all vehicle.
 	 */
 	protected ClassicalBike() {
-		super(0);
+		super();
 		// TODO Auto-generated constructor stub
 	}
 
@@ -29,6 +29,12 @@ public class ClassicalBike extends BikeFrame {
 	public String vehicleSpecificity() {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public int getMaxDurability() {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 
 	

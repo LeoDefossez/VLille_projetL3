@@ -27,7 +27,7 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	 * Initialize it's state with a functional state common between all vehicle and the state common with every electrical vehicles.
 	 */
 	protected ElectricalBike() {
-		super(0);
+		super();
 		// TODO Auto-generated constructor stub
 	}
 	
@@ -71,6 +71,12 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	public void discharge(int battery) {
 		// TODO Auto-generated method stub
 
+	}
+
+	@Override
+	public int getMaxDurability() {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 
 }

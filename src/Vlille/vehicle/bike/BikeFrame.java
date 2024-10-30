@@ -6,10 +6,6 @@ import Vlille.vehicle.VehicleState;
 public abstract class BikeFrame implements Bike {
 	
 	/**
-	 * the durability max of the Bike
-	 */
-	protected int max_durability;
-	/**
 	 * the current durability of the Bike
 	 */
 	protected int durability;
@@ -27,7 +23,7 @@ public abstract class BikeFrame implements Bike {
 	 * 
 	 * @param max_dura the maximum durability of the vehicle
 	 */
-	protected BikeFrame(int max_dura) {
+	protected BikeFrame() {
 		//TODO
 	}
 	
@@ -59,12 +55,6 @@ public abstract class BikeFrame implements Bike {
 	public void setDurability(int durability) {
 		// TODO Auto-generated method stub
 
-	}
-
-	@Override
-	public int getMaxDurability() {
-		// TODO Auto-generated method stub
-		return 0;
 	}
 
 }
