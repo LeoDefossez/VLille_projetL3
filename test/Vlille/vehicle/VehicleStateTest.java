@@ -55,5 +55,12 @@ public abstract class VehicleStateTest {
 		assertNotEquals(bat, v.getBattery());
 	}
 	
+	
+	@Test
+	public void testUpdateBatteryThrowsExceptionWhenVehicleIsNotElectrical() {
+		Vehicle v = new MockClassicalVehicle();
+		VehicleState s = this.createState(v);
+		assertThrows(IllegalStateException.class ,() -> s.updateBattery());
+	}
 }
 
