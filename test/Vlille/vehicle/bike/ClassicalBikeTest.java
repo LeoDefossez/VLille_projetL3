@@ -6,7 +6,7 @@ class ClassicalBikeTest extends BikeFrameTest {
 
 
 	@Override
-	public Vehicle createVehicle() {
+	public Vehicle createUsableVehicle() {
 		return new ClassicalBike();
 	}
 

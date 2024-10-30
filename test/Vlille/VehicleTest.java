@@ -11,11 +11,11 @@ public abstract class VehicleTest {
 	
 	@BeforeEach
 	public void before() {
-		this.vehicle = this.createVehicle();
+		this.vehicle = this.createUsableVehicle();
 	}
 	
 	
-	public abstract Vehicle createVehicle();
+	public abstract Vehicle createUsableVehicle();
 	
 	@Test
 	public void testIsUsableWhenDurabilityIsZero(){
@@ -30,10 +30,21 @@ public abstract class VehicleTest {
 	}
 	
 	@Test
-	public void testUseReduceDurability() {
+	public void testUseReduceDurabilityifUsable() {
+		assertTrue(this.vehicle.isUsable());
 		int durability = this.vehicle.getDurability();
 		this.vehicle.use(1);
 		assertNotEquals(durability,this.vehicle.getDurability());
+	}
+	
+	@Test
+	public void testUseReduceDurabilityifUnUsable() {
+		this.vehicle.setDurability(0);
+		assertFalse(this.vehicle.isUsable());
+		
+		int durability = this.vehicle.getDurability();
+		this.vehicle.use(1);
+		assertEquals(durability,this.vehicle.getDurability());
 	}
 	
 	@Test
