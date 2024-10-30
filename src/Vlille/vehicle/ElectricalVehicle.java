@@ -29,4 +29,10 @@ public interface ElectricalVehicle extends Vehicle {
 	 */
 	public void discharge(int battery);
 	
+	/**
+	 * set the battery to the given number
+	 * @param battery, the discharges applied to the Vehicle
+	 */
+	public void setBattery(int battery);
+	
 }

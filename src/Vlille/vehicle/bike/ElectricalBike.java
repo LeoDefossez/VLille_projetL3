@@ -73,4 +73,10 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 		return 0;
 	}
 
+	@Override
+	public void setBattery(int battery) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }
