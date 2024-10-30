@@ -27,18 +27,6 @@ public abstract class AbstractEmplacement implements VehicleEmplacement {
 	}
 
 	@Override
-	public int actOnVehicle(ElectricalBike v) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public int actOnVehicle(ClassicalBike v) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
 	public void setVehicle(Vehicle v) throws IllegalStateException{
 		// TODO Auto-generated method stub
 	}
