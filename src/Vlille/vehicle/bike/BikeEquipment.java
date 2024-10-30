@@ -26,7 +26,7 @@ public class BikeEquipment implements Bike {
 	}
 
 	@Override
-	public void use(int nbPeriod) {
+	public void use(int nbPeriod)throws IllegalArgumentException{
 		// TODO Auto-generated method stub
 
 	}

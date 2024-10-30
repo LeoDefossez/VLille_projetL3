@@ -42,12 +42,6 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 		// TODO Auto-generated method stub
 		
 	}
-	
-	@Override
-	public void use(int nbPeriod) {
-		// TODO Auto-generated method stub
-
-	} 
 
 	@Override
 	public int getBattery() {

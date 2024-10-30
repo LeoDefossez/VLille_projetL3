@@ -14,8 +14,9 @@ public interface Vehicle {
 	 * apply the effect of the Vehicle being used, over a certain period of time
 	 * being used can affect the state of the Vehicle 
 	 * @param nbPeriod the number of period the Vehicle has been used
+	 * @throws IllegalArgumentException when the period given is zero or negative
 	 */
-	public void use(int nbPeriod);
+	public void use(int nbPeriod) throws IllegalArgumentException;
 	
 	/**
 	 * permit the actor to know dynamically what is the exact class of the Vehicle 
@@ -49,6 +50,7 @@ public interface Vehicle {
 	
 	/**
 	 * Returns the maximum durability the Vehicle can have when it is in perfect condition.
+	 * The durability max should be strictly positive
 	 * @return the maximum durability of the Vehicle
 	 */
 	public int getMaxDurability();
