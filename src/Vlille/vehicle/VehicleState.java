@@ -24,8 +24,7 @@ public abstract class VehicleState {
 	 * @return the vehicle associated to the state
 	 */
 	public Vehicle getVehicle() {
-		//TODO
-		return null;
+		return this.vehicle;
 	}
 	
 	
@@ -42,7 +41,17 @@ public abstract class VehicleState {
 	 * @throws IllegalStateException if the vehicle is unusable
 	 */
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
-		//TODO
+		if(! this.isUsable()) {
+			throw new IllegalStateException("Unexpected use of \"use\" the Vehicle is not Usable");
+		}
+		if(nbPeriod <= 0) {
+			throw new IllegalArgumentException("Period given is invalid. Expected a strictly positive period");
+		}
+		if(this.vehicle instanceof ElectricalVehicle){
+			ElectricalVehicle v = (ElectricalVehicle) this.vehicle;
+			v.setDurability(v.getBattery() - nbPeriod);
+		}
+		this.vehicle.setDurability(this.vehicle.getDurability() - nbPeriod);
 	}
 	
 	
