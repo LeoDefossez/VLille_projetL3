@@ -1,5 +1,6 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Vehicle;
 import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
@@ -64,7 +65,10 @@ public class BikeEquipment implements Bike {
 		return this.bike.getMaxDurability();
 	}
 
-	
+	@Override
+	public boolean isDecoration(Vehicle vehicle) {
+		return this.bike.isDecoration(vehicle);
+	}
 
 	
 

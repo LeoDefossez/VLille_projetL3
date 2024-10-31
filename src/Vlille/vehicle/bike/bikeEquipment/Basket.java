@@ -18,5 +18,4 @@ public class Basket extends BikeEquipment {
 	public String vehicleSpecificity() {
 		return super.vehicleSpecificity() + ", equipped with a Basket";
 	}
-
 }

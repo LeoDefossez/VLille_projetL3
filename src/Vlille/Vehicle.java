@@ -1,6 +1,7 @@
 package Vlille;
 
 import Vlille.vehicle.VehicleState;
+import Vlille.vehicle.bike.BikeFrame;
 
 public interface Vehicle {
 	
@@ -63,5 +64,12 @@ public interface Vehicle {
 	 * @return the maximum durability of the Vehicle
 	 */
 	public int getMaxDurability();
+	
+	/**
+	 * tell if the given vehicle decorate the vehicle or is the vehicle itself
+	 * @param vehicle the vehicle that is maybe decorated by "this"
+	 * @return true if the given vehicle decorate the vehicle or is the vehicle itself
+	 */
+	public boolean isDecoration(Vehicle vehicle);
 	
 }

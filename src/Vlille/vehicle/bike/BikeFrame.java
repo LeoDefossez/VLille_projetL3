@@ -1,5 +1,6 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Vehicle;
 import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
@@ -46,7 +47,7 @@ public abstract class BikeFrame implements Bike {
 	
 	@Override
 	public void setVehicleState(VehicleState s) throws IllegalArgumentException{
-		if(s.getVehicle() != this) {
+		if(!(s.getVehicle().isDecoration(this))) {
 			throw new IllegalArgumentException("trying to set a state of a different vehicle to the current vehicle");
 		}
 		this.state = s;
@@ -61,6 +62,11 @@ public abstract class BikeFrame implements Bike {
 	public void setDurability(int durability) {
 		this.durability = Math.max(durability, 0);
 		this.state.updateDurability();
+	}
+	
+	@Override
+	public boolean isDecoration(Vehicle vehicle) {
+		return this == vehicle;
 	}
 
 }
