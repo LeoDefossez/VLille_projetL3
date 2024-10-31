@@ -21,11 +21,6 @@ public class VehicleNormalState extends VehicleState {
 	}
 
 	@Override
-	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
-		// TODO Auto-generated method stub
-	}
-
-	@Override
 	public void updateDurability() {
 		// TODO Auto-generated method stub
 

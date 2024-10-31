@@ -41,7 +41,9 @@ public abstract class VehicleState {
 	 * @throws IllegalArgumentException when the period given is zero or negative
 	 * @throws IllegalStateException if the vehicle is unusable
 	 */
-	public abstract void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException;
+	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
+		//TODO
+	}
 	
 	
 	
