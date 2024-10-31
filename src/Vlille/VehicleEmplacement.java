@@ -6,23 +6,23 @@ import Vlille.vehicle.bike.ElectricalBike;
 public interface VehicleEmplacement {
 	
 	/**
-	 * apply the action of the emplacement on the Vehicle, with a visitor pattern
+	 * apply the action of the emplacement on the ElectricalBike
 	 * @param v the vehicle to act on 
-	 * @return the number of period remaining to finish the work
+	 * @return the remaining number of period the emplacement can act on the vehicle
 	 */
 	public int actOnVehicle(Vehicle v);
 	
 	/**
 	 * apply the action of the emplacement on the ElectricalBike
 	 * @param v the vehicle to act on 
-	 * @return the number of period remaining to finish the work
+	 * @return the remaining number of period the emplacement can act on the vehicle
 	 */
 	public int actOnVehicle(ElectricalBike v);
 	
 	/**
 	 * apply the action of the emplacement on the ClassicalBike
 	 * @param v the vehicle to act on 
-	 * @return the number of period remaining to finish the work
+	 * @return the remaining number of period the emplacement can act on the vehicle
 	 */
 	public int actOnVehicle(ClassicalBike v);
 	

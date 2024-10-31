@@ -2,6 +2,8 @@ package Vlille.vehicleEmplacement;
 
 import Vlille.Vehicle;
 import Vlille.VehicleEmplacement;
+import Vlille.Worker;
+import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
 
 public abstract class AbstractEmplacement implements VehicleEmplacement {
 	
@@ -14,31 +16,45 @@ public abstract class AbstractEmplacement implements VehicleEmplacement {
 	 * constructor of AbstractEmplacement
 	 */
 	protected AbstractEmplacement() {
-		//TODO
+		this.vehicle = null;
 	}
 	
-	
-	@Override
+	/**
+	 * apply the action of the emplacement on the ElectricalBike
+	 * @param v the vehicle to act on 
+	 * @return the remaining number of period the emplacement can act on the vehicle
+	 */
 	public int actOnVehicle(Vehicle v) {
-		// TODO Auto-generated method stub
-		return 0;
+		Worker w = new Emplacement_Worker_adapter(this);
+		return w.actOnVehicle(v);
 	}
-
+	
 	@Override
 	public void setVehicle(Vehicle v) throws IllegalStateException{
-		// TODO Auto-generated method stub
+		if (this.vehicle != null){
+			throw new IllegalStateException("trying to set a vehicle in a used emplacement");
+		}
+		this.vehicle = v;
 	}
 
 	@Override
 	public Vehicle removeVehicle() throws IllegalStateException {
-		// TODO Auto-generated method stub
-		return null;
+		if (this.vehicle == null){
+			throw new IllegalStateException("trying to remove a vehicle form an empty emplacement");
+		}
+		Vehicle v = this.vehicle;
+		this.vehicle = null;	
+		return v;
 	}
 
 	@Override
 	public Vehicle getVehicle() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.vehicle;
+	}
+	
+	@Override
+	public Boolean isUsed() {
+		return !(this.vehicle == null);
 	}
 
 }
