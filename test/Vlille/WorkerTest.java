@@ -49,8 +49,9 @@ class mockCounterVehicle implements Vehicle{
 	}
 
 	@Override
-	public void acceptWorker(Worker worker) {
+	public int acceptWorker(Worker worker) {
 		count_accept++;
+		return 0;
 	}
 
 	@Override

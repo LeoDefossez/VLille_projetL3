@@ -121,9 +121,10 @@ class MockBikeCounter extends ElectricalBike{
 	}
 
 	@Override
-	public void acceptWorker(Worker worker) {
+	public int acceptWorker(Worker worker) {
 		count_accept++;
 		super.acceptWorker(worker);
+		return 0;
 	}
 
 	@Override

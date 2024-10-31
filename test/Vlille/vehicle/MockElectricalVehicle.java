@@ -28,8 +28,8 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	}
 
 	@Override
-	public void acceptWorker(Worker worker) {
-		// nothing
+	public int acceptWorker(Worker worker) {
+		return 0;
 	}
 
 	@Override

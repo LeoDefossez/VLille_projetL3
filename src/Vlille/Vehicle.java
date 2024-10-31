@@ -23,8 +23,9 @@ public interface Vehicle {
 	/**
 	 * permit the actor to know dynamically what is the exact class of the Vehicle 
 	 * @param actor, the actor that need to perform an action on the vehicle
+	 * @return the number of period of work remaining on the vehicle
 	 */
-	public void acceptWorker(Worker worker);
+	public int acceptWorker(Worker worker);
 	
 	/**
 	 * Returns the current state of the Vehicle
