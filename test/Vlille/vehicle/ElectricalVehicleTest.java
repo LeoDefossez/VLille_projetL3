@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.VehicleTest;
+import Vlille.vehicle.vehicleState.MockCounterVehicleState;
 
 public abstract class ElectricalVehicleTest extends VehicleTest {
 	
@@ -35,5 +36,15 @@ public abstract class ElectricalVehicleTest extends VehicleTest {
 	public void testMaxBatteryShouldBeStricltyPositive() {
 		Boolean b = this.electricVehicle.getMaxBattery() > 0;
 		assertTrue(b);
+	}
+	
+	@Test
+	public void testSetBatteryUsesUpdateBatteryFromState() {
+		MockCounterVehicleState s = new MockCounterVehicleState(this.electricVehicle);
+		this.vehicle.setVehicleState(new MockCounterVehicleState(this.electricVehicle));
+		
+		int count = s.count_updateBattery;
+		this.electricVehicle.setBattery(2);
+		assertEquals(count+1, s.count_updateBattery);
 	}
 }

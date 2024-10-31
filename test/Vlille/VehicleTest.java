@@ -9,6 +9,7 @@ import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
+import Vlille.vehicle.vehicleState.MockCounterVehicleState;
 
 public abstract class VehicleTest {
 	
@@ -90,24 +91,23 @@ public abstract class VehicleTest {
 	}
 	
 	@Test
-	public void testSetDurabilityUsesUpdateDurabilityFromState() {
-		Vehicle v = new MockElectricalVehicle();
-		MockCounterVehicleState s = new MockCounterVehicleState(v);
-		
-		int count = s.count_updateDurability;
-		v.setDurability(2);
-		assertEquals(count+1, s.count_updateDurability);
-	}
-	
-	@Test
-	public void testSetBatteryUsesUpdateBatteryFromState() {
+	public void testSetVehicleThrowExceptionWhenNotTheSameVehicle(){
 		MockElectricalVehicle v = new MockElectricalVehicle();
 		MockCounterVehicleState s = new MockCounterVehicleState(v);
 		
-		int count = s.count_updateBattery;
-		v.setBattery(2);
-		assertEquals(count+1, s.count_updateBattery);
+		assertThrows(IllegalArgumentException.class, () ->this.vehicle.setVehicleState(s));
 	}
+	
+	@Test
+	public void testSetDurabilityUsesUpdateDurabilityFromState() {
+		MockCounterVehicleState s = new MockCounterVehicleState(this.vehicle);
+		this.vehicle.setVehicleState(new MockCounterVehicleState(this.vehicle));
+		
+		int count = s.count_updateDurability;
+		this.vehicle.setDurability(2);
+		assertEquals(count+1, s.count_updateDurability);
+	}
+	
 }
 
 
@@ -152,44 +152,4 @@ class mockWorkerCounter implements Worker {
 		this.count_subClasses = 0;
 	}
 
-}
-
-
-class MockCounterVehicleState extends VehicleState{
-
-	public int count_updateDurability;
-	public int count_updateBattery;
-	
-	protected MockCounterVehicleState(Vehicle vehicle) {
-		super(vehicle);
-		this.set_count_to_zero();
-	}
-
-	private void set_count_to_zero() {
-		this.count_updateBattery = 0;
-		this.count_updateDurability = 0;
-	}
-
-	@Override
-	public boolean isUsable() {
-		return true;
-	}
-
-	@Override
-	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException {
-		//Nothing
-	}
-
-	@Override
-	public void updateDurability() {
-		this.count_updateDurability++;
-		
-	}
-
-	@Override
-	public void updateBattery() throws IllegalStateException {
-		this.count_updateBattery++;
-		
-	}
-	
 }

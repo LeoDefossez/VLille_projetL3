@@ -1,6 +1,7 @@
 package Vlille.vehicle.bike;
 
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -9,6 +10,8 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
 import Vlille.vehicle.ElectricalVehicle;
+import Vlille.vehicle.MockElectricalVehicle;
+import Vlille.vehicle.vehicleState.MockCounterVehicleState;
 
 public class ElectricalBikeTest extends BikeFrameTest {
 	
@@ -59,6 +62,16 @@ public class ElectricalBikeTest extends BikeFrameTest {
 		int battery = this.electricVehicle.getBattery();
 		this.electricVehicle.use(1);
 		assertNotEquals(battery, this.electricVehicle.getBattery());
+	}
+	
+	@Test
+	public void testSetBatteryUsesUpdateBatteryFromState() {
+		MockCounterVehicleState s = new MockCounterVehicleState(this.electricVehicle);
+		this.vehicle.setVehicleState(new MockCounterVehicleState(this.electricVehicle));
+		
+		int count = s.count_updateBattery;
+		this.electricVehicle.setBattery(2);
+		assertEquals(count+1, s.count_updateBattery);
 	}
 	
 }

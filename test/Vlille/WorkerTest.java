@@ -76,6 +76,11 @@ class mockCounterVehicle implements Vehicle{
 	public int getMaxDurability() {
 		return 0;
 	}
+
+	@Override
+	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
+		// Nothing
+	}
 	
 }
 
