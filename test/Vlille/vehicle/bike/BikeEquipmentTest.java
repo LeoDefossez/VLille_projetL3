@@ -9,12 +9,12 @@ import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
 import Vlille.vehicle.VehicleState;
+import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 public abstract class BikeEquipmentTest extends BikeTest {
 
 	@Override
 	public Vehicle createUsableVehicle() {
-		// TODO Auto-generated method stub
 		return createEquipment(new MockBikeCounter());
 	}
 
@@ -79,7 +79,7 @@ public abstract class BikeEquipmentTest extends BikeTest {
 }
 
 
-class MockBikeCounter implements Bike{
+class MockBikeCounter extends ElectricalBike{
 	
 	public static int count_isUsable;
 	public static int count_use;
@@ -92,6 +92,7 @@ class MockBikeCounter implements Bike{
 	
 	
 	public MockBikeCounter() {
+		super();
 		this.set_count_to_zero();
 	}
 	
@@ -109,51 +110,54 @@ class MockBikeCounter implements Bike{
 	@Override
 	public boolean isUsable() {
 		count_isUsable++;
-		return false;
+		return super.isUsable();
 	}
 
 	@Override
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException {
 		count_use++;
+		super.use(nbPeriod);
 	}
 
 	@Override
 	public void accept(Worker worker) {
 		count_accept++;
+		super.accept(worker);
 	}
 
 	@Override
 	public VehicleState getVehicleState() {
 		count_getVehicleState++;
-		return null;
+		return super.getVehicleState();
 	}
 
 	@Override
 	public String vehicleSpecificity() {
 		count_vehicleSpecificity++;
-		return null;
+		return super.vehicleSpecificity();
 	}
 
 	@Override
 	public int getDurability() {
 		count_getDurability++;
-		return 0;
+		return super.getDurability();
 	}
 
 	@Override
 	public void setDurability(int durability) {
 		count_setDurability++;
+		super.setDurability(durability);
 	}
 
 	@Override
 	public int getMaxDurability() {
 		count_getMaxDurability++;
-		return 0;
+		return super.getMaxDurability();
 	}
 
 	@Override
 	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
-		//Nothing
+		super.setVehicleState(s);
 	}
 	
 }
