@@ -1,4 +1,4 @@
-package Vlille.vehicle.vehicleState;
+package Vlille.vehicle.vehicleState.vehicleUnusableState;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -9,10 +9,9 @@ import Vlille.Vehicle;
 import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.VehicleState;
-import Vlille.vehicle.VehicleStateTest;
-import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleDischargedState;
+import Vlille.vehicle.vehicleState.VehicleUnusableStateTest;
 
-class VehicleDischargedStateTest extends VehicleStateTest {
+class VehicleDischargedStateTest extends VehicleUnusableStateTest {
 	private ElectricalVehicle elecV;
 	private VehicleState elecState;
 	
@@ -33,21 +32,21 @@ class VehicleDischargedStateTest extends VehicleStateTest {
 	public void testUpdateDurabilityDoNotChangeStateWhenDurabilityIsNotZero() {
 		this.elecV.setDurability(1);
 		this.elecState.updateDurability();
-		assertSame(this.elecState, elecV.getVehicleState());
+		assertEquals(this.elecState, elecV.getVehicleState());
 	}
 	
 	@Test
 	public void testUpdateDurabilityChangeStateWhenDurabilityIsZero() {
 		this.elecV.setDurability(0);
 		this.elecState.updateDurability();
-		assertNotSame(this.elecState, elecV.getVehicleState());
+		assertNotEquals(this.elecState, elecV.getVehicleState());
 	}
 	
 	@Test
 	public void testUpdateBatteryChangeStateWhenBatteryIsNotZero() {
 		this.elecV.setBattery(1);
 		this.elecState.updateBattery();
-		assertNotSame(this.elecState, elecV.getVehicleState());
+		assertNotEquals(this.elecState, elecV.getVehicleState());
 	}
 
 }

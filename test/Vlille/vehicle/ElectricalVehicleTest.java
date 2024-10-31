@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.VehicleTest;
-import Vlille.vehicle.vehicleState.MockCounterVehicleState;
+import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
 
 public abstract class ElectricalVehicleTest extends VehicleTest {
 	

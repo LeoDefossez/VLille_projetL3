@@ -1,4 +1,4 @@
-package Vlille.vehicle.vehicleState;
+package Vlille.vehicle.vehicleState.vehicleUsableState;
 
 import Vlille.Vehicle;
 import Vlille.vehicle.VehicleState;

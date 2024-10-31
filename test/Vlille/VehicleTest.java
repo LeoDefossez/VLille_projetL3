@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
-import Vlille.vehicle.vehicleState.MockCounterVehicleState;
+import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
 
 public abstract class VehicleTest {
 	

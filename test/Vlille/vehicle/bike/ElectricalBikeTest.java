@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
 import Vlille.vehicle.ElectricalVehicle;
-import Vlille.vehicle.vehicleState.MockCounterVehicleState;
+import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
 
 public class ElectricalBikeTest extends BikeFrameTest {
 	
