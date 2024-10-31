@@ -47,6 +47,14 @@ public abstract class BikeFrame implements Bike {
 	public VehicleState getVehicleState() {
 		return this.state;
 	}
+	
+	@Override
+	public void setVehicleState(VehicleState s) throws IllegalArgumentException{
+		if(s.getVehicle() != this) {
+			throw new IllegalArgumentException("trying to set a state of a different vehicle to the current vehicle");
+		}
+		this.state = s;
+	}
 
 	@Override
 	public int getDurability() {

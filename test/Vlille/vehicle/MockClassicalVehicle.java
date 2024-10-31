@@ -54,4 +54,9 @@ public class MockClassicalVehicle implements Vehicle {
 		return 5;
 	}
 
+	@Override
+	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
+		// Nothing
+	}
+
 }

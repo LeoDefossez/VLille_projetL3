@@ -32,10 +32,18 @@ public interface Vehicle {
 	public VehicleState getVehicleState();
 	
 	/**
+	 * set a new current state of the Vehicle
+	 * @param s the new current state of the Vehicle
+	 * @throws IllegalArgumentException if the vehicle in the given state isn't the current vehicle
+	 */
+	public void setVehicleState(VehicleState s) throws IllegalArgumentException;
+	
+	/**
 	 * Returns a string describing the specific characteristics or features of the Vehicle.
 	 * @return a string describing the Vehicle's specificity
 	 */
 	public String vehicleSpecificity();
+	
 	
 	/**
 	 * Returns the current durability of the Vehicle.

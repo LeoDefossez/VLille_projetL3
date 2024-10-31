@@ -38,6 +38,11 @@ public class BikeEquipment implements Bike {
 	public VehicleState getVehicleState() {
 		return this.bike.getVehicleState();
 	}
+	
+	@Override
+	public void setVehicleState(VehicleState s) throws IllegalArgumentException{
+		this.bike.setVehicleState(s);
+	}
 
 	@Override
 	public String vehicleSpecificity() {
@@ -58,6 +63,8 @@ public class BikeEquipment implements Bike {
 	public int getMaxDurability() {
 		return this.bike.getMaxDurability();
 	}
+
+	
 
 	
 
