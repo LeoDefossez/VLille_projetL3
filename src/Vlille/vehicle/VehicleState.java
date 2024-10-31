@@ -58,14 +58,12 @@ public abstract class VehicleState {
 	
 	/**
 	 * set the new durability value of the vehicle
-	 * @param durability, the new durability value of the vehicle
 	 */
 	public abstract void updateDurability();
 	
 	
 	/**
 	 * set the new battery value of the vehicle
-	 * @param battery, the new battery value of the vehicle
 	 * @throws IllegalStateException if the vehicle is not electrical
 	 */
 	public abstract void updateBattery() throws IllegalStateException;
