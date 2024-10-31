@@ -1,5 +1,6 @@
 package Vlille.vehicle;
 
+import Vlille.Vehicle;
 import Vlille.Worker;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
@@ -73,6 +74,11 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	@Override
 	public void setBattery(int battery) {
 		this.battery = battery;
+	}
+	
+	@Override
+	public boolean isDecoration(Vehicle vehicle) {
+		return this == vehicle;
 	}
 
 }
