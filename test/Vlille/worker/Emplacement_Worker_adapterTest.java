@@ -8,12 +8,8 @@ import org.junit.jupiter.api.Test;
 import Vlille.Vehicle;
 import Vlille.Worker;
 import Vlille.WorkerTest;
-import Vlille.vehicle.ElectricalVehicle;
-import Vlille.vehicle.MockElectricalVehicle;
-import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 import Vlille.vehicleEmplacement.AbstractEmplacement;
 import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
 
