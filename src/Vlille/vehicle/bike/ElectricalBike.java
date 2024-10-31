@@ -1,5 +1,6 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Worker;
 import Vlille.vehicle.ElectricalVehicle;
 
 public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
@@ -28,6 +29,11 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	public ElectricalBike() {
 		super();
 		this.battery = this.getMaxBattery();
+	}
+	
+	@Override
+	public void accept(Worker worker) {
+		worker.actOnVehicle(this);
 	}
 	
 	@Override

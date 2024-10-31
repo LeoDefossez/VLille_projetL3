@@ -1,5 +1,7 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Worker;
+
 public class ClassicalBike extends BikeFrame {
 	
 	/**
@@ -14,6 +16,11 @@ public class ClassicalBike extends BikeFrame {
 	 */
 	protected ClassicalBike() {
 		super();
+	}
+	
+	@Override
+	public void accept(Worker worker) {
+		worker.actOnVehicle(this);
 	}
 
 	@Override

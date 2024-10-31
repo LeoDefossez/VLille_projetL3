@@ -38,10 +38,6 @@ public abstract class BikeFrame implements Bike {
 		this.state.use(nbPeriod);
 	}
 	
-	@Override
-	public void accept(Worker worker) {
-		worker.actOnVehicle(this);
-	}
 	
 	@Override
 	public VehicleState getVehicleState() {
