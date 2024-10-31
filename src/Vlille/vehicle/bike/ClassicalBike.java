@@ -7,7 +7,7 @@ public class ClassicalBike extends BikeFrame {
 	/**
 	 * the max durability of every ClassicalBike
 	 */
-	public static final int DURABILITY_MAX = 0; //TODO
+	public static final int DURABILITY_MAX = 400;
 	
 	/**
 	 * constructor of ClassicalBike
@@ -16,25 +16,21 @@ public class ClassicalBike extends BikeFrame {
 	 */
 	protected ClassicalBike() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public void accept(Worker worker) {
-		// TODO Auto-generated method stub
-
+		worker.actOnVehicle(this);
 	}
 
 	@Override
 	public String vehicleSpecificity() {
-		// TODO Auto-generated method stub
-		return null;
+		return "ClassicalBike";
 	}
 
 	@Override
 	public int getMaxDurability() {
-		// TODO Auto-generated method stub
-		return 0;
+		return ClassicalBike.DURABILITY_MAX;
 	}
 
 	
