@@ -8,9 +8,12 @@ import org.junit.jupiter.api.Test;
 import Vlille.Vehicle;
 import Vlille.Worker;
 import Vlille.WorkerTest;
+import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.MockElectricalVehicle;
+import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
+import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 import Vlille.vehicleEmplacement.AbstractEmplacement;
 import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
 
@@ -34,7 +37,7 @@ public class Emplacement_Worker_adapterTest extends WorkerTest {
 	public void testActOnVehicleWithConcreteClassUseTheExpectedMethods() {
 		int count_sup = this.emplacement.count_actOnVehicle_superclass;
 		int count_sub = this.emplacement.count_actOnVehicle_subclasses;
-		Vehicle v = new MockElectricalVehicle();
+		Vehicle v = new MockElectricalBike();
 		
 		this.emplacement.setVehicle(v);
 		
@@ -73,3 +76,16 @@ class MockCounterVehicleEmplacement extends AbstractEmplacement {
 		return 0;
 	}
 }
+
+
+class MockElectricalBike extends ElectricalBike {
+	
+	public MockElectricalBike() {
+	}
+
+	@Override
+	public int acceptWorker(Worker worker) {
+		return worker.actOnVehicle(this);
+	}
+}
+

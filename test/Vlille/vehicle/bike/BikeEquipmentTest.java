@@ -9,7 +9,6 @@ import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
 import Vlille.vehicle.VehicleState;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 import Vlille.worker.MockWorkerCounter;
 
 public abstract class BikeEquipmentTest extends BikeTest {
