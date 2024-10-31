@@ -46,7 +46,7 @@ public abstract class VehicleState {
 		}
 		if(this.vehicle instanceof ElectricalVehicle){
 			ElectricalVehicle v = (ElectricalVehicle) this.vehicle;
-			v.setDurability(v.getBattery() - nbPeriod);
+			v.setBattery(v.getBattery() - nbPeriod);
 		}
 		this.vehicle.setDurability(this.vehicle.getDurability() - nbPeriod);
 	}

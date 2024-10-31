@@ -27,5 +27,14 @@ public class VehicleDischargedState extends VehicleUnusableState {
 			v.setVehicleState(new VehicleNormalState(v));
 		}
 	}
-
+	
+	@Override
+	public boolean equals(Object o) {
+		if (!(o instanceof VehicleDischargedState)) {
+			return false;
+		}
+		VehicleDischargedState v = (VehicleDischargedState) o;
+		return this.vehicle == v.getVehicle();
+		
+	}
 }

@@ -26,6 +26,14 @@ public class VehicleBrokenState extends VehicleUnusableState {
 		//Nothing
 	}
 
-
+	@Override
+	public boolean equals(Object o) {
+		if (!(o instanceof VehicleBrokenState)) {
+			return false;
+		}
+		VehicleBrokenState v = (VehicleBrokenState) o;
+		return this.vehicle == v.getVehicle();
+		
+	}
 	
 }
