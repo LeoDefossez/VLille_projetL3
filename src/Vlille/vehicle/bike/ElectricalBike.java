@@ -1,6 +1,5 @@
 package Vlille.vehicle.bike;
 
-import Vlille.Worker;
 import Vlille.vehicle.ElectricalVehicle;
 
 public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
@@ -8,12 +7,12 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	/**
 	 * the max durability of every ElectricalBike
 	 */
-	public static final int DURABILITY_MAX = 0; //TODO
+	public static final int DURABILITY_MAX = 300; 
 	
 	/**
 	 * the max battery of every ElectricalBike
 	 */
-	public static final int BATTERY_MAX = 0; //TODO
+	public static final int BATTERY_MAX = 100; 
 	
 	/**
 	 * the current battery of the ElectricalBike
@@ -28,44 +27,34 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	 */
 	public ElectricalBike() {
 		super();
-		// TODO Auto-generated constructor stub
+		this.battery = this.getMaxBattery();
 	}
 	
 	@Override
 	public String vehicleSpecificity() {
-		// TODO Auto-generated method stub
-		return null;
+		return "ElectricalBike";
 	}
 	
-	@Override
-	public void accept(Worker worker) {
-		// TODO Auto-generated method stub
-		
-	}
 
 	@Override
 	public int getBattery() {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.battery;
 	}
 
 	@Override
 	public int getMaxBattery() {
-		// TODO Auto-generated method stub
-		return 0;
+		return ElectricalBike.BATTERY_MAX;
 	}
 
 
 	@Override
 	public int getMaxDurability() {
-		// TODO Auto-generated method stub
-		return 0;
+		return ElectricalBike.DURABILITY_MAX;
 	}
 
 	@Override
 	public void setBattery(int battery) {
-		// TODO Auto-generated method stub
-		
+		this.battery = battery;
 	}
 
 }
