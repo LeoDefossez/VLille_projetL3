@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.vehicle.MockElectricalVehicle;
-import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.vehicle.vehicleState.MockCounterVehicleState;

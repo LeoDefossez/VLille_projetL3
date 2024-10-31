@@ -1,7 +1,5 @@
 package Vlille.vehicle.bike;
 
-import Vlille.Worker;
-
 public class ClassicalBike extends BikeFrame {
 	
 	/**

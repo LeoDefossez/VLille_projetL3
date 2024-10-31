@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
-import Vlille.VehicleEmplacement;
 import Vlille.Worker;
 import Vlille.WorkerTest;
 import Vlille.vehicle.MockElectricalVehicle;
