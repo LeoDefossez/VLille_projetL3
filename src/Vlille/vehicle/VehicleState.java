@@ -13,10 +13,13 @@ public abstract class VehicleState {
 	
 	/**
 	 * Constructor of VehicleState
+	 * And activate all updates on the state of the vehicle to make sure the current state is right
 	 * @param vehicle, the vehicle the state is related to
 	 */
 	protected VehicleState(Vehicle vehicle ){
-		this.vehicle = vehicle ;
+		this.vehicle = vehicle;
+		
+		this.updateAll();
 	}
 	
 	/**
@@ -26,13 +29,7 @@ public abstract class VehicleState {
 	public Vehicle getVehicle() {
 		return this.vehicle;
 	}
-	
-	
-	/**
-	 * Returns True iff the state of the vehicle permit the Vehicle to be used
-	 * @return True iff the state of the vehicle permit the Vehicle to be used
-	 */
-	public abstract boolean isUsable();
+
 	
 	/**
 	 * apply the effect of being used to the vehicle
@@ -54,7 +51,22 @@ public abstract class VehicleState {
 		this.vehicle.setDurability(this.vehicle.getDurability() - nbPeriod);
 	}
 	
+	/**
+	 * activate all updates on the state of the vehicle to make sure the current state is right
+	 */
+	private void updateAll() {
+		this.updateDurability();
+		try {
+			this.updateBattery();
+		}catch (IllegalStateException e) {}
+	}
 	
+	
+	/**
+	 * Returns True iff the state of the vehicle permit the Vehicle to be used
+	 * @return True iff the state of the vehicle permit the Vehicle to be used
+	 */
+	public abstract boolean isUsable();
 	
 	/**
 	 * set the new durability value of the vehicle
