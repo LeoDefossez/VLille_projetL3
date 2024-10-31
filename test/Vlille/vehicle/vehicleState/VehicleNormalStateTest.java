@@ -9,6 +9,7 @@ import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.VehicleStateTest;
+import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 class VehicleNormalStateTest extends VehicleStateTest {
 	private ElectricalVehicle elecV;
