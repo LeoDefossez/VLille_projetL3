@@ -35,6 +35,10 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	public VehicleState getVehicleState() {
 		return this.state;
 	}
+	
+	public void setVehicleState(VehicleState s) {
+		this.state = s;
+	}
 
 	@Override
 	public String vehicleSpecificity() {
