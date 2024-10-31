@@ -19,11 +19,6 @@ public class ClassicalBike extends BikeFrame {
 	}
 
 	@Override
-	public void accept(Worker worker) {
-		worker.actOnVehicle(this);
-	}
-
-	@Override
 	public String vehicleSpecificity() {
 		return "ClassicalBike";
 	}

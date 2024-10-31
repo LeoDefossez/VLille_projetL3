@@ -1,5 +1,6 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.VehicleNormalState;
@@ -35,7 +36,12 @@ public abstract class BikeFrame implements Bike {
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
 		//Exceptions will be throws in the method use of VehicleState
 		this.state.use(nbPeriod);
-	} 
+	}
+	
+	@Override
+	public void accept(Worker worker) {
+		worker.actOnVehicle(this);
+	}
 	
 	@Override
 	public VehicleState getVehicleState() {
