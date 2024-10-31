@@ -17,8 +17,8 @@ public interface ElectricalVehicle extends Vehicle {
 	public int getMaxBattery();
 	
 	/**
-	 * set the battery to the given number
-	 * @param battery, the discharges applied to the Vehicle
+	 * set the battery to the given number, with a minimum of zero
+	 * @param battery, the new battery of the Vehicle
 	 */
 	public void setBattery(int battery);
 	

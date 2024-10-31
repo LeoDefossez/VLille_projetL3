@@ -52,7 +52,7 @@ public interface Vehicle {
 	public int getDurability();
 	
 	/**
-	 * Sets the durability of the Vehicle.
+	 * Sets the durability of the Vehicle, with a minimum of zero.
 	 * @param durability the new durability of the Vehicle
 	 */
 	public void setDurability(int durability);
