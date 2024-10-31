@@ -41,10 +41,16 @@ public abstract class ElectricalVehicleTest extends VehicleTest {
 	@Test
 	public void testSetBatteryUsesUpdateBatteryFromState() {
 		MockCounterVehicleState s = new MockCounterVehicleState(this.electricVehicle);
-		this.vehicle.setVehicleState(new MockCounterVehicleState(this.electricVehicle));
+		this.electricVehicle.setVehicleState(new MockCounterVehicleState(this.electricVehicle));
 		
 		int count = s.count_updateBattery;
 		this.electricVehicle.setBattery(2);
 		assertEquals(count+1, s.count_updateBattery);
+	}
+	
+	@Test
+	public void testSetBatteryIsMinimumZero() {
+		this.electricVehicle.setBattery(-1);
+		assertEquals(this.electricVehicle.getBattery(), 0);
 	}
 }

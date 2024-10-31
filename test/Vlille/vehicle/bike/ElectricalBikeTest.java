@@ -74,5 +74,11 @@ public class ElectricalBikeTest extends BikeFrameTest {
 		assertEquals(count+1, s.count_updateBattery);
 	}
 	
+	@Test
+	public void testSetBatteryIsMinimumZero() {
+		this.electricVehicle.setBattery(-1);
+		assertEquals(this.electricVehicle.getBattery(), 0);
+	}
+	
 }
 

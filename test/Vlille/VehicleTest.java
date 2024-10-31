@@ -108,6 +108,12 @@ public abstract class VehicleTest {
 		assertEquals(count+1, s.count_updateDurability);
 	}
 	
+	@Test
+	public void testSetDurbilityIsMinimumZero() {
+		this.vehicle.setDurability(-1);
+		assertEquals(this.vehicle.getDurability(), 0);
+	}
+	
 }
 
 
