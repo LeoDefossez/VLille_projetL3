@@ -11,26 +11,25 @@ public class VehicleBrokenState extends VehicleState {
 	 */
 	public VehicleBrokenState(Vehicle vehicle) {
 		super(vehicle);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public boolean isUsable() {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
 	@Override
 	public void updateDurability() {
-		// TODO Auto-generated method stub
-
+		if(this.vehicle.getDurability() > 0) {
+			this.vehicle.setVehicleState(new VehicleNormalState(this.vehicle));
+		}
 	}
 
 	@Override
-	public void updateBattery() throws IllegalStateException {
-		// TODO Auto-generated method stub
-
+	public void updateBatteryAux() {
+		//Nothing
 	}
+
 
 	
 }

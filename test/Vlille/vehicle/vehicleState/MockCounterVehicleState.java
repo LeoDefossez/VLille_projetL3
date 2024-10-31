@@ -39,5 +39,10 @@ public class MockCounterVehicleState extends VehicleState{
 		this.count_updateBattery++;
 		
 	}
+
+	@Override
+	public void updateBatteryAux() {
+		// Nothing
+	}
 	
 }

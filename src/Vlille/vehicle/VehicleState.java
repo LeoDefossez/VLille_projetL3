@@ -78,6 +78,16 @@ public abstract class VehicleState {
 	 * set the new battery value of the vehicle
 	 * @throws IllegalStateException if the vehicle is not electrical
 	 */
-	public abstract void updateBattery() throws IllegalStateException;
+	public void updateBattery() throws IllegalStateException{
+		if(!(this.vehicle instanceof ElectricalVehicle)) {
+			throw new IllegalStateException("the vehicle isn't a ElectricalVehicle, this method souldn't be invoked");
+		}
+		this.updateBatteryAux();
+	}
+	
+	/**
+	 * set the new battery value of the vehicle considering the vehicle is known to be Electrical
+	 */
+	public abstract void updateBatteryAux();
 	
 }

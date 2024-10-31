@@ -1,6 +1,7 @@
 package Vlille.vehicle.vehicleState;
 
 import Vlille.Vehicle;
+import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.VehicleState;
 
 public class VehicleNormalState extends VehicleState {
@@ -11,25 +12,26 @@ public class VehicleNormalState extends VehicleState {
 	 */
 	public VehicleNormalState(Vehicle vehicle) {
 		super(vehicle);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public boolean isUsable() {
-		// TODO Auto-generated method stub
-		return false;
+		return true;
 	}
 
 	@Override
 	public void updateDurability() {
-		// TODO Auto-generated method stub
-
+		if(this.vehicle.getDurability() == 0) {
+			this.vehicle.setVehicleState(new VehicleBrokenState(this.vehicle));
+		}
 	}
 
 	@Override
-	public void updateBattery() throws IllegalStateException {
-		// TODO Auto-generated method stub
-
+	public void updateBatteryAux(){
+		ElectricalVehicle v =(ElectricalVehicle) this.vehicle;
+		if(v.getBattery() == 0) {
+			v.setVehicleState(new VehicleDischargedState(v));
+		}
 	}
 
 }
