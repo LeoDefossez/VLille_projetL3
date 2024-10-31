@@ -54,7 +54,8 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 
 	@Override
 	public void setBattery(int battery) {
-		this.battery = battery;
+		this.battery = Math.max(battery, 0);
+		this.state.updateBattery();
 	}
 
 }
