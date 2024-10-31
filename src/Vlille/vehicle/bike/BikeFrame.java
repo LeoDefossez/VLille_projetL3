@@ -2,6 +2,7 @@ package Vlille.vehicle.bike;
 
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
+import Vlille.vehicle.vehicleState.VehicleNormalState;
 
 public abstract class BikeFrame implements Bike {
 	
@@ -17,44 +18,38 @@ public abstract class BikeFrame implements Bike {
 	
 	/**
 	 * Constructor of BikeFrame.
-	 * Initializes the BikeFrame with the specified maximum durability.
-	 * The current durability is set to the maximum durability
-	 * And the initialize it's state with a functional state common between all vehicle .
-	 * 
-	 * @param max_dura the maximum durability of the vehicle
+	 * The current durability is set to the maximum durability of the Bike
+	 * And initialize it's state with a functional state common between all vehicle .
 	 */
 	protected BikeFrame() {
-		//TODO
+		this.durability = this.getMaxDurability();
+		this.state = new VehicleNormalState(this);
 	}
 	
 	@Override
 	public boolean isUsable() {
-		// TODO Auto-generated method stub
-		return false;
+		return this.state.isUsable();
 	}
 
 	@Override
-	public void use(int nbPeriod) throws IllegalArgumentException{
-		// TODO Auto-generated method stub
-
+	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
+		//Exceptions will be throws in the method use of VehicleState
+		this.state.use(nbPeriod);
 	} 
 	
 	@Override
 	public VehicleState getVehicleState() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.state;
 	}
 
 	@Override
 	public int getDurability() {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.durability;
 	}
 
 	@Override
 	public void setDurability(int durability) {
-		// TODO Auto-generated method stub
-
+		this.durability = durability;
 	}
 
 }
