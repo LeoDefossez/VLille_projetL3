@@ -16,53 +16,47 @@ public class BikeEquipment implements Bike {
 	 * @param bike, the bike which is equipped with the BikeEquipement
 	 */
 	protected BikeEquipment(Bike bike) {
-		//TODO
+		this.bike = bike;
 	}
 	
 	@Override
 	public boolean isUsable() {
-		// TODO Auto-generated method stub
-		return false;
+		return this.bike.isUsable();
 	}
 
 	@Override
-	public void use(int nbPeriod)throws IllegalArgumentException{
-		// TODO Auto-generated method stub
-
+	public void use(int nbPeriod){
+		this.bike.use(nbPeriod);
 	}
+	
 	@Override
 	public void accept(Worker worker) {
-		// TODO Auto-generated method stub
+		this.bike.accept(worker);
 	}
 
 	@Override
 	public VehicleState getVehicleState() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.bike.getVehicleState();
 	}
 
 	@Override
 	public String vehicleSpecificity() {
-		// TODO Auto-generated method stub
-		return null;
+		return this.vehicleSpecificity();
 	}
 
 	@Override
 	public int getDurability() {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.bike.getDurability();
 	}
 
 	@Override
 	public void setDurability(int durability) {
-		// TODO Auto-generated method stub
-
+		this.bike.setDurability(durability);
 	}
 
 	@Override
 	public int getMaxDurability() {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.bike.getMaxDurability();
 	}
 
 	
