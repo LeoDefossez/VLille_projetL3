@@ -9,13 +9,12 @@ public abstract class AbstractWorker implements Worker {
 	 * constructor of AbstractWorker
 	 */
 	protected AbstractWorker() {
-		//TODO
+		
 	}
 	
 	@Override
 	public int actOnVehicle(Vehicle v) {
-		// TODO Auto-generated method stub
-		return 0;
+		return v.acceptWorker(this);
 	}
 
 }
