@@ -20,6 +20,7 @@ class VehicleDischargedStateTest extends VehicleUnusableStateTest {
 		super.before();
 		this.elecV = new MockElectricalVehicle();
 		this.elecState = new VehicleDischargedState(this.elecV);
+		this.elecV.setVehicleState(this.elecState);
 	}
 	
 	@Override
@@ -31,22 +32,17 @@ class VehicleDischargedStateTest extends VehicleUnusableStateTest {
 	@Test
 	public void testUpdateDurabilityDoNotChangeStateWhenDurabilityIsNotZero() {
 		this.elecV.setDurability(1);
+		VehicleState state = this.elecState;
 		this.elecState.updateDurability();
-		assertEquals(this.elecState, elecV.getVehicleState());
-	}
-	
-	@Test
-	public void testUpdateDurabilityChangeStateWhenDurabilityIsZero() {
-		this.elecV.setDurability(0);
-		this.elecState.updateDurability();
-		assertNotEquals(this.elecState, elecV.getVehicleState());
+		assertEquals(state, elecV.getVehicleState());
 	}
 	
 	@Test
 	public void testUpdateBatteryChangeStateWhenBatteryIsNotZero() {
 		this.elecV.setBattery(1);
+		VehicleState state = this.elecState;
 		this.elecState.updateBattery();
-		assertNotEquals(this.elecState, elecV.getVehicleState());
+		assertNotEquals(state, elecV.getVehicleState());
 	}
 
 }

@@ -19,6 +19,7 @@ class VehicleNormalStateTest extends VehicleUsableStateTest {
 		super.before();
 		this.elecV = new MockElectricalVehicle();
 		this.elecState = new VehicleNormalState(this.elecV);
+		this.elecV.setVehicleState(this.elecState);
 	}
 	
 	@Override
@@ -30,29 +31,33 @@ class VehicleNormalStateTest extends VehicleUsableStateTest {
 	@Test
 	public void testUpdateDurabilityDoNotChangeStateWhenDurabilityIsNotZero() {
 		this.elecV.setDurability(1);
+		VehicleState state = this.elecState;
 		this.elecState.updateDurability();
-		assertEquals(this.elecState, elecV.getVehicleState());
+		assertEquals(state, elecV.getVehicleState());
 	}
 	
 	@Test
 	public void testUpdateDurabilityChangeStateWhenDurabilityIsZero() {
 		this.elecV.setDurability(0);
+		VehicleState state = this.elecState;
 		this.elecState.updateDurability();
-		assertNotEquals(this.elecState, elecV.getVehicleState());
+		assertNotEquals(state, elecV.getVehicleState());
 	}
 	
 	@Test
 	public void testUpdateBatteryDoNotChangeStateWhenBatteryIsNotZero() {
 		this.elecV.setBattery(1);
+		VehicleState state = this.elecState;
 		this.elecState.updateBattery();
-		assertEquals(this.elecState, elecV.getVehicleState());
+		assertEquals(state, elecV.getVehicleState());
 	}
 	
 	@Test
 	public void testUpdateBatteryChangeStateWhenBatteryIsZero() {
 		this.elecV.setBattery(0);
+		VehicleState state = this.elecState;
 		this.elecState.updateBattery();
-		assertNotEquals(this.elecState, elecV.getVehicleState());
+		assertNotEquals(state, elecV.getVehicleState());
 	}
 	
 }
