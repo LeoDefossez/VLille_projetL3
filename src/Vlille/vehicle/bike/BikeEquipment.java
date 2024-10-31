@@ -31,8 +31,8 @@ public class BikeEquipment implements Bike {
 	}
 	
 	@Override
-	public void accept(Worker worker) {
-		this.bike.accept(worker);
+	public void acceptWorker(Worker worker) {
+		this.bike.acceptWorker(worker);
 	}
 
 	@Override

@@ -38,7 +38,7 @@ public abstract class BikeEquipmentTest extends BikeTest {
 	@Test
 	public void testAcceptCountOfBikeOne(){
 		int count = MockBikeCounter.count_accept;
-		this.vehicle.accept(new MockWorkerCounter());
+		this.vehicle.acceptWorker(new MockWorkerCounter());
 		assertEquals(count +1 ,MockBikeCounter.count_accept);
 	}
 	
@@ -121,9 +121,9 @@ class MockBikeCounter extends ElectricalBike{
 	}
 
 	@Override
-	public void accept(Worker worker) {
+	public void acceptWorker(Worker worker) {
 		count_accept++;
-		super.accept(worker);
+		super.acceptWorker(worker);
 	}
 
 	@Override

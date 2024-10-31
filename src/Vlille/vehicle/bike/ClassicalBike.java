@@ -19,7 +19,7 @@ public class ClassicalBike extends BikeFrame {
 	}
 	
 	@Override
-	public void accept(Worker worker) {
+	public void acceptWorker(Worker worker) {
 		worker.actOnVehicle(this);
 	}
 

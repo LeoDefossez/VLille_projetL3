@@ -32,7 +32,7 @@ public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
 	}
 	
 	@Override
-	public void accept(Worker worker) {
+	public void acceptWorker(Worker worker) {
 		worker.actOnVehicle(this);
 	}
 	
