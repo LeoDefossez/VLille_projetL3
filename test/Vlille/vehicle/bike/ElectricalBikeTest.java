@@ -59,14 +59,17 @@ public class ElectricalBikeTest extends BikeFrameTest {
 		assertFalse(this.electricVehicle.isUsable());
 		
 		int battery = this.electricVehicle.getBattery();
-		this.electricVehicle.use(1);
-		assertNotEquals(battery, this.electricVehicle.getBattery());
+		try {
+			this.electricVehicle.use(1);
+		}catch(IllegalStateException e) {}
+		
+		assertEquals(battery, this.electricVehicle.getBattery());
 	}
 	
 	@Test
 	public void testSetBatteryUsesUpdateBatteryFromState() {
 		MockCounterVehicleState s = new MockCounterVehicleState(this.electricVehicle);
-		this.vehicle.setVehicleState(new MockCounterVehicleState(this.electricVehicle));
+		this.electricVehicle.setVehicleState(s);
 		
 		int count = s.count_updateBattery;
 		this.electricVehicle.setBattery(2);

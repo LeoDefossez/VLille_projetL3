@@ -10,6 +10,7 @@ import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
+import Vlille.worker.MockWorkerCounter;
 
 public abstract class BikeEquipmentTest extends BikeTest {
 
@@ -37,7 +38,7 @@ public abstract class BikeEquipmentTest extends BikeTest {
 	@Test
 	public void testAcceptCountOfBikeOne(){
 		int count = MockBikeCounter.count_accept;
-		this.vehicle.accept(null);
+		this.vehicle.accept(new MockWorkerCounter());
 		assertEquals(count +1 ,MockBikeCounter.count_accept);
 	}
 	

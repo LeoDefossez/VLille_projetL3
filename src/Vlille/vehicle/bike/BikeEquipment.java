@@ -46,7 +46,7 @@ public class BikeEquipment implements Bike {
 
 	@Override
 	public String vehicleSpecificity() {
-		return this.vehicleSpecificity();
+		return this.bike.vehicleSpecificity();
 	}
 
 	@Override
