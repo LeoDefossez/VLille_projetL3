@@ -1,6 +1,5 @@
 package Vlille.vehicleEmplacement.abstractEmplacement;
 
-import Vlille.Vehicle;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.vehicleEmplacement.AbstractEmplacement;

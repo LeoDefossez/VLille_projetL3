@@ -27,7 +27,6 @@ public class Emplacement_Worker_adapterTest extends WorkerTest {
 
 	@Override
 	protected Worker createWorker() {
-		// TODO Auto-generated method stub
 		return new Emplacement_Worker_adapter(this.emplacement);
 	}
 
@@ -39,6 +38,7 @@ public class Emplacement_Worker_adapterTest extends WorkerTest {
 		
 		this.emplacement.setVehicle(v);
 		
+		this.emplacement.actOnVehicle(v);
 		assertEquals(count_sup +1, this.emplacement.count_actOnVehicle_superclass);
 		assertEquals(count_sub +1, this.emplacement.count_actOnVehicle_subclasses);
 	}
@@ -48,19 +48,17 @@ class MockCounterVehicleEmplacement extends AbstractEmplacement {
 	
 	public int count_actOnVehicle_superclass;
 	public int count_actOnVehicle_subclasses;
-	private Vehicle v;
 	
 	public MockCounterVehicleEmplacement() {
 		super();
 		count_actOnVehicle_superclass = 0;
 		count_actOnVehicle_subclasses = 0;
-		v = null;
 	}
 	
 	@Override
 	public int actOnVehicle(Vehicle v) {
 		count_actOnVehicle_superclass++;
-		return 0;
+		return super.actOnVehicle(v);
 	}
 
 	@Override
@@ -74,27 +72,4 @@ class MockCounterVehicleEmplacement extends AbstractEmplacement {
 		count_actOnVehicle_subclasses++;
 		return 0;
 	}
-
-	@Override
-	public void setVehicle(Vehicle v) throws IllegalStateException {
-		this.v = v;
-	}
-
-	@Override
-	public Vehicle removeVehicle() throws IllegalStateException {
-		Vehicle res = this.v;
-		this.v = null;
-		return res;
-	}
-
-	@Override
-	public Vehicle getVehicle() {
-		return this.v;
-	}
-
-	@Override
-	public Boolean isUsed() {
-		return !( v == null);
-	}
-	
 }

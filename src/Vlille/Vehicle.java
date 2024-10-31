@@ -1,7 +1,6 @@
 package Vlille;
 
 import Vlille.vehicle.VehicleState;
-import Vlille.vehicle.bike.BikeFrame;
 
 public interface Vehicle {
 	

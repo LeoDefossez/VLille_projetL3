@@ -57,9 +57,4 @@ public abstract class VehicleEmplacementTest {
 		
 		assertThrows(IllegalStateException.class, () -> this.emplacement.removeVehicle());
 	}
-	
-	
-	
-	
-
 }

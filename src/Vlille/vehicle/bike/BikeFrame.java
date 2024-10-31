@@ -1,7 +1,6 @@
 package Vlille.vehicle.bike;
 
 import Vlille.Vehicle;
-import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
