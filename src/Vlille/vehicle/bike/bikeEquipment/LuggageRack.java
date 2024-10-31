@@ -11,13 +11,11 @@ public class LuggageRack extends BikeEquipment {
 	 */
 	protected LuggageRack(Bike bike) {
 		super(bike);
-		// TODO Auto-generated constructor stub
 	}
 	
 	@Override
 	public String vehicleSpecificity() {
-		// TODO Auto-generated method stub
-		return null;
+		return super.vehicleSpecificity() + ", equipped with a LuggageRack";
 	}
 
 }
