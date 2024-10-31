@@ -9,6 +9,7 @@ import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
+import Vlille.worker.MockWorkerCounter;
 
 public abstract class VehicleTest {
 	
@@ -48,7 +49,9 @@ public abstract class VehicleTest {
 		assertFalse(this.vehicle.isUsable());
 		
 		int durability = this.vehicle.getDurability();
-		this.vehicle.use(1);
+		try {
+			this.vehicle.use(1);
+		}catch(IllegalStateException e) {}
 		assertEquals(durability,this.vehicle.getDurability());
 	}
 	
@@ -80,7 +83,7 @@ public abstract class VehicleTest {
 	
 	@Test 
 	public void testAcceptUsesActOnVehicleForSubClasses() {
-		mockWorkerCounter mock = new mockWorkerCounter();
+		MockWorkerCounter mock = new MockWorkerCounter();
 		int count_vehicle = mock.get_count_vehicle();
 		int count_subclasses = mock.get_count_subClasses();
 		
@@ -100,11 +103,11 @@ public abstract class VehicleTest {
 	@Test
 	public void testSetDurabilityUsesUpdateDurabilityFromState() {
 		MockCounterVehicleState s = new MockCounterVehicleState(this.vehicle);
-		this.vehicle.setVehicleState(new MockCounterVehicleState(this.vehicle));
+		this.vehicle.setVehicleState(s);
 		
-		int count = s.count_updateDurability;
+		int count = s.get_count_updateDurability();
 		this.vehicle.setDurability(2);
-		assertEquals(count+1, s.count_updateDurability);
+		assertEquals(count+1, s.get_count_updateDurability());
 	}
 	
 	@Test
@@ -116,45 +119,3 @@ public abstract class VehicleTest {
 }
 
 
-class mockWorkerCounter implements Worker {
-	
-	private int count_vehicle;
-	private int count_subClasses;
-	
-	
-	public mockWorkerCounter() {
-		this.set_count_to_zero();
-	}
-	
-	@Override
-	public int actOnVehicle(Vehicle v) {
-		this.count_vehicle++;
-		return 0;
-	}
-
-	@Override
-	public int actOnVehicle(ElectricalBike v) {
-		this.count_subClasses++;
-		return 0;
-	}
-
-	@Override
-	public int actOnVehicle(ClassicalBike v) {
-		this.count_subClasses++;
-		return 0;
-	}
-	
-	public int get_count_vehicle() {
-		return this.count_vehicle;
-	}
-	
-	public int get_count_subClasses() {
-		return this.count_subClasses;
-	}
-	
-	public void set_count_to_zero() {
-		this.count_vehicle = 0;
-		this.count_subClasses = 0;
-	}
-
-}

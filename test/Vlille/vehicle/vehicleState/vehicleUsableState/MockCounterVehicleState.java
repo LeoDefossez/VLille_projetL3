@@ -30,19 +30,26 @@ public class MockCounterVehicleState extends VehicleState{
 
 	@Override
 	public void updateDurability() {
-		this.count_updateDurability++;
-		
+		this.count_updateDurability += 1;
 	}
 
 	@Override
 	public void updateBattery() throws IllegalStateException {
-		this.count_updateBattery++;
+		this.count_updateBattery += 1;
 		
 	}
 
 	@Override
 	public void updateBatteryAux() {
 		// Nothing
+	}
+	
+	public int get_count_updateDurability() {
+		return this.count_updateDurability ;
+	}
+	
+	public int get_count_updateBattery() {
+		return this.count_updateBattery ;
 	}
 	
 }
