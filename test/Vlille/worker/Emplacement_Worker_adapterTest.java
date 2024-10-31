@@ -12,6 +12,7 @@ import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.vehicleEmplacement.AbstractEmplacement;
+import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
 
 public class Emplacement_Worker_adapterTest extends WorkerTest {
 	

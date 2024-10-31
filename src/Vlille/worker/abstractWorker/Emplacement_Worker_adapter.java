@@ -1,12 +1,11 @@
-package Vlille.worker;
+package Vlille.worker.abstractWorker;
 
-import Vlille.Vehicle;
 import Vlille.VehicleEmplacement;
-import Vlille.Worker;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
+import Vlille.worker.AbstractWorker;
 
-public class Emplacement_Worker_adapter implements Worker {
+public class Emplacement_Worker_adapter extends AbstractWorker {
 	
 	/**
 	 * the emplacement to adapt as a worker
@@ -18,25 +17,17 @@ public class Emplacement_Worker_adapter implements Worker {
 	 * @param e, the emplacement to use as a worker
 	 */
 	public Emplacement_Worker_adapter(VehicleEmplacement e) {
-		//TODO
-	}
-	
-	@Override
-	public int actOnVehicle(Vehicle v) {
-		// TODO Auto-generated method stub
-		return 0;
+		this.emplacement = e;
 	}
 
 	@Override
 	public int actOnVehicle(ElectricalBike v) {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.emplacement.actOnVehicle(v);
 	}
 
 	@Override
 	public int actOnVehicle(ClassicalBike v) {
-		// TODO Auto-generated method stub
-		return 0;
+		return this.emplacement.actOnVehicle(v);
 	}
 
 }
