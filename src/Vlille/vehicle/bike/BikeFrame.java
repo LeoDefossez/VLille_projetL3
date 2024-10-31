@@ -3,7 +3,7 @@ package Vlille.vehicle.bike;
 import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
-import Vlille.vehicle.vehicleState.VehicleNormalState;
+import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 public abstract class BikeFrame implements Bike {
 	

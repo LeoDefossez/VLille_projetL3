@@ -1,10 +1,12 @@
-package Vlille.vehicle.vehicleState;
+package Vlille.vehicle.vehicleState.vehicleUsableState;
 
 import Vlille.Vehicle;
 import Vlille.vehicle.ElectricalVehicle;
-import Vlille.vehicle.VehicleState;
+import Vlille.vehicle.vehicleState.VehicleUsableState;
+import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleBrokenState;
+import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleDischargedState;
 
-public class VehicleNormalState extends VehicleState {
+public class VehicleNormalState extends VehicleUsableState {
 	
 	/**
 	 * Constructor of VehicleNormalState
@@ -12,11 +14,6 @@ public class VehicleNormalState extends VehicleState {
 	 */
 	public VehicleNormalState(Vehicle vehicle) {
 		super(vehicle);
-	}
-
-	@Override
-	public boolean isUsable() {
-		return true;
 	}
 
 	@Override

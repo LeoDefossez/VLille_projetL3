@@ -38,11 +38,11 @@ public abstract class VehicleState {
 	 * @throws IllegalStateException if the vehicle is unusable
 	 */
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
-		if(! this.isUsable()) {
-			throw new IllegalStateException("Unexpected use of \"use\" the Vehicle is not Usable");
-		}
 		if(nbPeriod <= 0) {
 			throw new IllegalArgumentException("Period given is invalid. Expected a strictly positive period");
+		}
+		if(! this.isUsable()) {
+			throw new IllegalStateException("Unexpected use of \"use\" the Vehicle is not Usable");
 		}
 		if(this.vehicle instanceof ElectricalVehicle){
 			ElectricalVehicle v = (ElectricalVehicle) this.vehicle;
