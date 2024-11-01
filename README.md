@@ -58,8 +58,8 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 5. Réfléchir plus profondément au états du véhicules ou réfléchir à la modélisation des stations et du centre de controle
 
 #### Uml Actuel
-- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Projet_S5_COO_1er_idee.png?ref_type=heads)
-- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_1er_idee.png?ref_type=heads)
+- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
 
 
 ## semaine du 21 au 27 octobre
@@ -98,5 +98,5 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 
 
 #### Uml actuel
-- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Projet_S5_COO_2e_idee.png?ref_type=heads)
-- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_2e_idee.drawio.png?ref_type=heads)
+- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
