@@ -78,19 +78,19 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 
 ###### testes de vehicle states 
 - ils sont fortements dépendants de la methode isUsable
-- solution prise: création de classes intermdiaire VehicleUsableState et VehicleUnusableState
+- solution prise: création de classes intermediaire VehicleUsableState et VehicleUnusableState
 
 ###### problème d'états simultanés (des semaines précédentes)
-- actuellement un vehicule ne peut pas avoir d'états simultanés.
-Due aux methodes updateDurability et updateBattery, qui sont lancées à chaque utilisation de setDurability et setBattery,
+- actuellement un vehicule ne peut pas avoir plusieurs états simultanéments.
+- Due aux methodes updateDurability et updateBattery, qui sont lancées à chaque utilisation de setDurability et setBattery,
 l'états peut se mettre à jour en fonction de certaines caractéristiques du vélo. Ce qui permet d'atteindre la solution suivante:
-- A toute création d'états on lance toute les methodes updates, qui permettent de verifier que l'état crée est valide
+ A toute création d'états on lance toute les methodes updates, qui permettent de verifier que l'état crée est défini bien celui du vehicule.
 - Cependant le problème de cette solution, est que nous ne connaissons que un seuls des problème que le vehicule possède,
  et de plus un état inutilisable ne doit pas faire d'update vers un autre état inutilisable. 
  Sinon la modélisation du constructeurs des états pourrais crée une boucle infinie.
  
 ###### Modelisation de l'adapter entre les worker et les emplacements
-- les emplacements s'adapte par eux même, qui est un comportement qui me semble étrange.
+- les emplacements s'adapte par eux même vers la classe worker, qui est un comportement qui me semble étrange.
 
 #### Objectifs à suivres
 - modélisations du reste du projet
