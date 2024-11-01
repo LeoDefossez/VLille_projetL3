@@ -58,5 +58,45 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 5. Réfléchir plus profondément au états du véhicules ou réfléchir à la modélisation des stations et du centre de controle
 
 #### Uml Actuel
-- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Projet_S5_COO_1e.png?ref_type=heads)
-- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Idee_State_Composite_1e.png?ref_type=heads)
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Projet_S5_COO_1er_idee.png?ref_type=heads)
+- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
+
+
+## semaine du 21 au 27 octobre
+- semaine de DS : aucune avancée
+
+## semaine du 28 octobre au 3 novembre
+#### Approche TDD 
+- création et documentation de chacunes de classes 
+- création des classes de testes
+- implémentation des classes
+
+#### Problèmes particuliers (et solutions)
+###### création de classes de testes abstraites pour les interfaces
+- la classes ElectricalBike, devrait dans ce cas heriter de deux classes de testes
+- solution prise: elle herite de la classe de teste de BikeFrame, et recode les testes de ElectricalVehicle
+
+###### testes de vehicle states 
+- ils sont fortements dépendants de la methode isUsable
+- solution prise: création de classes intermdiaire VehicleUsableState et VehicleUnusableState
+
+###### problème d'états simultanés (des semaines précédentes)
+- actuellement un vehicule ne peut pas avoir d'états simultanés.
+Due aux methodes updateDurability et updateBattery, qui sont lancées à chaque utilisation de setDurability et setBattery,
+l'états peut se mettre à jour en fonction de certaines caractéristiques du vélo. Ce qui permet d'atteindre la solution suivante:
+- A toute création d'états on lance toute les methodes updates, qui permettent de verifier que l'état crée est valide
+- Cependant le problème de cette solution, est que nous ne connaissons que un seuls des problème que le vehicule possède,
+ et de plus un état inutilisable ne doit pas faire d'update vers un autre état inutilisable. 
+ Sinon la modélisation du constructeurs des états pourrais crée une boucle infinie.
+ 
+###### Modelisation de l'adapter entre les worker et les emplacements
+- les emplacements s'adapte par eux même, qui est un comportement qui me semble étrange.
+
+#### Objectifs à suivres
+- modélisations du reste du projet
+- appliquer le pattern composite aux états des vehicules
+
+
+#### Uml actuel
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Projet_S5_COO_2e_idee.png?ref_type=heads)
+- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/raw/leo/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
