@@ -1,10 +1,13 @@
 package Vlille.worker.abstractWorker;
 
-import Vlille.Vehicle;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.worker.AbstractWorker;
 
+/**
+ * Repairer class
+ * the Repairer is a worker that restore the durability of a damaged vehicle
+ */
 public class Repairer extends AbstractWorker {
 
 	

@@ -2,6 +2,10 @@ package Vlille.vehicle;
 
 import Vlille.Vehicle;
 
+/**
+ * ElectricalVehicle interface
+ * Giving a range of different methods applicable on all ElectricalVehicles
+ */
 public interface ElectricalVehicle extends Vehicle {
 	
 	/**

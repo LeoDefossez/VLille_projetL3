@@ -5,6 +5,10 @@ import Vlille.VehicleEmplacement;
 import Vlille.Worker;
 import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
 
+/**
+ * AbstractEmplacement class
+ * Giving the common behavior between all Emplacements
+ */
 public abstract class AbstractEmplacement implements VehicleEmplacement {
 	
 	/**

@@ -5,6 +5,10 @@ import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.worker.AbstractWorker;
 
+/**
+ * Emplacement_Worker_adapter
+ * an adapter to permit emplacements to act like a worker
+ */
 public class Emplacement_Worker_adapter extends AbstractWorker {
 	
 	/**

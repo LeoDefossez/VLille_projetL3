@@ -3,7 +3,11 @@ package Vlille.vehicle.bike;
 import Vlille.Worker;
 import Vlille.vehicle.ElectricalVehicle;
 
-public class ElectricalBike extends BikeFrame implements ElectricalVehicle {
+/**
+ * ElectricalBike class
+ * Represent the electrical bikes
+ */
+public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 	
 	/**
 	 * the max durability of every ElectricalBike

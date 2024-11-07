@@ -4,6 +4,11 @@ import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 import Vlille.vehicleEmplacement.AbstractEmplacement;
 
+/**
+ * ALLInOneEmplacement class
+ * Represent an Emplacement with that can apply a lot of effects on vehicles
+ * Like recharging electrical vehicles
+ */
 public class ALLInOneEmplacement extends AbstractEmplacement {
 	
 	/**

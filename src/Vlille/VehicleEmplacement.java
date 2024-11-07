@@ -3,6 +3,10 @@ package Vlille;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 
+/**
+ * VehicleEmplacement interface
+ * Giving a range of different methods applicable on all VehicleEmplacements
+ */
 public interface VehicleEmplacement {
 	
 	/**

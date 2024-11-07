@@ -3,6 +3,10 @@ package Vlille.vehicle.bike.bikeEquipment;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.bike.BikeEquipment;
 
+/**
+ * LuggageRack class
+ * Represent the LuggageRack a bike can be equipped with
+ */
 public class LuggageRack extends BikeEquipment {
 	
 	/**

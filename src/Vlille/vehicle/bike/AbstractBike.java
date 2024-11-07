@@ -5,7 +5,11 @@ import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
-public abstract class BikeFrame implements Bike {
+/**
+ * AbstractBike class
+ * Giving the common behavior between all Bikes
+ */
+public abstract class AbstractBike implements Bike {
 	
 	/**
 	 * the current durability of the Bike
@@ -22,7 +26,7 @@ public abstract class BikeFrame implements Bike {
 	 * The current durability is set to the maximum durability of the Bike
 	 * And initialize it's state with a functional state common between all vehicle .
 	 */
-	protected BikeFrame() {
+	protected AbstractBike() {
 		this.durability = this.getMaxDurability();
 		this.state = new VehicleNormalState(this);
 	}

@@ -6,6 +6,10 @@ import Vlille.vehicle.vehicleState.VehicleUsableState;
 import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleBrokenState;
 import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleDischargedState;
 
+/**
+ * VehicleNormalState class
+ * Represent the state of an vehicle with no current problem
+ */
 public class VehicleNormalState extends VehicleUsableState {
 	
 	/**

@@ -4,6 +4,10 @@ import Vlille.Vehicle;
 import Vlille.vehicle.vehicleState.VehicleUnusableState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
+/**
+ * VehicleBrokenState class
+ * Represent the state of a vehicle with no durability left
+ */
 public class VehicleBrokenState extends VehicleUnusableState {
 	
 	/**

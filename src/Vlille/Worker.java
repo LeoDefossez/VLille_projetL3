@@ -3,6 +3,10 @@ package Vlille;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
 
+/**
+ * Worker interface
+ * Giving a range of different methods applicable on all Workers
+ */
 public interface Worker {
 	
 	/**

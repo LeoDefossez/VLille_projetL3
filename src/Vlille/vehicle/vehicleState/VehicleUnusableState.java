@@ -3,6 +3,10 @@ package Vlille.vehicle.vehicleState;
 import Vlille.Vehicle;
 import Vlille.vehicle.VehicleState;
 
+/**
+ * VehicleUnusableState class
+ * Giving the common behavior between all unusable States
+ */
 public abstract class VehicleUnusableState extends VehicleState {
 	
 	/**

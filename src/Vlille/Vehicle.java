@@ -2,6 +2,10 @@ package Vlille;
 
 import Vlille.vehicle.VehicleState;
 
+/**
+ * Vehicle interface
+ * Giving a range of different methods applicable on all vehicles
+ */
 public interface Vehicle {
 	
 	/**

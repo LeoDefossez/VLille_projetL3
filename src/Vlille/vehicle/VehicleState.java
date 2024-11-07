@@ -2,6 +2,10 @@ package Vlille.vehicle;
 
 import Vlille.Vehicle;
 
+/**
+ * VehicleState class
+ * Giving the common behavior between all VehicleStates
+ */
 public abstract class VehicleState {
 	
 	/**

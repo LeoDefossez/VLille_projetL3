@@ -3,6 +3,10 @@ package Vlille.vehicle.bike.bikeEquipment;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.bike.BikeEquipment;
 
+/**
+ * Basket class
+ * Represent the Basket a bike can be equipped with
+ */
 public class Basket extends BikeEquipment {
 	
 	/**

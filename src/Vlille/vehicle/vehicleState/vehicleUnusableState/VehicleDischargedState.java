@@ -5,6 +5,10 @@ import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.vehicleState.VehicleUnusableState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
+/**
+ * VehicleDischargedState class
+ * Represent the state of an electrical vehicle with no battery left
+ */
 public class VehicleDischargedState extends VehicleUnusableState {
 	
 	/**

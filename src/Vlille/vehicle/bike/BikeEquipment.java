@@ -5,6 +5,10 @@ import Vlille.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
 
+/**
+ * BikeEquipment class
+ * Giving the common behavior between all BikeEquipments
+ */
 public class BikeEquipment implements Bike {
 	
 	/**

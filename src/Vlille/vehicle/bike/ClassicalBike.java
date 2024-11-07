@@ -2,7 +2,11 @@ package Vlille.vehicle.bike;
 
 import Vlille.Worker;
 
-public class ClassicalBike extends BikeFrame {
+/**
+ * ClassicalBike class
+ * Represent the classical bikes
+ */
+public class ClassicalBike extends AbstractBike {
 	
 	/**
 	 * the max durability of every ClassicalBike

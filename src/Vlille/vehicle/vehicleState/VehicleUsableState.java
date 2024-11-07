@@ -2,7 +2,11 @@ package Vlille.vehicle.vehicleState;
 
 import Vlille.Vehicle;
 import Vlille.vehicle.VehicleState;
-
+	
+/**
+ * VehicleUsableState class
+ * Giving the common behavior between all usable States
+ */
 public abstract class VehicleUsableState extends VehicleState {
 
 	/**
