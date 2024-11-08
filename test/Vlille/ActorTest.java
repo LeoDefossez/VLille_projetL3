@@ -23,7 +23,7 @@ public abstract class ActorTest {
 		mockCounterVehicle v = new mockCounterVehicle();
 		int count = v.count_accept;
 		
-		createActor().actOnVehicle((Vehicle) v);
+		this.actor.actOnVehicle((Vehicle) v);
 		assertEquals(count +1 , v.count_accept);
 	}
 

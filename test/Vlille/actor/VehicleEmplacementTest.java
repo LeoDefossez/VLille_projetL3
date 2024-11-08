@@ -14,6 +14,7 @@ public abstract class VehicleEmplacementTest extends ActorTest{
 	
 	@BeforeEach
 	public void before() {
+		super.before();
 		this.emplacement = (VehicleEmplacement) createActor();
 	}
 	
