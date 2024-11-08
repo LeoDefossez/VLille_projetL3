@@ -113,8 +113,8 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - supresion de l'adapteur entre les emplacements et les acteurs,
  car celui-ci ne pouvait pas suivre le pattern adapter du au pattern visitor entre les emplacements et les véhicules
 - mise en place d'une classe commune entre les worker et les emplacements
-- [UML avant modification] (https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-1idee.drawio.png?ref_type=heads)
-- [UML après modification] (https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-2idee.drawio.png?ref_type=heads)
+- [UML avant modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-1idee.drawio.png?ref_type=heads)
+- [UML après modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-2idee.drawio.png?ref_type=heads)
 
 
 
