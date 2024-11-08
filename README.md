@@ -110,7 +110,7 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - ajout d'un observer sur les état des véhicules et sur les stations
 
 #### modification entre les worker et les emplacements
-- supresion de l'adapteur entre les emplacements et les acteurs,
+- suppresion de l'adapteur entre les emplacements et les acteurs,
  car celui-ci ne pouvait pas suivre le pattern adapter du au pattern visitor entre les emplacements et les véhicules
 - mise en place d'une classe commune entre les worker et les emplacements
 - [UML avant modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-1idee.drawio.png?ref_type=heads)
