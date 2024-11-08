@@ -1,5 +1,6 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Actor;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 import Vlille.vehicle.Bike;
@@ -35,8 +36,8 @@ public class BikeEquipment implements Bike {
 	}
 	
 	@Override
-	public int acceptWorker(Worker worker) {
-		return this.bike.acceptWorker(worker);
+	public int acceptActor(Actor actor) {
+		return this.bike.acceptActor(actor);
 	}
 
 	@Override

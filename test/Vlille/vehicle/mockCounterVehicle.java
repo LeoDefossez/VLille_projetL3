@@ -22,7 +22,7 @@ public class mockCounterVehicle implements Vehicle{
 	}
 
 	@Override
-	public int acceptWorker(Worker worker) {
+	public int acceptActor(Actor actor) {
 		count_accept++;
 		return 0;
 	}

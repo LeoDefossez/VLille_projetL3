@@ -3,7 +3,6 @@ package Vlille.actor.vehicleEmplacement;
 import Vlille.Vehicle;
 import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.Worker;
-import Vlille.actor.worker.abstractWorker.Emplacement_Worker_adapter;
 
 /**
  * AbstractEmplacement class
@@ -29,8 +28,7 @@ public abstract class AbstractEmplacement implements VehicleEmplacement {
 	 * @return the remaining number of period the emplacement can act on the vehicle
 	 */
 	public int actOnVehicle(Vehicle v) {
-		Worker w = new Emplacement_Worker_adapter(this);
-		return w.actOnVehicle(v);
+		return v.acceptActor(this);
 	}
 	
 	@Override

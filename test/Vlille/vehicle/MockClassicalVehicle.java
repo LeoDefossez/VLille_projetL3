@@ -25,7 +25,7 @@ public class MockClassicalVehicle implements Vehicle {
 	}
 
 	@Override
-	public int acceptWorker(Worker worker) {
+	public int acceptActor(Actor actor) {
 		return 0;
 	}
 

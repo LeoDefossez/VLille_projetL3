@@ -85,7 +85,7 @@ public abstract class VehicleTest {
 		int count_vehicle = mock.get_count_vehicle();
 		int count_subclasses = mock.get_count_subClasses();
 		
-		this.vehicle.acceptWorker(mock);
+		this.vehicle.acceptActor(mock);
 		assertEquals(count_vehicle, mock.get_count_vehicle());
 		assertEquals(count_subclasses +1 , mock.get_count_subClasses());
 	}

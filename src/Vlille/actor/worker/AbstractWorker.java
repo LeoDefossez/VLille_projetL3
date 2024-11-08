@@ -18,7 +18,7 @@ public abstract class AbstractWorker implements Worker {
 	
 	@Override
 	public int actOnVehicle(Vehicle v) {
-		return v.acceptWorker(this);
+		return v.acceptActor(this);
 	}
 
 }

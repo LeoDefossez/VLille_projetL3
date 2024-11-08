@@ -1,5 +1,6 @@
 package Vlille.vehicle.bike;
 
+import Vlille.Actor;
 import Vlille.actor.Worker;
 
 /**
@@ -23,8 +24,8 @@ public class ClassicalBike extends AbstractBike {
 	}
 	
 	@Override
-	public int acceptWorker(Worker worker) {
-		return worker.actOnVehicle(this);
+	public int acceptActor(Actor actor) {
+		return actor.actOnVehicle(this);
 	}
 
 	@Override
