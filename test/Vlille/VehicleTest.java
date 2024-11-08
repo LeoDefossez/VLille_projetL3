@@ -91,12 +91,21 @@ public abstract class VehicleTest {
 	}
 	
 	@Test
-	public void testSetVehicleThrowExceptionWhenNotTheSameVehicle(){
+	public void testSetVehicleThrowExceptionWhenNotTheSameTypeOfVehicle(){
 		MockElectricalVehicle v = new MockElectricalVehicle();
 		MockCounterVehicleState s = new MockCounterVehicleState(v);
 		
 		assertThrows(IllegalArgumentException.class, () ->this.vehicle.setVehicleState(s));
 	}
+	
+	@Test
+	public void testSetVehicleThrowExceptionWhenNotTheSameVehicleButSameType(){
+		Vehicle v = createUsableVehicle();
+		MockCounterVehicleState s = new MockCounterVehicleState(v);
+		
+		assertThrows(IllegalArgumentException.class, () ->this.vehicle.setVehicleState(s));
+	}
+	
 	
 	@Test
 	public void testSetDurabilityUsesUpdateDurabilityFromState() {
