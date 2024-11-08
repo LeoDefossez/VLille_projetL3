@@ -1,8 +1,6 @@
 package Vlille.vehicle.bike;
 
 import Vlille.Actor;
-import Vlille.Vehicle;
-import Vlille.actor.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
 

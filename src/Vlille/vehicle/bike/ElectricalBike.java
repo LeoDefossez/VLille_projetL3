@@ -1,7 +1,6 @@
 package Vlille.vehicle.bike;
 
 import Vlille.Actor;
-import Vlille.actor.Worker;
 import Vlille.vehicle.ElectricalVehicle;
 
 /**

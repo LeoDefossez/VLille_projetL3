@@ -2,7 +2,6 @@ package Vlille.actor.vehicleEmplacement;
 
 import Vlille.Vehicle;
 import Vlille.actor.VehicleEmplacement;
-import Vlille.actor.Worker;
 
 /**
  * AbstractEmplacement class

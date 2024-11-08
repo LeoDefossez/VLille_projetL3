@@ -1,7 +1,6 @@
 package Vlille.vehicle;
 
-import Vlille.Vehicle;
-import Vlille.actor.Worker;
+import Vlille.Actor;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 public class MockElectricalVehicle implements ElectricalVehicle {

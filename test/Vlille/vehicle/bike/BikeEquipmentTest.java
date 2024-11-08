@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import Vlille.Actor;
 import Vlille.Vehicle;
-import Vlille.actor.Worker;
 import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
@@ -120,9 +120,9 @@ class MockBikeCounter extends ElectricalBike{
 	}
 
 	@Override
-	public int acceptWorker(Worker worker) {
+	public int acceptActor(Actor actor) {
 		count_accept++;
-		super.acceptWorker(worker);
+		super.acceptActor(actor);
 		return 0;
 	}
 

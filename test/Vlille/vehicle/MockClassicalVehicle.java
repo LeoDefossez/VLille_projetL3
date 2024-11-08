@@ -1,7 +1,7 @@
 package Vlille.vehicle;
 
+import Vlille.Actor;
 import Vlille.Vehicle;
-import Vlille.actor.Worker;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 public class MockClassicalVehicle implements Vehicle {

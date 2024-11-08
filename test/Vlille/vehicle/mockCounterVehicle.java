@@ -1,7 +1,7 @@
 package Vlille.vehicle;
 
+import Vlille.Actor;
 import Vlille.Vehicle;
-import Vlille.actor.Worker;
 
 public class mockCounterVehicle implements Vehicle{
 	
