@@ -100,3 +100,9 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 #### Uml actuel
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_2e_idee.drawio.png?ref_type=heads)
 - [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
+
+
+
+## semaine du 4 au 10 novembre
+
+
