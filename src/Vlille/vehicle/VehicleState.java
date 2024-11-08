@@ -1,6 +1,9 @@
 package Vlille.vehicle;
 
+import java.util.List;
+
 import Vlille.Vehicle;
+import Vlille.VehicleStateObserver;
 
 /**
  * VehicleState class
@@ -13,17 +16,31 @@ public abstract class VehicleState {
 	 */
 	protected Vehicle vehicle;
 	
+	/**
+	 * the list of observer of this state
+	 */
+	protected List<VehicleStateObserver> observers;
 	
+	/**
+	 * Constructor of VehicleState
+	 * And activate all updates on the state of the vehicle to make sure the current state is right
+	 * Set the list of observer to an empty list
+	 * @param vehicle, the vehicle the state is related to
+	 */
+	protected VehicleState(Vehicle vehicle){
+		this.vehicle = vehicle;
+		this.updateAll();
+		//TODO
+	}
 	
 	/**
 	 * Constructor of VehicleState
 	 * And activate all updates on the state of the vehicle to make sure the current state is right
 	 * @param vehicle, the vehicle the state is related to
+	 * @param observers, the list of observer of this states
 	 */
-	protected VehicleState(Vehicle vehicle ){
-		this.vehicle = vehicle;
-		
-		this.updateAll();
+	protected VehicleState(Vehicle vehicle, List<VehicleStateObserver> observers){
+		//TODO
 	}
 	
 	/**
@@ -33,7 +50,15 @@ public abstract class VehicleState {
 	public Vehicle getVehicle() {
 		return this.vehicle;
 	}
-
+	
+	/**
+	 * add an observer on the VehicleState
+	 * @param observer, the new observer on the state
+	 */
+	public void addObserver(VehicleStateObserver observer) {
+		//TODO
+	}
+	
 	
 	/**
 	 * apply the effect of being used to the vehicle

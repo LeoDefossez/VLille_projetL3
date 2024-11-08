@@ -1,6 +1,9 @@
 package Vlille.vehicle.vehicleState;
 
+import java.util.List;
+
 import Vlille.Vehicle;
+import Vlille.VehicleStateObserver;
 import Vlille.vehicle.VehicleState;
 
 /**
@@ -15,6 +18,16 @@ public abstract class VehicleUnusableState extends VehicleState {
 	 */
 	protected VehicleUnusableState(Vehicle vehicle) {
 		super(vehicle);
+	}
+	
+	/**
+	 * constructor of VehicleUnusableState
+	 * @param vehicle, the vehicle the state is related to
+	 * @param observers, the list of observer of this states
+	 */
+	protected VehicleUnusableState(Vehicle vehicle, List<VehicleStateObserver> observers){
+		super(vehicle, observers);
+		//TODO
 	}
 
 	@Override

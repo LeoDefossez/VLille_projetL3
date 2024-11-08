@@ -1,6 +1,9 @@
 package Vlille.vehicle.vehicleState.vehicleUnusableState;
 
+import java.util.List;
+
 import Vlille.Vehicle;
+import Vlille.VehicleStateObserver;
 import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.vehicleState.VehicleUnusableState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
@@ -17,6 +20,16 @@ public class VehicleDischargedState extends VehicleUnusableState {
 	 */
 	public VehicleDischargedState(Vehicle vehicle) {
 		super(vehicle);
+	}
+	
+	/**
+	 * constructor of VehicleDischargedState
+	 * @param vehicle, the vehicle the state is related to
+	 * @param observers, the list of observer of this states
+	 */
+	public VehicleDischargedState(Vehicle vehicle, List<VehicleStateObserver> observers){
+		super(vehicle, observers);
+		//TODO
 	}
 
 	@Override
