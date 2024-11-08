@@ -4,9 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import Vlille.Worker;
 import Vlille.worker.AbstractWorkerTest;
 import Vlille.Vehicle;
+import Vlille.actor.Worker;
+import Vlille.actor.worker.abstractWorker.Repairer;
 import Vlille.vehicle.bike.ElectricalBike;
 
 class RepairerTest extends AbstractWorkerTest {

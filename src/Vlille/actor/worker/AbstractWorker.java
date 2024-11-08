@@ -1,7 +1,7 @@
-package Vlille.worker;
+package Vlille.actor.worker;
 
 import Vlille.Vehicle;
-import Vlille.Worker;
+import Vlille.actor.Worker;
 
 /**
  * AbstractWorker class

@@ -1,9 +1,9 @@
-package Vlille.worker.abstractWorker;
+package Vlille.actor.worker.abstractWorker;
 
-import Vlille.VehicleEmplacement;
+import Vlille.actor.VehicleEmplacement;
+import Vlille.actor.worker.AbstractWorker;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
-import Vlille.worker.AbstractWorker;
 
 /**
  * Emplacement_Worker_adapter

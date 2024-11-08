@@ -1,9 +1,9 @@
-package Vlille.vehicleEmplacement;
+package Vlille.actor.vehicleEmplacement;
 
 import Vlille.Vehicle;
-import Vlille.VehicleEmplacement;
-import Vlille.Worker;
-import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
+import Vlille.actor.VehicleEmplacement;
+import Vlille.actor.Worker;
+import Vlille.actor.worker.abstractWorker.Emplacement_Worker_adapter;
 
 /**
  * AbstractEmplacement class

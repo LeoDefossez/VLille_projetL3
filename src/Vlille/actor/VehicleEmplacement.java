@@ -1,34 +1,13 @@
-package Vlille;
+package Vlille.actor;
 
-import Vlille.vehicle.bike.ClassicalBike;
-import Vlille.vehicle.bike.ElectricalBike;
+import Vlille.Actor;
+import Vlille.Vehicle;
 
 /**
  * VehicleEmplacement interface
  * Giving a range of different methods applicable on all VehicleEmplacements
  */
-public interface VehicleEmplacement {
-	
-	/**
-	 * apply the action of the emplacement on the ElectricalBike
-	 * @param v the vehicle to act on 
-	 * @return the remaining number of period the emplacement can act on the vehicle
-	 */
-	public int actOnVehicle(Vehicle v);
-	
-	/**
-	 * apply the action of the emplacement on the ElectricalBike
-	 * @param v the vehicle to act on 
-	 * @return the remaining number of period the emplacement can act on the vehicle
-	 */
-	public int actOnVehicle(ElectricalBike v);
-	
-	/**
-	 * apply the action of the emplacement on the ClassicalBike
-	 * @param v the vehicle to act on 
-	 * @return the remaining number of period the emplacement can act on the vehicle
-	 */
-	public int actOnVehicle(ClassicalBike v);
+public interface VehicleEmplacement extends Actor{
 	
 	/**
 	 * set the current vehicle in the emplacement

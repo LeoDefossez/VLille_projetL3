@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
-import Vlille.Worker;
+import Vlille.actor.Worker;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
 import Vlille.vehicle.VehicleState;

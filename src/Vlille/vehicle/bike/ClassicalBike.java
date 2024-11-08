@@ -1,6 +1,6 @@
 package Vlille.vehicle.bike;
 
-import Vlille.Worker;
+import Vlille.actor.Worker;
 
 /**
  * ClassicalBike class

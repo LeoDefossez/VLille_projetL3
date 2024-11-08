@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Vlille.actor.Worker;
 import Vlille.vehicle.VehicleState;
 
 public abstract class WorkerTest {

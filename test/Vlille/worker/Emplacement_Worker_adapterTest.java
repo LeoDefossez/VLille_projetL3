@@ -6,12 +6,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
-import Vlille.Worker;
 import Vlille.WorkerTest;
+import Vlille.actor.Worker;
+import Vlille.actor.vehicleEmplacement.AbstractEmplacement;
+import Vlille.actor.worker.abstractWorker.Emplacement_Worker_adapter;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
-import Vlille.vehicleEmplacement.AbstractEmplacement;
-import Vlille.worker.abstractWorker.Emplacement_Worker_adapter;
 
 public class Emplacement_Worker_adapterTest extends WorkerTest {
 	

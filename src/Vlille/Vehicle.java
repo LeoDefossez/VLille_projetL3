@@ -1,5 +1,6 @@
 package Vlille;
 
+import Vlille.actor.Worker;
 import Vlille.vehicle.VehicleState;
 
 /**

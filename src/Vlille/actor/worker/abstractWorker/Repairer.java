@@ -1,8 +1,8 @@
-package Vlille.worker.abstractWorker;
+package Vlille.actor.worker.abstractWorker;
 
+import Vlille.actor.worker.AbstractWorker;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
-import Vlille.worker.AbstractWorker;
 
 /**
  * Repairer class

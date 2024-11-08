@@ -1,6 +1,7 @@
 package Vlille.vehicleEmplacement.abstractEmplacement;
 
-import Vlille.VehicleEmplacement;
+import Vlille.actor.VehicleEmplacement;
+import Vlille.actor.vehicleEmplacement.abstractEmplacement.ALLInOneEmplacement;
 import Vlille.vehicleEmplacement.AbstractEmplacementTest;
 
 class ALLInOneEmplacementTest extends AbstractEmplacementTest {
