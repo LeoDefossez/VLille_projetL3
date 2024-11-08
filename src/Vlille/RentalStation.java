@@ -1,0 +1,114 @@
+package Vlille;
+
+import java.util.List;
+
+import Vlille.actor.VehicleEmplacement;
+import Vlille.exceptions.FullStationException;
+
+/**
+ * RentalStation class
+ * Represent the stations that stores bikes
+ */
+public class RentalStation {
+	
+	/**
+	 * the id of the station
+	 */
+	protected String id;
+	
+	/**
+	 * all the emplacements in the station
+	 */
+	protected VehicleEmplacement[] emplacements;
+	
+	/**
+	 * the number of emplacements in the station
+	 */
+	protected int capacity;
+	
+	/**
+	 * the current number of used emplacements
+	 */
+	protected int nbUsedSlots;
+	
+	/**
+	 * all the observer on this station
+	 */
+	protected List<StationObserver> observers;
+	
+	/**
+	 * constructor of RentalStations
+	 * @param id the id of the station
+	 * @param capacity the number of emplacements in the station
+	 */
+	public RentalStation(String id, int capacity) {
+		//TODO
+	}
+	
+	/**
+	 * apply the effect of a period on the station and it's elements
+	 */
+	public void applyPeriod() {
+		//TODO
+	}
+	
+	/**
+	 * add an observer to the station
+	 * @param obs the observer on the station
+	 */
+	public void addObserver(StationObserver obs) {
+		//TODO
+	}
+	
+	/**
+	 * add a vehicle to the station if the station is not full
+	 * @param vehicle the vehicle to add in the station
+	 * @throws FullStationException if the station has no free slots
+	 */
+	public void addVehicle(Vehicle vehicle) throws FullStationException {
+		//TODO
+	}
+	
+	/**
+	 * remove a vehicle from a station
+	 * @param vehicle the vehicle to remove from the station
+	 */
+	public void removeVehicle(Vehicle vehicle) {
+		//TODO
+	}
+	
+	/**
+	 * remove a vehicle from a station, without noticing the control center
+	 * @param vehicle the vehicle to steel from the station
+	 */
+	public void steelVehicle(Vehicle vehicle) {
+		//TODO
+	}
+	
+	/**
+	 * Returns the number of free slots in the station
+	 * @return the number of free slots in the station
+	 */
+	public int numberFreeSlots() {
+		//TODO
+		return 0;
+	}
+	
+	/**
+	 * Returns the number of used slots in the station
+	 * @return the number of used slots in the station
+	 */
+	public int numberUsedSlots() {
+		//TODO
+		return 0;
+	}
+	
+	/**
+	 * Returns the list of Vehicles available
+	 * @return the list of Vehicles available
+	 */
+	public List<Vehicle> availableVehicles(){
+		//TODO
+		return null;
+	}
+}
