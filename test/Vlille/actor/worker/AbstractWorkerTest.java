@@ -1,6 +1,6 @@
-package Vlille.worker;
+package Vlille.actor.worker;
 
-import Vlille.WorkerTest;
+import Vlille.actor.WorkerTest;
 
 public abstract class AbstractWorkerTest extends WorkerTest {
 

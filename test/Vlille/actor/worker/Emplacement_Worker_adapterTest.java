@@ -1,4 +1,4 @@
-package Vlille.worker;
+package Vlille.actor.worker;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,8 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
-import Vlille.WorkerTest;
 import Vlille.actor.Worker;
+import Vlille.actor.WorkerTest;
 import Vlille.actor.vehicleEmplacement.AbstractEmplacement;
 import Vlille.actor.worker.abstractWorker.Emplacement_Worker_adapter;
 import Vlille.vehicle.bike.ClassicalBike;

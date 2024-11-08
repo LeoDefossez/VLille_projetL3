@@ -1,6 +1,6 @@
-package Vlille.vehicleEmplacement;
+package Vlille.actor.vehicleEmplacement;
 
-import Vlille.VehicleEmplacementTest;
+import Vlille.actor.VehicleEmplacementTest;
 
 public abstract class AbstractEmplacementTest extends VehicleEmplacementTest {
 

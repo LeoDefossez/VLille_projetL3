@@ -6,10 +6,10 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
+import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
 import Vlille.vehicle.VehicleState;
-import Vlille.worker.MockWorkerCounter;
 
 public abstract class BikeEquipmentTest extends BikeTest {
 

@@ -1,4 +1,4 @@
-package Vlille.worker;
+package Vlille.actor.worker;
 
 import Vlille.Vehicle;
 import Vlille.actor.Worker;

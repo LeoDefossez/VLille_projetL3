@@ -1,12 +1,12 @@
-package Vlille.worker.abstractWorker;
+package Vlille.actor.worker.abstractWorker;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import Vlille.worker.AbstractWorkerTest;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
+import Vlille.actor.worker.AbstractWorkerTest;
 import Vlille.actor.worker.abstractWorker.Repairer;
 import Vlille.vehicle.bike.ElectricalBike;
 

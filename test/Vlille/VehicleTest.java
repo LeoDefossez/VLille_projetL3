@@ -5,9 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
-import Vlille.worker.MockWorkerCounter;
 
 public abstract class VehicleTest {
 	
