@@ -75,10 +75,4 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	public void setBattery(int battery) {
 		this.battery = battery;
 	}
-	
-	@Override
-	public boolean isDecoration(Vehicle vehicle) {
-		return this == vehicle;
-	}
-
 }

@@ -59,9 +59,4 @@ public class MockClassicalVehicle implements Vehicle {
 		// Nothing
 	}
 
-	@Override
-	public boolean isDecoration(Vehicle vehicle) {
-		return this == vehicle;
-	}
-
 }

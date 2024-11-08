@@ -50,7 +50,11 @@ public abstract class AbstractBike implements Bike {
 	
 	@Override
 	public void setVehicleState(VehicleState s) throws IllegalArgumentException{
-		if(!(s.getVehicle().isDecoration(this))) {
+		if(!(s.getVehicle() instanceof Bike)) {
+			throw new IllegalArgumentException("trying to set a state of a different vehicle to the current vehicle");
+		}
+		Bike bike = (Bike) s.getVehicle();
+		if(!(bike.isDecoration(this))) {
 			throw new IllegalArgumentException("trying to set a state of a different vehicle to the current vehicle");
 		}
 		this.state = s;
@@ -68,8 +72,8 @@ public abstract class AbstractBike implements Bike {
 	}
 	
 	@Override
-	public boolean isDecoration(Vehicle vehicle) {
-		return this == vehicle;
+	public boolean isDecoration(Bike bike) {
+		return this == bike;
 	}
 
 }

@@ -70,8 +70,8 @@ public class BikeEquipment implements Bike {
 	}
 
 	@Override
-	public boolean isDecoration(Vehicle vehicle) {
-		return this.bike.isDecoration(vehicle);
+	public boolean isDecoration(Bike bike) {
+		return this.bike.isDecoration(bike);
 	}
 
 	
