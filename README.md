@@ -58,8 +58,8 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 5. Réfléchir plus profondément au états du véhicules ou réfléchir à la modélisation des stations et du centre de controle
 
 #### Uml Actuel
-- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_1er_idee.png?ref_type=heads)
-- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_1e.png?ref_type=heads)
+- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1e.png?ref_type=heads)
 
 
 ## semaine du 21 au 27 octobre
@@ -98,8 +98,8 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 
 
 #### Uml actuel
-- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_2e_idee.drawio.png?ref_type=heads)
-- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1er_idee.png?ref_type=heads)
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_2e.png?ref_type=heads)
+- [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1e.png?ref_type=heads)
 
 
 
@@ -113,8 +113,13 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - suppresion de l'adapteur entre les emplacements et les acteurs,
  car celui-ci ne pouvait pas suivre le pattern adapter du au pattern visitor entre les emplacements et les véhicules
 - mise en place d'une classe commune entre les worker et les emplacements
-- [UML avant modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-1idee.drawio.png?ref_type=heads)
-- [UML après modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-2idee.drawio.png?ref_type=heads)
+- [UML avant modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-1e.png?ref_type=heads)
+- [UML après modification](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Worker-emplacement-2e.png?ref_type=heads)
 
+#### Creation et documentations des nouvelles classes
+- Aucun commentaire particulier
 
+#### Uml Actuel
+- un code couleur est mis sur l'uml pour permettre une meilleur organisation, celui ci est expliquer au dessus de la classe ControlCenter
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_3e.png?ref_type=heads)
 
