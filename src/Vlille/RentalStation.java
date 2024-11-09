@@ -41,8 +41,9 @@ public class RentalStation {
 	 * constructor of RentalStations
 	 * @param id the id of the station
 	 * @param capacity the number of emplacements in the station
+	 * @throws IllegalArgumentException if the capacity given isn't between 10 and 20 included
 	 */
-	public RentalStation(String id, int capacity) {
+	public RentalStation(String id, int capacity) throws IllegalArgumentException{
 		//TODO
 	}
 	
