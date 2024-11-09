@@ -1,6 +1,7 @@
 package Vlille;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import Vlille.actor.VehicleEmplacement;
 import Vlille.exceptions.FullStationException;
@@ -72,16 +73,18 @@ public class RentalStation {
 	/**
 	 * remove a vehicle from a station
 	 * @param vehicle the vehicle to remove from the station
+	 * @throws NoSuchElementException if the vehicle isn't in the station
 	 */
-	public void removeVehicle(Vehicle vehicle) {
+	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException{
 		//TODO
 	}
 	
 	/**
 	 * remove a vehicle from a station, without noticing the control center
 	 * @param vehicle the vehicle to steel from the station
+	 * @throws NoSuchElementException if the vehicle isn't in the station
 	 */
-	public void steelVehicle(Vehicle vehicle) {
+	public void steelVehicle(Vehicle vehicle) throws NoSuchElementException{
 		//TODO
 	}
 	
