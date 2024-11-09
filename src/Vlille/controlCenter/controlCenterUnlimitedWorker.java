@@ -7,6 +7,10 @@ import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 
+/**
+ * controlCenterUnlimitedWorker class
+ * a control center that handle the vehicle with unlimited workers
+ */
 public class controlCenterUnlimitedWorker extends ControlCenter {
 	
 	/**
