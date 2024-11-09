@@ -3,7 +3,7 @@ package Vlille.exceptions;
 /**
  * the exception thrown when trying to add vehicle to a full station
  */
-public class FullStationException extends Exception {
+public class FullStationException extends RuntimeException {
 
 	/**
 	 * default serial Id of the Exception
