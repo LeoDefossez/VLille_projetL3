@@ -1,0 +1,63 @@
+package Vlille.controlCenter;
+
+import java.util.Map;
+
+import Vlille.ControlCenter;
+import Vlille.ReallocationMethod;
+import Vlille.Vehicle;
+import Vlille.actor.Worker;
+
+public class controlCenterUnlimitedWorker extends ControlCenter {
+	
+	/**
+	 * the vehicle currently under maintenance
+	 */
+	protected Map<Vehicle,Worker> underMaintenanceVehicles;
+	
+	
+	/**
+	 * Constructor of controlCenter with unlimited workers
+	 * @param reacMethod the method used to reallocate vehicles in between stations
+	 */
+	public controlCenterUnlimitedWorker(ReallocationMethod reacMethod) {
+		super(reacMethod);
+		// TODO Auto-generated constructor stub
+	}
+	
+	@Override
+	protected void applyWorkerEffects() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void reactToNormalState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void reactToDischargedState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void reactToBrokenState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void reactToStolenState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void reactToMaintenanceState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
