@@ -9,26 +9,26 @@ public interface VehicleStateObserver {
 	/**
 	 * Define how the observer react when the state of a vehicle is set to NormalState
 	 */
-	public void reactToNormalState();
+	public void reactToNormalState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when the state of a vehicle is set to DischargedState
 	 */
-	public void reactToDischargedState();
+	public void reactToDischargedState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when the state of a vehicle is set to BrokenState
 	 */
-	public void reactToBrokenState();
+	public void reactToBrokenState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when the state of a vehicle is set to StolenState
 	 */
-	public void reactToStolenState();
+	public void reactToStolenState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when the state of a vehicle is set to MaintenanceState
 	 */
-	public void reactToMaintenanceState();
+	public void reactToMaintenanceState(Vehicle vehicle);
 	
 }
