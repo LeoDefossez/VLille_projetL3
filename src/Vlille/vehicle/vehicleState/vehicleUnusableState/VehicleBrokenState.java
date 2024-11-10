@@ -28,7 +28,6 @@ public class VehicleBrokenState extends VehicleUnusableState {
 	 */
 	public VehicleBrokenState(Vehicle vehicle, List<VehicleStateObserver> observers){
 		super(vehicle, observers);
-		//TODO
 	}
 
 	@Override
