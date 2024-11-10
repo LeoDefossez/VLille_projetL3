@@ -128,4 +128,44 @@ public abstract class VehicleState {
 	 */
 	public abstract void updateBatteryAux();
 	
+	/**
+	 * make the State go to a NormalState
+	 * conserving all observers
+	 */
+	public void changeToNormalState() {
+		//TODO
+	}
+	
+	/**
+	 * make the State go to a BrokenState
+	 * conserving all observers
+	 */
+	public void changeToBrokenState(){
+		//TODO
+	}
+	
+	/**
+	 * make the State go to a DischargedState
+	 * conserving all observers
+	 */
+	public void changeToDischargedState(){
+		//TODO
+	}
+	
+	/**
+	 * make the State go to a MaintenanceState
+	 * conserving all observers
+	 */
+	public void changeToMaintenanceState(){
+		//TODO
+	}
+	
+	/**
+	 * make the State go to a StolenState
+	 * conserving all observers
+	 */
+	public void changeToStolenState(){
+		//TODO
+	}
+	
 }
