@@ -10,6 +10,13 @@ import Vlille.Vehicle;
 public interface VehicleEmplacement extends Actor{
 	
 	/**
+	 * apply the action of the emplacement on the Vehicle stored if containing a vehicle
+	 * @return the number of period remaining to finish the act
+	 */
+	public int actOnVehicle();
+	
+	
+	/**
 	 * set the current vehicle in the emplacement
 	 * @param v the vehicle to put in the emplacement 
 	 * @throws IllegalStateException if there is already a vehicle in the emplacement

@@ -21,6 +21,15 @@ public abstract class AbstractEmplacement implements VehicleEmplacement {
 		this.vehicle = null;
 	}
 	
+	
+	@Override
+	public int actOnVehicle() {
+		if(this.vehicle == null) {
+			return 0;
+		}
+		return actOnVehicle(this.vehicle);
+	}
+	
 	/**
 	 * apply the action of the emplacement on the ElectricalBike
 	 * @param v the vehicle to act on 
