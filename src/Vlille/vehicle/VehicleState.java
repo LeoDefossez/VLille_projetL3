@@ -83,7 +83,7 @@ public abstract class VehicleState {
 	/**
 	 * activate all updates on the state of the vehicle to make sure the current state is right
 	 */
-	private void updateAll() {
+	public void updateAll() {
 		this.updateDurability();
 		try {
 			this.updateBattery();
