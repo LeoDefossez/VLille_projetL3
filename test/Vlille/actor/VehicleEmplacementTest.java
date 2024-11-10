@@ -32,6 +32,16 @@ public abstract class VehicleEmplacementTest{
 	}
 	
 	@Test
+	public void testActOnVehicleWithoutDontThrowExceptionIfNoVehicleIsStored() {
+		try {
+			assertNull(this.emplacement.getVehicle());
+			this.emplacement.actOnVehicle();
+		}catch (IllegalArgumentException e){
+			fail();
+		}
+	}
+	
+	@Test
 	public void testActOnVehicleForAllVehicleUseAccept() {
 		mockCounterVehicle v = new mockCounterVehicle();
 		int count = v.count_accept;
