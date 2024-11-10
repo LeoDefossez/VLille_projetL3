@@ -59,6 +59,15 @@ public abstract class VehicleState {
 		//TODO
 	}
 	
+	/**
+	 * get all observer on the VehicleState
+	 * @return all observers on the VehicleState
+	 */
+	public List<VehicleStateObserver> getObservers() {
+		//TODO
+		return null;
+	}
+	
 	
 	/**
 	 * apply the effect of being used to the vehicle
