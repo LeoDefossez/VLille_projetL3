@@ -25,8 +25,12 @@ public abstract class AbstractEmplacement implements VehicleEmplacement {
 	 * apply the action of the emplacement on the ElectricalBike
 	 * @param v the vehicle to act on 
 	 * @return the remaining number of period the emplacement can act on the vehicle
+	 * @throws IllegalArgumentException if the vehicle given isn't the vehicle in the emplacement
 	 */
-	public int actOnVehicle(Vehicle v) {
+	public int actOnVehicle(Vehicle v) throws IllegalArgumentException{
+		if (v != this.vehicle) {
+			throw new IllegalArgumentException("the given vehicle isn't the vehicle currently in the emplacement");
+		}
 		return v.acceptActor(this);
 	}
 	
