@@ -19,7 +19,18 @@ public abstract class VehicleEmplacementTest{
 	}
 	
 	protected abstract VehicleEmplacement createEmplacement();
-
+	
+	
+	@Test
+	public void testActOnVehicleWithoutArgumentUseAcceptWhenAVehicleIsStored() {
+		mockCounterVehicle v = new mockCounterVehicle();
+		int count = v.count_accept;
+		this.emplacement.setVehicle(v);
+		
+		this.emplacement.actOnVehicle();
+		assertEquals(count +1 , v.count_accept);
+	}
+	
 	@Test
 	public void testActOnVehicleForAllVehicleUseAccept() {
 		mockCounterVehicle v = new mockCounterVehicle();
