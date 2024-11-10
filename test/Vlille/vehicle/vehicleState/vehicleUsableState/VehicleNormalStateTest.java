@@ -36,7 +36,7 @@ class VehicleNormalStateTest extends VehicleUsableStateTest {
 		
 		new VehicleNormalState(new MockClassicalVehicle(),observers);
 		
-		assertEquals(count+1,obs.count_broken);
+		assertEquals(count+1,obs.count_normal);
 	}
 
 

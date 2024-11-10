@@ -31,7 +31,7 @@ public class VehicleStolenStateTest extends VehicleStateTest {
 		
 		new VehicleStolenState(new MockClassicalVehicle(),observers);
 		
-		assertEquals(count+1,obs.count_broken);
+		assertEquals(count+1,obs.count_stolen);
 	}
 	
 	@Test
