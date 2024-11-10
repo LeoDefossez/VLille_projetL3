@@ -10,7 +10,7 @@ import Vlille.exceptions.FullStationException;
  * RentalStation class
  * Represent the stations that stores bikes
  */
-public class RentalStation {
+public abstract class RentalStation {
 	
 	/**
 	 * the id of the station
@@ -43,7 +43,7 @@ public class RentalStation {
 	 * @param capacity the number of emplacements in the station
 	 * @throws IllegalArgumentException if the capacity given isn't between 10 and 20 included
 	 */
-	public RentalStation(String id, int capacity) throws IllegalArgumentException{
+	protected RentalStation(String id, int capacity) throws IllegalArgumentException{
 		//TODO
 	}
 	
