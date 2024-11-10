@@ -1,9 +1,6 @@
 package Vlille.vehicle.vehicleState;
 
-import java.util.List;
-
 import Vlille.Vehicle;
-import Vlille.VehicleStateObserver;
 import Vlille.vehicle.VehicleState;
 
 /**

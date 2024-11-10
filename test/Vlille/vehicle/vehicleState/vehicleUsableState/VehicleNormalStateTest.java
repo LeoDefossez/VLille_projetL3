@@ -13,7 +13,6 @@ import Vlille.VehicleStateObserver;
 import Vlille.vehicle.MockClassicalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.VehicleUsableStateTest;
-import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
 class VehicleNormalStateTest extends VehicleUsableStateTest {
 	
