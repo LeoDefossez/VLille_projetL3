@@ -14,6 +14,7 @@ public abstract class VehicleUnusableState extends VehicleState {
 	
 	/**
 	 * constructor of VehicleUnusableState
+	 * An UnusableState should not change itself to another unusable state
 	 * @param vehicle the vehicle the state related to
 	 */
 	protected VehicleUnusableState(Vehicle vehicle) {
@@ -22,6 +23,7 @@ public abstract class VehicleUnusableState extends VehicleState {
 	
 	/**
 	 * constructor of VehicleUnusableState
+	 * An UnusableState should not change itself to another unusable state
 	 * @param vehicle, the vehicle the state is related to
 	 * @param observers, the list of observer of this states
 	 */
