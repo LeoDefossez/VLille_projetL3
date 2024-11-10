@@ -29,7 +29,6 @@ public class VehicleDischargedState extends VehicleUnusableState {
 	 */
 	public VehicleDischargedState(Vehicle vehicle, List<VehicleStateObserver> observers){
 		super(vehicle, observers);
-		//TODO
 	}
 
 	@Override
@@ -41,7 +40,7 @@ public class VehicleDischargedState extends VehicleUnusableState {
 	public void updateBatteryAux(){
 		ElectricalVehicle v =(ElectricalVehicle) this.vehicle;
 		if(v.getBattery() > 0) {
-			v.setVehicleState(new VehicleNormalState(v));
+			this.changeToNormalState();
 		}
 	}
 	
