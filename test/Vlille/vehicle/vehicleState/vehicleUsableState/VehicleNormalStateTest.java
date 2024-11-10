@@ -2,6 +2,7 @@ package Vlille.vehicle.vehicleState.vehicleUsableState;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.*;
@@ -9,8 +10,10 @@ import org.junit.jupiter.api.*;
 import Vlille.MockCounterVehicleStateObserver;
 import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
+import Vlille.vehicle.MockClassicalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.VehicleUsableStateTest;
+import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
 class VehicleNormalStateTest extends VehicleUsableStateTest {
 	
@@ -22,6 +25,19 @@ class VehicleNormalStateTest extends VehicleUsableStateTest {
 	@Override
 	protected VehicleState createState(Vehicle v) {
 		return new VehicleNormalState(v) ;
+	}
+	
+	@Test
+	public void testConstructorUsesReactTo() {
+		MockCounterVehicleStateObserver obs = new MockCounterVehicleStateObserver();
+		List<VehicleStateObserver> observers = new ArrayList<>();
+		observers.add(obs);
+		
+		int count = obs.count_normal;
+		
+		new VehicleNormalState(new MockClassicalVehicle(),observers);
+		
+		assertEquals(count+1,obs.count_broken);
 	}
 
 
