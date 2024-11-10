@@ -9,21 +9,14 @@ import org.junit.jupiter.api.*;
 import Vlille.MockCounterVehicleStateObserver;
 import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
-import Vlille.vehicle.ElectricalVehicle;
-import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.VehicleUsableStateTest;
 
 class VehicleNormalStateTest extends VehicleUsableStateTest {
-	private ElectricalVehicle elecV;
-	private VehicleState elecState;
 	
 	@BeforeEach
 	public void before() {
 		super.before();
-		this.elecV = new MockElectricalVehicle();
-		this.elecState = new VehicleNormalState(this.elecV);
-		this.elecV.setVehicleState(this.elecState);
 	}
 	
 	@Override

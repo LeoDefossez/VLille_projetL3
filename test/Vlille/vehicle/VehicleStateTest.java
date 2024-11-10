@@ -15,10 +15,15 @@ import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
 public abstract class VehicleStateTest {
 	
 	protected VehicleState state;
+	protected ElectricalVehicle elecV;
+	protected VehicleState elecState;
 	
 	@BeforeEach
 	public void before() {
 		this.state = createState(new MockClassicalVehicle());
+		this.elecV = new MockElectricalVehicle();
+		this.elecState = createState(this.elecV);
+		this.elecV.setVehicleState(this.elecState);
 	}
 
 	protected abstract VehicleState createState(Vehicle v);
