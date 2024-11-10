@@ -4,15 +4,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import Vlille.Actor;
 import Vlille.Vehicle;
+import Vlille.actor.Worker;
 import Vlille.actor.worker.AbstractWorkerTest;
 import Vlille.vehicle.bike.ElectricalBike;
 
 class RepairerTest extends AbstractWorkerTest {
 
 	@Override
-	protected Actor createActor() {
+	protected Worker createWorker() {
 		return new Repairer();
 	}
 
@@ -22,7 +22,7 @@ class RepairerTest extends AbstractWorkerTest {
 		int dura = 0;
 		v.setDurability(dura);
 		
-		this.actor.actOnVehicle(v);
+		this.worker.actOnVehicle(v);
 		
 		assertNotEquals(dura, v.getDurability());
 	}

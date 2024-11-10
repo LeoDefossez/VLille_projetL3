@@ -5,17 +5,35 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import Vlille.ActorTest;
+import Vlille.Actor;
+import Vlille.Vehicle;
 import Vlille.vehicle.mockCounterVehicle;
 
-public abstract class VehicleEmplacementTest extends ActorTest{
+public abstract class VehicleEmplacementTest{
 	
 	protected VehicleEmplacement emplacement;
 	
 	@BeforeEach
 	public void before() {
-		super.before();
-		this.emplacement = (VehicleEmplacement) createActor();
+		this.emplacement = createEmplacement();
+	}
+	
+	protected abstract VehicleEmplacement createEmplacement();
+
+	@Test
+	public void testActOnVehicleForAllVehicleUseAccept() {
+		mockCounterVehicle v = new mockCounterVehicle();
+		int count = v.count_accept;
+		this.emplacement.setVehicle(v);
+		
+		this.emplacement.actOnVehicle((Vehicle) v);
+		assertEquals(count +1 , v.count_accept);
+	}
+	
+	@Test
+	public void testActOnVehicleThrowExceptionWhenNotOnTheEmplacament() {
+		mockCounterVehicle v = new mockCounterVehicle();
+		assertThrows(IllegalArgumentException.class, () ->  this.emplacement.actOnVehicle((Vehicle) v));
 	}
 	
 	@Test
