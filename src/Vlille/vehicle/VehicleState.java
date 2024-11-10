@@ -1,9 +1,12 @@
 package Vlille.vehicle;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
+import Vlille.vehicle.vehicleState.vehicleUnusableState.*;
+import Vlille.vehicle.vehicleState.vehicleUsableState.*;
 
 /**
  * VehicleState class
@@ -29,8 +32,8 @@ public abstract class VehicleState {
 	 */
 	protected VehicleState(Vehicle vehicle){
 		this.vehicle = vehicle;
+		this.observers = new ArrayList<>();
 		this.updateAll();
-		//TODO
 	}
 	
 	/**
@@ -40,7 +43,9 @@ public abstract class VehicleState {
 	 * @param observers, the list of observer of this states
 	 */
 	protected VehicleState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		//TODO
+		this.vehicle = vehicle;
+		this.observers = observers;
+		this.updateAll();
 	}
 	
 	/**
@@ -56,7 +61,7 @@ public abstract class VehicleState {
 	 * @param observer, the new observer on the state
 	 */
 	public void addObserver(VehicleStateObserver observer) {
-		//TODO
+		this.observers.add(observer);
 	}
 	
 	/**
@@ -64,8 +69,7 @@ public abstract class VehicleState {
 	 * @return all observers on the VehicleState
 	 */
 	public List<VehicleStateObserver> getObservers() {
-		//TODO
-		return null;
+		return this.observers;
 	}
 	
 	
@@ -107,13 +111,12 @@ public abstract class VehicleState {
 	public abstract boolean isUsable();
 	
 	/**
-	 * set the new durability value of the vehicle
+	 * update the state if the durability value of the vehicle correspond to another state
 	 */
 	public abstract void updateDurability();
 	
-	
 	/**
-	 * set the new battery value of the vehicle
+	 * update the state if the battery value of the vehicle correspond to another state
 	 * @throws IllegalStateException if the vehicle is not electrical
 	 */
 	public void updateBattery() throws IllegalStateException{
@@ -124,7 +127,8 @@ public abstract class VehicleState {
 	}
 	
 	/**
-	 * set the new battery value of the vehicle considering the vehicle is known to be Electrical
+	 * update the state if the battery value of the vehicle correspond to another state
+	 * considering the vehicle is known to be Electrical
 	 */
 	public abstract void updateBatteryAux();
 	
@@ -133,7 +137,7 @@ public abstract class VehicleState {
 	 * conserving all observers
 	 */
 	public void changeToNormalState() {
-		//TODO
+		this.vehicle.setVehicleState(new VehicleNormalState(this.vehicle, this.observers));
 	}
 	
 	/**
@@ -141,7 +145,7 @@ public abstract class VehicleState {
 	 * conserving all observers
 	 */
 	public void changeToBrokenState(){
-		//TODO
+		this.vehicle.setVehicleState(new VehicleBrokenState(this.vehicle, this.observers));
 	}
 	
 	/**
@@ -149,7 +153,7 @@ public abstract class VehicleState {
 	 * conserving all observers
 	 */
 	public void changeToDischargedState(){
-		//TODO
+		this.vehicle.setVehicleState(new VehicleDischargedState(this.vehicle, this.observers));
 	}
 	
 	/**
@@ -157,7 +161,7 @@ public abstract class VehicleState {
 	 * conserving all observers
 	 */
 	public void changeToMaintenanceState(){
-		//TODO
+		this.vehicle.setVehicleState(new VehicleMaintenanceState(this.vehicle, this.observers));
 	}
 	
 	/**
@@ -165,7 +169,7 @@ public abstract class VehicleState {
 	 * conserving all observers
 	 */
 	public void changeToStolenState(){
-		//TODO
+		this.vehicle.setVehicleState(new VehicleStolenState(this.vehicle, this.observers));
 	}
 	
 }
