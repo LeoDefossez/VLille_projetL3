@@ -14,7 +14,6 @@ public class VehicleStolenState extends VehicleUnusableState {
 	 */
 	public VehicleStolenState(Vehicle vehicle) {
 		super(vehicle);
-		// TODO Auto-generated constructor stub
 	}
 	
 	/**
@@ -24,25 +23,27 @@ public class VehicleStolenState extends VehicleUnusableState {
 	 */
 	public VehicleStolenState(Vehicle vehicle, List<VehicleStateObserver> observers){
 		super(vehicle, observers);
-		//TODO
 	}
 
 	@Override
 	public void updateDurability() {
-		// TODO Auto-generated method stub
+		// Nothing
 
 	}
 
 	@Override
 	public void updateBatteryAux() {
-		// TODO Auto-generated method stub
+		// Nothing
 
 	}
 	
 	@Override
 	public boolean equals(Object o) {
-		return false;
-		//TODO
+		if (!(o instanceof VehicleStolenState)) {
+			return false;
+		}
+		VehicleStolenState v = (VehicleStolenState) o;
+		return this.vehicle == v.getVehicle();
 	}
 
 }
