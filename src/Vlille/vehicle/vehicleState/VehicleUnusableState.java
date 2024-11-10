@@ -29,7 +29,6 @@ public abstract class VehicleUnusableState extends VehicleState {
 	 */
 	protected VehicleUnusableState(Vehicle vehicle, List<VehicleStateObserver> observers){
 		super(vehicle, observers);
-		//TODO
 	}
 
 	@Override
