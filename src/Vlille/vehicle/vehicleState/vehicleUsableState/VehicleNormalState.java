@@ -6,8 +6,6 @@ import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
 import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.vehicleState.VehicleUsableState;
-import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleBrokenState;
-import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleDischargedState;
 
 /**
  * VehicleNormalState class
@@ -30,13 +28,12 @@ public class VehicleNormalState extends VehicleUsableState {
 	 */
 	public VehicleNormalState(Vehicle vehicle, List<VehicleStateObserver> observers){
 		super(vehicle, observers);
-		//TODO
 	}
 
 	@Override
 	public void updateDurability() {
 		if(this.vehicle.getDurability() == 0) {
-			this.vehicle.setVehicleState(new VehicleBrokenState(this.vehicle));
+			this.changeToBrokenState();
 		}
 	}
 
@@ -44,7 +41,7 @@ public class VehicleNormalState extends VehicleUsableState {
 	public void updateBatteryAux(){
 		ElectricalVehicle v =(ElectricalVehicle) this.vehicle;
 		if(v.getBattery() == 0) {
-			v.setVehicleState(new VehicleDischargedState(v));
+			this.changeToDischargedState();
 		}
 	}
 	
