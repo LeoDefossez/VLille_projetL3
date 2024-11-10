@@ -27,7 +27,11 @@ public class VehicleNormalState extends VehicleUsableState {
 	 * @param observers, the list of observer of this states
 	 */
 	public VehicleNormalState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		super(vehicle, observers);
+		super(vehicle);
+		for (VehicleStateObserver obs : observers) {
+			obs.reactToNormalState(vehicle);
+		}
+		this.observers = observers;
 	}
 
 	@Override

@@ -22,7 +22,11 @@ public class VehicleMaintenanceState extends VehicleUnusableState {
 	 * @param observers, the list of observer of this states
 	 */
 	public VehicleMaintenanceState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		super(vehicle, observers);
+		super(vehicle);
+		for (VehicleStateObserver obs : observers) {
+			obs.reactToMaintenanceState(vehicle);
+		}
+		this.observers = observers;
 	}
 
 	@Override

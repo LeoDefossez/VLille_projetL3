@@ -6,7 +6,6 @@ import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
 import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.vehicleState.VehicleUnusableState;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 /**
  * VehicleDischargedState class
@@ -28,7 +27,11 @@ public class VehicleDischargedState extends VehicleUnusableState {
 	 * @param observers, the list of observer of this states
 	 */
 	public VehicleDischargedState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		super(vehicle, observers);
+		super(vehicle);
+		for (VehicleStateObserver obs : observers) {
+			obs.reactToBrokenState(vehicle);
+		}
+		this.observers = observers;
 	}
 
 	@Override
