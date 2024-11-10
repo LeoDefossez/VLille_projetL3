@@ -37,18 +37,6 @@ public abstract class VehicleState {
 	}
 	
 	/**
-	 * Constructor of VehicleState
-	 * And activate all updates on the state of the vehicle to make sure the current state is right
-	 * @param vehicle, the vehicle the state is related to
-	 * @param observers, the list of observer of this states
-	 */
-	protected VehicleState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		this.vehicle = vehicle;
-		this.observers = observers;
-		this.updateAll();
-	}
-	
-	/**
 	 * Returns the vehicle associated to the state
 	 * @return the vehicle associated to the state
 	 */

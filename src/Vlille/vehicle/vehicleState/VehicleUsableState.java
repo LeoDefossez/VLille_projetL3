@@ -20,15 +20,6 @@ public abstract class VehicleUsableState extends VehicleState {
 		super(vehicle);
 	}
 	
-	/**
-	 * constructor of VehicleUsableState
-	 * @param vehicle, the vehicle the state is related to
-	 * @param observers, the list of observer of this states
-	 */
-	protected VehicleUsableState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		super(vehicle, observers);
-	}
-
 	@Override
 	public boolean isUsable() {
 		return true;

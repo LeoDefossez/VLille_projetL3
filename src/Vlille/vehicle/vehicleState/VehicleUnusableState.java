@@ -21,16 +21,6 @@ public abstract class VehicleUnusableState extends VehicleState {
 		super(vehicle);
 	}
 	
-	/**
-	 * constructor of VehicleUnusableState
-	 * An UnusableState should not change itself to another unusable state
-	 * @param vehicle, the vehicle the state is related to
-	 * @param observers, the list of observer of this states
-	 */
-	protected VehicleUnusableState(Vehicle vehicle, List<VehicleStateObserver> observers){
-		super(vehicle, observers);
-	}
-
 	@Override
 	public boolean isUsable() {
 		return false;
