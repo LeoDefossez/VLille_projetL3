@@ -99,6 +99,31 @@ public abstract class RentalStationTest {
 	 }
 	 
 	 @Test
+	 public void testReturnVehicleThrowsExceptionWhenNoSlotsLefts() {
+		int free_slots = this.station.numberFreeSlots();
+		for (int i = 0; i < free_slots ; i++) {
+			this.station.returnVehicle(new mockCounterVehicle());
+		}
+		
+		assertThrows(FullStationException.class, () -> this.station.returnVehicle(new mockCounterVehicle()));
+	 }
+	 
+	 @Test
+	 public void testReturnVehicleUseReactToRentVehicle() {
+		// Variables
+		int free_slots = this.station.numberFreeSlots();
+		assertNotEquals(free_slots,0);
+		MockCounterStationObserver obs = new MockCounterStationObserver();
+		int count = obs.count_add;
+		
+		//Test
+		this.station.addObserver(obs);
+		this.station.returnVehicle(new mockCounterVehicle());
+		
+		assertEquals(count+ 1,obs.count_add);
+	 }
+	 
+	 @Test
 	 public void testAddVehicleThrowsExceptionWhenNoSlotsLefts() {
 		int free_slots = this.station.numberFreeSlots();
 		for (int i = 0; i < free_slots ; i++) {
@@ -109,7 +134,7 @@ public abstract class RentalStationTest {
 	 }
 	 
 	 @Test
-	 public void testAddVehicleUseReactToAddVehicle() {
+	 public void testAddVehicleDontUseReactToRentVehicle() {
 		// Variables
 		int free_slots = this.station.numberFreeSlots();
 		assertNotEquals(free_slots,0);
@@ -120,17 +145,40 @@ public abstract class RentalStationTest {
 		this.station.addObserver(obs);
 		this.station.addVehicle(new mockCounterVehicle());
 		
-		assertEquals(count+ 1,obs.count_add);
+		assertEquals(count,obs.count_add);
 	 }
 	 
 	 @Test
 	 public void testAvailaibleVehicleDoesNotContainsVehicleUnusable() {
 		 Vehicle v = new MockUnusableVehicle();
-		 this.station.addVehicle(v);
+		 this.station.returnVehicle(v);
 		 assertTrue(this.station.getVehicles().contains(v));
 		 assertFalse(this.station.availableVehicles().contains(v));
 	 }
 	 
+	 
+	 @Test
+	 public void testRentVehicleThrowsExceptionWhenVehicleIsNotInTheStation() {
+		 //a new vehicle can't be in the station
+		assertThrows(NoSuchElementException.class, () -> this.station.rentVehicle(new mockCounterVehicle()));
+	 }
+	 
+	 @Test
+	 public void testRentVehicleUseReactToRentVehicle() {
+		// Variables
+		int free_slots = this.station.numberFreeSlots();
+		assertNotEquals(free_slots,0);
+		MockCounterStationObserver obs = new MockCounterStationObserver();
+		int count = obs.count_remove;
+		Vehicle v = new mockCounterVehicle();
+		
+		//Test
+		this.station.addObserver(obs);
+		this.station.returnVehicle(v);
+		this.station.rentVehicle(v);
+		
+		assertEquals(count+ 1,obs.count_remove);
+	 }
 	 
 	 @Test
 	 public void testRemoveVehicleThrowsExceptionWhenVehicleIsNotInTheStation() {
@@ -139,7 +187,7 @@ public abstract class RentalStationTest {
 	 }
 	 
 	 @Test
-	 public void testRemoveVehicleUseReactToRemoveVehicle() {
+	 public void testRemoveVehicleDontUseReactToRemoveVehicle() {
 		// Variables
 		int free_slots = this.station.numberFreeSlots();
 		assertNotEquals(free_slots,0);
@@ -149,31 +197,8 @@ public abstract class RentalStationTest {
 		
 		//Test
 		this.station.addObserver(obs);
-		this.station.addVehicle(v);
+		this.station.returnVehicle(v);
 		this.station.removeVehicle(v);
-		
-		assertEquals(count+ 1,obs.count_remove);
-	 }
-	 
-	 @Test
-	 public void testSteelVehicleThrowsExceptionWhenVehicleIsNotInTheStation() {
-		 //a new vehicle can't be in the station
-		assertThrows(NoSuchElementException.class, () -> this.station.steelVehicle(new mockCounterVehicle()));
-	 }
-	 
-	 @Test
-	 public void testSteelVehicleDontUseReactToRemoveVehicle() {
-		// Variables
-		int free_slots = this.station.numberFreeSlots();
-		assertNotEquals(free_slots,0);
-		MockCounterStationObserver obs = new MockCounterStationObserver();
-		int count = obs.count_remove;
-		Vehicle v = new mockCounterVehicle();
-		
-		//Test
-		this.station.addObserver(obs);
-		this.station.addVehicle(v);
-		this.station.steelVehicle(v);
 		
 		assertEquals(count,obs.count_remove);
 	 }

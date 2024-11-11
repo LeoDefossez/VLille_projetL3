@@ -96,8 +96,20 @@ public abstract class RentalStation {
 	}
 	
 	/**
+	 * return a rented vehicle to the station if the station is not full
+	 * @param vehicle the vehicle to return to the station
+	 * @throws FullStationException if the station has no free slots
+	 */
+	public void returnVehicle(Vehicle vehicle) throws FullStationException {
+		this.addVehicle(vehicle);
+		for(StationObserver obs : this.observers) {
+			obs.ReactToAddVehicleStation(this, vehicle);
+		}
+	}
+	
+	/**
 	 * add a vehicle to the station if the station is not full
-	 * @param vehicle the vehicle to add in the station
+	 * @param vehicle the vehicle to add to the station
 	 * @throws FullStationException if the station has no free slots
 	 */
 	public void addVehicle(Vehicle vehicle) throws FullStationException {
@@ -113,9 +125,6 @@ public abstract class RentalStation {
 				this.nbUsedSlots++;
 			}
 			i++;
-		}
-		for(StationObserver obs : this.observers) {
-			obs.ReactToAddVehicleStation(this, vehicle);
 		}
 	}
 	
@@ -148,24 +157,12 @@ public abstract class RentalStation {
 	}
 	
 	/**
-	 * remove a vehicle from a station
-	 * @param vehicle the vehicle to remove from the station
+	 * rent a vehicle from a station
+	 * @param vehicle the vehicle to rent from the station
 	 * @throws NoSuchElementException if the vehicle isn't in the station
 	 */
-	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException{
-		Boolean done = false;
-		int i =0;
-		while(!done && i < this.capacity) {
-			if (this.emplacements[i].getVehicle() == vehicle) {
-				this.emplacements[i].removeVehicle();
-				done = true;
-				this.nbUsedSlots--;
-			}
-			i++;
-		}
-		if(!done) {
-			throw new NoSuchElementException("the given vehicle is not in the station");
-		}
+	public void rentVehicle(Vehicle vehicle) throws NoSuchElementException{
+		this.removeVehicle(vehicle);
 		for(StationObserver obs : this.observers) {
 			obs.ReactToRemoveVehicleStation(this, vehicle);
 		}
@@ -173,10 +170,10 @@ public abstract class RentalStation {
 	
 	/**
 	 * remove a vehicle from a station, without noticing the control center
-	 * @param vehicle the vehicle to steel from the station
+	 * @param vehicle the vehicle to remove from the station
 	 * @throws NoSuchElementException if the vehicle isn't in the station
 	 */
-	public void steelVehicle(Vehicle vehicle) throws NoSuchElementException{
+	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException{
 		Boolean done = false;
 		int i =0;
 		while(!done && i < this.capacity) {
