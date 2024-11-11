@@ -153,6 +153,17 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		return 0;
 	}
 	
+	@Override
+	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
+		// TODO Auto-generated method stub
+	}
+	
 	/**
 	 * apply the effect of a period on the control center and it's elements
 	 */
@@ -181,16 +192,5 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * apply the effect of the workers managed by the station
 	 */
 	protected abstract void applyWorkerEffects();
-	
-	@Override
-	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
-		// TODO Auto-generated method stub
-	}
 
 }
