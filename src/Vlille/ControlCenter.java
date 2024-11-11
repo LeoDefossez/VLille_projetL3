@@ -123,7 +123,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	/**
 	 * remove a station from the ControlCenter
 	 * but keep the vehicle that where in the station and redistribute them
-	 * @param vehicle the station to remove from the ControlCenter
+	 * @param station the station to remove from the ControlCenter
 	 * @throws NoSuchElementException if the station isn't managed by the control center
 	 * @throws IllegalStateException if by removing the station the control center won't be able to manage all the vehicle currently being managed
 	 */
