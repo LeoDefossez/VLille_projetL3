@@ -42,8 +42,10 @@ public abstract class RentalStation {
 	 * @param id the id of the station
 	 * @param capacity the number of emplacements in the station
 	 * @throws IllegalArgumentException if the capacity given isn't between 10 and 20 included
+	 * @throws IllegalArgumentException if one of the given emplacements is null
+	 * @throws IllegalArgumentException if the number of given emplacements don't match the capacity
 	 */
-	protected RentalStation(String id, int capacity) throws IllegalArgumentException{
+	protected RentalStation(String id, int capacity, VehicleEmplacement[] emplacements) throws IllegalArgumentException{
 		//TODO
 	}
 	
