@@ -44,6 +44,7 @@ public abstract class RentalStation {
 	 * @throws IllegalArgumentException if the capacity given isn't between 10 and 20 included
 	 * @throws IllegalArgumentException if one of the given emplacements is null
 	 * @throws IllegalArgumentException if the number of given emplacements don't match the capacity
+	 * @throws IllegalArgumentException if an emplacement isn't empty
 	 */
 	protected RentalStation(String id, int capacity, VehicleEmplacement[] emplacements) throws IllegalArgumentException{
 		//TODO
@@ -89,6 +90,15 @@ public abstract class RentalStation {
 	 */
 	public void steelVehicle(Vehicle vehicle) throws NoSuchElementException{
 		//TODO
+	}
+	
+	/**
+	 * Returns the capacity of the station
+	 * @return the capacity of the station
+	 */
+	public int getCapacity() {
+		//TODO
+		return 0;
 	}
 	
 	/**
