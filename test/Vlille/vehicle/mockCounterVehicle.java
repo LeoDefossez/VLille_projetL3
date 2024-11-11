@@ -2,13 +2,16 @@ package Vlille.vehicle;
 
 import Vlille.Actor;
 import Vlille.Vehicle;
+import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 
 public class mockCounterVehicle implements Vehicle{
 	
 	public int count_accept;
+	private VehicleState state;
 	
 	public mockCounterVehicle(){
 		count_accept = 0;
+		state = new VehicleNormalState(this);
 	}
 	
 	@Override
@@ -29,7 +32,7 @@ public class mockCounterVehicle implements Vehicle{
 
 	@Override
 	public VehicleState getVehicleState() {
-		return null;
+		return state;
 	}
 
 	@Override
@@ -53,7 +56,7 @@ public class mockCounterVehicle implements Vehicle{
 
 	@Override
 	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
-		// Nothing
+		this.state = s;
 	}
 	
 }
