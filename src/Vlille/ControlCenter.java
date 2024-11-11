@@ -99,10 +99,12 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	}
 	
 	/**
-	 * add a station to the ControlCenter
+	 * add a new station to the ControlCenter
+	 * that station should be empty for the control center to accept it
 	 * @param station the vehicle to add to the ControlCenter
+	 * @throws IllegalArgumentException if the station is not empty
 	 */
-	public void addStation(RentalStation station) {
+	public void addStation(RentalStation station) throws IllegalArgumentException{
 		//TODO
 	}
 	
