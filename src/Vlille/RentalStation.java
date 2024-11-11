@@ -75,6 +75,24 @@ public abstract class RentalStation {
 	}
 	
 	/**
+	 * Returns all the vehicle in the station
+	 * @return all the vehicle in the station
+	 */
+	public List<Vehicle> getVehicles(){
+		//TODO
+		return null;
+	}
+	
+	/**
+	 * Returns the list of Vehicles available
+	 * @return the list of Vehicles available
+	 */
+	public List<Vehicle> availableVehicles(){
+		//TODO
+		return null;
+	}
+	
+	/**
 	 * remove a vehicle from a station
 	 * @param vehicle the vehicle to remove from the station
 	 * @throws NoSuchElementException if the vehicle isn't in the station
@@ -117,14 +135,5 @@ public abstract class RentalStation {
 	public int numberUsedSlots() {
 		//TODO
 		return 0;
-	}
-	
-	/**
-	 * Returns the list of Vehicles available
-	 * @return the list of Vehicles available
-	 */
-	public List<Vehicle> availableVehicles(){
-		//TODO
-		return null;
 	}
 }
