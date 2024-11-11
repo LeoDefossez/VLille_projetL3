@@ -1,5 +1,7 @@
 package Vlille;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -25,12 +27,12 @@ public abstract class RentalStation {
 	/**
 	 * the number of emplacements in the station
 	 */
-	protected int capacity;
+	private int capacity;
 	
 	/**
 	 * the current number of used emplacements
 	 */
-	protected int nbUsedSlots;
+	private int nbUsedSlots;
 	
 	/**
 	 * all the observer on this station
@@ -42,19 +44,39 @@ public abstract class RentalStation {
 	 * @param id the id of the station
 	 * @param capacity the number of emplacements in the station
 	 * @throws IllegalArgumentException if the capacity given isn't between 10 and 20 included
-	 * @throws IllegalArgumentException if one of the given emplacements is null
 	 * @throws IllegalArgumentException if the number of given emplacements don't match the capacity
+	 * @throws IllegalArgumentException if one of the given emplacements is null
 	 * @throws IllegalArgumentException if an emplacement isn't empty
 	 */
 	protected RentalStation(String id, int capacity, VehicleEmplacement[] emplacements) throws IllegalArgumentException{
-		//TODO
+		if(capacity < 10 || capacity > 20) {
+			throw new IllegalArgumentException("the given capacity was not between 10 or 20 included");
+		}
+		if(emplacements.length != capacity) {
+			throw new IllegalArgumentException("the number of emplacements didn't match the given capacity");
+		}
+		for(int i = 0; i < capacity; i++) {
+			if(emplacements[i] == null) {
+				throw new IllegalArgumentException("One of the given emplacements is null");
+			}
+			if(emplacements[i].isUsed()) {
+				throw new IllegalArgumentException("One of the given emplacements is not empty");
+			}
+		}
+		this.id = id;
+		this.capacity = capacity;
+		this.emplacements = emplacements;
+		this.nbUsedSlots = 0;
+		this.observers = new LinkedList<StationObserver>();
 	}
 	
 	/**
 	 * apply the effect of a period on the station and it's elements
 	 */
 	public void applyPeriod() {
-		//TODO
+		for(int i = 0; i < capacity; i++) {
+			this.emplacements[i].actOnVehicle();
+		}
 	}
 	
 	/**
@@ -62,7 +84,7 @@ public abstract class RentalStation {
 	 * @param obs the observer on the station
 	 */
 	public void addObserver(StationObserver obs) {
-		//TODO
+		this.observers.add(obs);
 	}
 	
 	/**
@@ -71,7 +93,22 @@ public abstract class RentalStation {
 	 * @throws FullStationException if the station has no free slots
 	 */
 	public void addVehicle(Vehicle vehicle) throws FullStationException {
-		//TODO
+		Boolean done = false;
+		int i =0;
+		if(this.nbUsedSlots == this.capacity) {
+			throw new FullStationException("Can't add a vehicle in a station already full");
+		}
+		while(!done && i < this.capacity) {
+			if(! this.emplacements[i].isUsed()) {
+				this.emplacements[i].setVehicle(vehicle);
+				done = true;
+				this.nbUsedSlots++;
+			}
+			i++;
+		}
+		for(StationObserver obs : this.observers) {
+			obs.ReactToAddVehicleStation(this, vehicle);
+		}
 	}
 	
 	/**
@@ -79,8 +116,13 @@ public abstract class RentalStation {
 	 * @return all the vehicle in the station
 	 */
 	public List<Vehicle> getVehicles(){
-		//TODO
-		return null;
+		List<Vehicle> res = new ArrayList<Vehicle>();
+		for(int i = 0; i < capacity; i++) {
+			if(this.emplacements[i].isUsed()) {
+				res.add(this.emplacements[i].getVehicle());
+			}
+		}
+		return res;
 	}
 	
 	/**
@@ -88,8 +130,13 @@ public abstract class RentalStation {
 	 * @return the list of Vehicles available
 	 */
 	public List<Vehicle> availableVehicles(){
-		//TODO
-		return null;
+		List<Vehicle> res = new ArrayList<Vehicle>();
+		for(int i = 0; i < capacity; i++) {
+			if(this.emplacements[i].isUsed() && this.emplacements[i].getVehicle().isUsable()) {
+				res.add(this.emplacements[i].getVehicle());
+			}
+		}
+		return res;
 	}
 	
 	/**
@@ -98,7 +145,22 @@ public abstract class RentalStation {
 	 * @throws NoSuchElementException if the vehicle isn't in the station
 	 */
 	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException{
-		//TODO
+		Boolean done = false;
+		int i =0;
+		while(!done && i < this.capacity) {
+			if (this.emplacements[i].getVehicle() == vehicle) {
+				this.emplacements[i].removeVehicle();
+				done = true;
+				this.nbUsedSlots--;
+			}
+			i++;
+		}
+		if(!done) {
+			throw new NoSuchElementException("the given vehicle is not in the station");
+		}
+		for(StationObserver obs : this.observers) {
+			obs.ReactToRemoveVehicleStation(this, vehicle);
+		}
 	}
 	
 	/**
@@ -107,7 +169,19 @@ public abstract class RentalStation {
 	 * @throws NoSuchElementException if the vehicle isn't in the station
 	 */
 	public void steelVehicle(Vehicle vehicle) throws NoSuchElementException{
-		//TODO
+		Boolean done = false;
+		int i =0;
+		while(!done && i < this.capacity) {
+			if (this.emplacements[i].getVehicle() == vehicle) {
+				this.emplacements[i].removeVehicle();
+				done = true;
+				this.nbUsedSlots--;
+			}
+			i++;
+		}
+		if(!done) {
+			throw new NoSuchElementException("the given vehicle is not in the station");
+		}
 	}
 	
 	/**
@@ -115,8 +189,7 @@ public abstract class RentalStation {
 	 * @return the capacity of the station
 	 */
 	public int getCapacity() {
-		//TODO
-		return 0;
+		return this.capacity;
 	}
 	
 	/**
@@ -124,8 +197,7 @@ public abstract class RentalStation {
 	 * @return the number of free slots in the station
 	 */
 	public int numberFreeSlots() {
-		//TODO
-		return 0;
+		return this.capacity - this.nbUsedSlots;
 	}
 	
 	/**
@@ -133,7 +205,6 @@ public abstract class RentalStation {
 	 * @return the number of used slots in the station
 	 */
 	public int numberUsedSlots() {
-		//TODO
-		return 0;
+		return this.nbUsedSlots;
 	}
 }
