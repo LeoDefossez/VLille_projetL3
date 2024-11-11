@@ -142,6 +142,17 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	}
 	
 	/**
+	 * Returns the number of period the vehicle has been rented
+	 * @param vehicle the vehicle supposed to be rented
+	 * @return the number of period the vehicle has been rented
+	 * @throws NoSuchElementException if the vehicle is not managed by the station
+	 */
+	public int getRentingDuration(Vehicle vehicle) throws NoSuchElementException{
+		//TODO
+		return 0;
+	}
+	
+	/**
 	 * apply the effect of a period on the control center and it's elements
 	 */
 	public void applyPeriod() {
