@@ -146,8 +146,9 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @param vehicle the vehicle supposed to be rented
 	 * @return the number of period the vehicle has been rented
 	 * @throws NoSuchElementException if the vehicle is not managed by the station
+	 * @throws IllegalArgumentException if the vehicle is not not actually rented
 	 */
-	public int getRentingDuration(Vehicle vehicle) throws NoSuchElementException{
+	public int getRentingDuration(Vehicle vehicle) throws NoSuchElementException, IllegalArgumentException{
 		//TODO
 		return 0;
 	}
