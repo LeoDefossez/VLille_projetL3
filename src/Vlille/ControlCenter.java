@@ -129,6 +129,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 */
 	public void removeStation(RentalStation station) throws NoSuchElementException, IllegalStateException {
 		//TODO
+		// si la station peut être enlever mais possède des vehicules ils faut les redistribuer aux autres stations
 	}
 	
 	/**
