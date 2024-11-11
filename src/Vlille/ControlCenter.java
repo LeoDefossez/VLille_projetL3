@@ -82,6 +82,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	
 	/**
 	 * remove a vehicle from the ControlCenter
+	 * even if the vehicle is currently rented, this method can remove it from the managed vehicles
 	 * @param vehicle the vehicle to remove from the ControlCenter
 	 * @throws NoSuchElementException if the vehicle isn't managed by the control center
 	 */
