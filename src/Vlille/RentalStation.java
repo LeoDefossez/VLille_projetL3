@@ -88,6 +88,14 @@ public abstract class RentalStation {
 	}
 	
 	/**
+	 * Returns all observers on the station
+	 * @return all observers on the station
+	 */
+	public List<StationObserver> getObservers() {
+		return this.observers;
+	}
+	
+	/**
 	 * add a vehicle to the station if the station is not full
 	 * @param vehicle the vehicle to add in the station
 	 * @throws FullStationException if the station has no free slots
