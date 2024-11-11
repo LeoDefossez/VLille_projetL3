@@ -98,6 +98,17 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		return null;
 	}
 	
+	
+	public int getMaxVehicleCapacity() {
+		//TODO
+		return 0;
+	}
+	
+	public int getLeftVehicleCapacity() {
+		//TODO
+		return 0;
+	}
+	
 	/**
 	 * add a new station to the ControlCenter
 	 * that station should be empty for the control center to accept it
