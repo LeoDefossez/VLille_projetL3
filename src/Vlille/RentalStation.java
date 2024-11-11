@@ -103,7 +103,7 @@ public abstract class RentalStation {
 	public void returnVehicle(Vehicle vehicle) throws FullStationException {
 		this.addVehicle(vehicle);
 		for(StationObserver obs : this.observers) {
-			obs.ReactToAddVehicleStation(this, vehicle);
+			obs.reactToReturnVehicleStation(this, vehicle);
 		}
 	}
 	
@@ -164,7 +164,7 @@ public abstract class RentalStation {
 	public void rentVehicle(Vehicle vehicle) throws NoSuchElementException{
 		this.removeVehicle(vehicle);
 		for(StationObserver obs : this.observers) {
-			obs.ReactToRemoveVehicleStation(this, vehicle);
+			obs.reactToRentVehicleStation(this, vehicle);
 		}
 	}
 	

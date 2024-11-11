@@ -182,13 +182,13 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	protected abstract void applyWorkerEffects();
 	
 	@Override
-	public void ReactToAddVehicleStation(RentalStation station, Vehicle vehicle) {
+	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) {
 		// TODO Auto-generated method stub
 
 	}
 
 	@Override
-	public void ReactToRemoveVehicleStation(RentalStation station, Vehicle vehicle) {
+	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
 		// TODO Auto-generated method stub
 	}
 

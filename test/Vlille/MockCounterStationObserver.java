@@ -12,12 +12,12 @@ public class MockCounterStationObserver implements StationObserver {
 	}
 	
 	@Override
-	public void ReactToAddVehicleStation(RentalStation station, Vehicle vehicle) {
+	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) {
 		this.count_add++;
 	}
 
 	@Override
-	public void ReactToRemoveVehicleStation(RentalStation station, Vehicle vehicle) {
+	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
 		this.count_remove++;
 	}
 
