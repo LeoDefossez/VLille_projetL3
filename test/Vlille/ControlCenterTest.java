@@ -244,7 +244,6 @@ public abstract class ControlCenterTest {
 	@Test
 	public void testApplyPeriodFullStations() {
 		int toAdd = 12;
-		// a new station should not contain vehicle on adding it
 		RentalStation station = this.createMockRentalStation("", toAdd);
 		this.center.addStation(station);
 		
@@ -259,8 +258,33 @@ public abstract class ControlCenterTest {
 	}
 	
 	@Test
+	public void testApplyPeriodLauchReallocationIfAStationIsFullForTooLong() {
+		//Adding the station
+		int toAdd = 12;
+		RentalStation station = this.createMockRentalStation("", toAdd);
+		this.center.addStation(station);
+		
+		//setting a reallocationMethod to count the use of the method
+		MockReallocationMethod realloc = new MockReallocationMethod();
+		this.center.setReallocationMethod(realloc);
+		
+		int count = realloc.count_reallocate;
+		
+		// making sure the station is full
+		for (int i =0; i < toAdd; i++) {
+			this.center.addVehicle(new mockCounterVehicle());
+		}
+		
+		//applying as much period as needed 
+		for (int i = 0; i < this.center.MAX_FULL_DURATION; i++) {
+			this.center.applyPeriod();
+		}
+		
+		assertEquals(count + 1, realloc.count_reallocate);
+	}
+	
+	@Test
 	public void testApplyPeriodEmptyStations() {
-		// a new station should not contain vehicle on adding it
 		RentalStation station = this.createMockRentalStation("", 12);
 		this.center.addStation(station);
 		
@@ -268,6 +292,27 @@ public abstract class ControlCenterTest {
 		
 		//verifying the station has been added, and that it is considered to be empty for 1 period
 		assertEquals(1, this.center.getEmptyStationsDuration().get(station));
+	}
+	
+	@Test
+	public void testApplyPeriodLauchReallocationIfAStationIsEmptyForTooLong() {
+		//Adding the station
+		int toAdd = 12;
+		RentalStation station = this.createMockRentalStation("", toAdd);
+		this.center.addStation(station);
+		
+		//setting a reallocationMethod to count the use of the method
+		MockReallocationMethod realloc = new MockReallocationMethod();
+		this.center.setReallocationMethod(realloc);
+				
+		int count = realloc.count_reallocate;
+		
+		//applying as much period as needed 
+		for (int i = 0; i < this.center.MAX_EMPTY_DURATION; i++) {
+			this.center.applyPeriod();
+		}
+		
+		assertEquals(count + 1, realloc.count_reallocate);
 	}
 	
 	@Test
