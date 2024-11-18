@@ -14,6 +14,7 @@ public class MockRentalStation extends RentalStation {
 	
 	@Override
 	public void applyPeriod() {
+		super.applyPeriod();
 		this.count_applyPeriod++;
 	}
 }
