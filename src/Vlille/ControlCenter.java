@@ -15,12 +15,12 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	/**
 	 * the maximum of period a a station can be empty
 	 */
-	protected int MAX_EMPTY_DURATION = 3;
+	public int MAX_EMPTY_DURATION = 2;
 	
 	/**
 	 * the maximum of period a a station can be full
 	 */
-	protected int MAX_FULL_DURATION = 3;
+	public int MAX_FULL_DURATION = 2;
 	
 	/**
 	 * all the vehicles the control center manage
@@ -68,6 +68,23 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 */
 	public ControlCenter(ReallocationMethod reacMethod) {
 		//TODO
+	}
+	
+	/**
+	 * set a new ReallocationMethod to the center
+	 * @param reacMethod the new ReallocationMethod
+	 */
+	public void setReallocationMethod(ReallocationMethod reacMethod) {
+		//TODO
+	}
+	
+	/**
+	 * Returns the current ReallocationMethod of the center
+	 * @return the current ReallocationMethod of the center
+	 */
+	public ReallocationMethod getReallocationMethod() {
+		//TODO
+		return null;
 	}
 	
 	
