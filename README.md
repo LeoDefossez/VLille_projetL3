@@ -18,7 +18,7 @@
 - Mise en place du Git
 
 
----
+
 
 
 ### Semaine du 23 au 29 septembre
@@ -30,7 +30,7 @@
 - première étape : Vélos/Vehicules, états des Véhicules et réparateurs
 
 
----
+
 
 
 ## Semaine du 30 septembre au 6 octobre
@@ -40,7 +40,7 @@
 Princice qui s'appliquerai d'une manière similaire aux travailleurs
 
 
----
+
 
 
 ## Semaine du 7 au 13 octobre
@@ -52,7 +52,7 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 - début de documentation pour les classes de véhicules et de vélos
 
 
----
+
 
 
 ## Semaine du 14 au 20 octobre
@@ -76,14 +76,14 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 - [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1e.png?ref_type=heads)
 
 
----
+
 
 
 ### semaine du 21 au 27 octobre
 - semaine de DS : aucune avancée
 
 
----
+
 
 
 ### semaine du 28 octobre au 3 novembre
@@ -123,7 +123,7 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1e.png?ref_type=heads)
 
 
----
+
 
 
 ### semaine du 4 au 10 novembre
@@ -147,7 +147,7 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_3e.png?ref_type=heads)
 
 
----
+
 
 
 ### semaine du 11 au 17 novembre
@@ -160,7 +160,7 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_4e.png?ref_type=heads)
 
 
----
+
 
 
 ### semaine du 18 au 24 novembre
