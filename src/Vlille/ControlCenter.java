@@ -284,15 +284,13 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 */
 	protected void verifyVehiclesInStations() {
 		List<Vehicle> currentVehicles = new ArrayList<>();
-		
+		List<Vehicle> copy = new ArrayList<>(this.vehicles);
 		for(RentalStation s : this.stations) {
 			currentVehicles.addAll(s.getVehicles());
 		}
 		
 		if(!(currentVehicles.size() == this.vehicles.size())) {
-			java.util.Iterator<Vehicle> it = this.vehicles.iterator();
-			while (it.hasNext()) {
-				Vehicle v = it.next();
+			for(Vehicle v : copy) {
 				if(! currentVehicles.contains(v)) {
 					v.getVehicleState().changeToStolenState();
 				}
@@ -347,7 +345,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		
 		while( it.hasNext() && !stop) {
 			RentalStation s = it.next();
-			if(s.numberUsedSlots() == s.getCapacity()) {
+			if(s.numberUsedSlots() == 0) {
 				if(temp.containsKey(s)) {
 					count = temp.get(s);
 					this.emptyStationsDuration.put(s, count + 1);
@@ -355,7 +353,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 				else {
 					this.emptyStationsDuration.put(s, 1);
 				}
-				stop = this.emptyStationsDuration.get(s) == this.MAX_FULL_DURATION;
+				stop = this.emptyStationsDuration.get(s) == this.MAX_EMPTY_DURATION;
 			}
 		}
 		

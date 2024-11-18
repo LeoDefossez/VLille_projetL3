@@ -117,7 +117,7 @@ public abstract class ControlCenterTest {
 		this.center.addStation(station2);
 		
 		//making sure both Station have vehicle
-		for (int i = 0; i < toAdd ; i++) {
+		for (int i = 0; i < toAdd + 1; i++) {
 			this.center.addVehicle(new mockCounterVehicle());
 		}
 		
