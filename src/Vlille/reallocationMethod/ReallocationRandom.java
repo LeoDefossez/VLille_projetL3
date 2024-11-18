@@ -1,10 +1,12 @@
 package Vlille.reallocationMethod;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import Vlille.ReallocationMethod;
 import Vlille.RentalStation;
 import Vlille.Vehicle;
+import java.util.Random;
 
 /**
  * ReallocationRandom class
@@ -17,18 +19,54 @@ public class ReallocationRandom implements ReallocationMethod {
 	 * A reallocation method using a randomized approach
 	 */
 	public ReallocationRandom() {
-		//TODO
+		//Nothing
 	}
 	
 	@Override
 	public void reallocateVehicles(List<RentalStation> l) {
-		// TODO Auto-generated method stub
+		List<Vehicle> temp;
+		List<Vehicle> vehicles = new ArrayList<>();
+		for(RentalStation s : l) {
+			temp = s.getVehicles();
+			for(Vehicle v : temp) {
+				vehicles.add(v);
+				s.removeVehicle(v);
+			}
+		}
+		for(Vehicle v : vehicles) {
+			l =  insertVehicleAux(v,  l);
+		}
 	}
-
+	
+	/**
+	 * insert a vehicle between the given stations
+	 * @param vehicle the vehicle to insert in the station
+	 * @param l the list of station to insert the vehicle in
+	 * @return the List of rentalStation not known to be full yet
+	 * @throws IllegalArgumentException if all RentalStation are full
+	 */
+	private List<RentalStation> insertVehicleAux(Vehicle vehicle, List<RentalStation> l) throws IllegalArgumentException{
+		Random random = new Random();
+		boolean done = false;
+		while(!done && l.size() >0) {
+			int randomInt = random.nextInt(l.size());
+			if(l.get(randomInt).numberFreeSlots() == 0) {
+				l.remove(randomInt);
+			}
+			else {
+				l.get(randomInt).addVehicle(vehicle);
+				done = true;
+			}
+		}
+        if(!done) {
+        	throw new IllegalArgumentException("None of the given stations has an empty emplacement");
+        }
+		return l;
+	}
+	
 	@Override
 	public void insertVehicle(Vehicle vehicle, List<RentalStation> l) {
-		// TODO Auto-generated method stub
-
+		this.insertVehicleAux(vehicle, l);
 	}
 
 }
