@@ -123,3 +123,12 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - un code couleur est mis sur l'uml pour permettre une meilleur organisation, celui ci est expliquer au dessus de la classe ControlCenter
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_3e.png?ref_type=heads)
 
+## semaine du 4 au 10 novembre
+#### Avancée sur les test et implémentation
+- test et implémentation des modifications sur les états des vehicules
+- test et implémentation de la classes des stations
+- début de test pour la classe du centre de control
+
+#### UML Actuel
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_4e.png?ref_type=heads)
+
