@@ -121,11 +121,23 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @throws NoSuchElementException if the vehicle isn't managed by the control center
 	 */
 	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException {
+		boolean done = false;
 		if(! this.vehicles.contains(vehicle)) {
 			throw new NoSuchElementException("the given vehicle isn't managed by the station");
 		}
 		if(this.rentedVehicles.containsKey(vehicle)) {
 			this.rentedVehicles.remove(vehicle);
+		}
+		else {
+			int i = 0;
+			//it's possible that the vehicle is not in a station if it has been stolen
+			while(!done && i < this.stations.size()) {
+				if(this.stations.get(i).getVehicles().contains(vehicle)) {
+					this.stations.get(i).removeVehicle(vehicle);
+					done = true;
+				}
+				i++;
+			}
 		}
 		this.vehicles.remove(vehicle);
 		this.currentUsedCapacity--;
@@ -285,11 +297,17 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	protected void verifyVehiclesInStations() {
 		List<Vehicle> currentVehicles = new ArrayList<>();
 		List<Vehicle> copy = new ArrayList<>(this.vehicles);
+		//making sure to not take into account the rented vehicles
+		for(Vehicle v : this.rentedVehicles.keySet()) {
+			copy.remove(v);
+		}
+		
 		for(RentalStation s : this.stations) {
 			currentVehicles.addAll(s.getVehicles());
 		}
 		
-		if(!(currentVehicles.size() == this.vehicles.size())) {
+		// 
+		if(!(currentVehicles.size() == copy.size())) {
 			for(Vehicle v : copy) {
 				if(! currentVehicles.contains(v)) {
 					v.getVehicleState().changeToStolenState();
