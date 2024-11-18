@@ -12,6 +12,7 @@ import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacemen
 import Vlille.exceptions.FullCenterException;
 import Vlille.rentalStation.RentalStationALLInOne;
 import Vlille.vehicle.mockCounterVehicle;
+import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
 public abstract class ControlCenterTest {
 	
@@ -24,7 +25,7 @@ public abstract class ControlCenterTest {
 	
 	protected abstract ControlCenter createControlCenter();
 	
-	protected RentalStation createMockRentalStation(String id, int toAdd) {
+	protected MockRentalStation createMockRentalStation(String id, int toAdd) {
 		VehicleEmplacement[] slots = new VehicleEmplacement[toAdd];
 		for (int i = 0; i < toAdd ; i++) {
 			slots[i] = new MockCounterEmplacement();
@@ -132,22 +133,6 @@ public abstract class ControlCenterTest {
 	
 	
 	@Test
-	public void testGetRentingDurationThrowsExceptionWhenTheVehicleIsNotManagedByTheCenter() {
-		//A new vehicle can't be known to the center
-		assertThrows(NoSuchElementException.class, () -> this.center.getRentingDuration(new mockCounterVehicle()));
-	}
-	
-	@Test
-	public void testGetRentingDurationThrowsExceptionWhenTheVehicleIsNotActuallyRented() {
-		//A new vehicle can't be known to the center
-		Vehicle v = new mockCounterVehicle();
-		this.center.addStation(this.createMockRentalStation("", 12));
-		this.center.addVehicle(v);
-		assertThrows(NoSuchElementException.class, () -> this.center.getRentingDuration(v));
-	}
-	
-	
-	@Test
 	public void testReactToReturnVehicleExceptionForVehicle() {
 		//making sure the station exist to capture the right exception
 		RentalStation station = this.createMockRentalStation("", 12);
@@ -159,6 +144,7 @@ public abstract class ControlCenterTest {
 	@Test
 	public void testReactToReturnVehicleExceptionForStation() {
 		//making sure the vehicle exist to capture the right exception
+		this.center.addStation(this.createMockRentalStation("", 12));
 		Vehicle vehicle = new mockCounterVehicle();
 		this.center.addVehicle(vehicle);
 		// a new station should not be known by the center
@@ -200,6 +186,7 @@ public abstract class ControlCenterTest {
 	@Test
 	public void testReactToRentVehicleExceptionForStation() {
 		//making sure the vehicle exist to capture the right exception
+		this.center.addStation(this.createMockRentalStation("", 12));
 		Vehicle vehicle = new mockCounterVehicle();
 		this.center.addVehicle(vehicle);
 		// a new station should not be known by the center
@@ -207,9 +194,104 @@ public abstract class ControlCenterTest {
 	}
 	
 	@Test
-	public void testApplyPeriod() {
-		//TODO
-		fail();
+	public void testReactToRentVehicleAddingTheVehicleToRented() {
+		//making sure the vehicle exist to capture the right exception
+		RentalStation station = this.createMockRentalStation("", 12);
+		this.center.addStation(station);
+		Vehicle vehicle = new mockCounterVehicle();
+		this.center.addVehicle(vehicle);
+		
+		this.center.reactToRentVehicleStation(station, vehicle);
+		
+		//making sure the vehicle has been set to rented
+		assertEquals(0, this.center.getRentedVehiclesDuration().get(vehicle));
+		
 	}
+	
+	@Test
+	public void testApplyPeriodIncrementsRentedDuration() {
+		//making sure the vehicle exist to capture the right exception
+		RentalStation station = this.createMockRentalStation("", 12);
+		this.center.addStation(station);
+		Vehicle vehicle = new mockCounterVehicle();
+		this.center.addVehicle(vehicle);
+		
+		this.center.reactToRentVehicleStation(station, vehicle);
+		
+		//making sure the vehicle has been set to rented, with 0 as number of period
+		assertEquals(0, this.center.getRentedVehiclesDuration().get(vehicle));
+		
+		this.center.applyPeriod();
+		assertEquals(1, this.center.getRentedVehiclesDuration().get(vehicle));
+	}
+	
+	@Test
+	public void testApplyPeriodCheckStolenVehicle() {
+		//making sure the vehicle exist to capture the right exception
+		RentalStation station = this.createMockRentalStation("", 12);
+		this.center.addStation(station);
+		Vehicle vehicle = new mockCounterVehicle();
+		this.center.addVehicle(vehicle);
+		
+		//should be added to the station, because the center has only this station
+		station.removeVehicle(vehicle);
+		
+		this.center.applyPeriod();
+		
+		assertTrue(vehicle.getVehicleState() instanceof VehicleStolenState);
+	}
+	
+	@Test
+	public void testApplyPeriodFullStations() {
+		int toAdd = 12;
+		// a new station should not contain vehicle on adding it
+		RentalStation station = this.createMockRentalStation("", toAdd);
+		this.center.addStation(station);
+		
+		for (int i =0; i < toAdd; i++) {
+			this.center.addVehicle(new mockCounterVehicle());
+		}
+
+		this.center.applyPeriod();
+		
+		//verifying the station has been added, and that it is considered to be full for 1 period
+		assertEquals(1, this.center.getFullStationsDuration().get(station));
+	}
+	
+	@Test
+	public void testApplyPeriodEmptyStations() {
+		// a new station should not contain vehicle on adding it
+		RentalStation station = this.createMockRentalStation("", 12);
+		this.center.addStation(station);
+		
+		this.center.applyPeriod();
+		
+		//verifying the station has been added, and that it is considered to be empty for 1 period
+		assertEquals(1, this.center.getEmptyStationsDuration().get(station));
+	}
+	
+	@Test
+	public void testApplyPeriodUseApplyWorkersEffects() {
+		MockControlCenter center = new MockControlCenter(null);
+		int count = center.count_applyWorker;
+		
+		center.applyPeriod();
+		
+		assertEquals(count + 1, center.count_applyWorker);
+	}
+	
+	@Test
+	public void testApplyPeriodUseApplyPeriodOfStations() {
+		MockRentalStation station = this.createMockRentalStation("", 12);
+		
+		int count = station.count_applyPeriod;
+		
+		this.center.addStation(station);
+		
+		this.center.applyPeriod();
+		
+		assertEquals(count + 1, station.count_applyPeriod);
+	}
+
 
 }
