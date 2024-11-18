@@ -47,6 +47,7 @@ public abstract class ControlCenterTest {
 	@Test
 	public void testAddVehicleAddTheControlCenterOnObserverOnTheVehicleState() {
 		Vehicle v = new mockCounterVehicle();
+		this.center.addStation(this.createMockRentalStation("", 12));
 		this.center.addVehicle(v);
 		
 		assertTrue(v.getVehicleState().getObservers().contains(this.center));
@@ -92,8 +93,8 @@ public abstract class ControlCenterTest {
 	public void testRemoveStationThrowsExceptionWhenCannotBeRemoved() {
 		//Station creation
 		RentalStation station = this.createMockRentalStation("", 12);
-		station.returnVehicle(new mockCounterVehicle());
 		this.center.addStation(station);
+		this.center.addVehicle(new mockCounterVehicle());
 		
 		//making sure the capacity of the station is essential for the control center
 		int toAdd = this.center.getLeftVehicleCapacity();
@@ -116,7 +117,7 @@ public abstract class ControlCenterTest {
 		this.center.addStation(station2);
 		
 		//making sure both Station have vehicle
-		for (int i = 0; i < toAdd + 1 ; i++) {
+		for (int i = 0; i < toAdd ; i++) {
 			this.center.addVehicle(new mockCounterVehicle());
 		}
 		
@@ -228,6 +229,7 @@ public abstract class ControlCenterTest {
 	@Test
 	public void testApplyPeriodCheckStolenVehicle() {
 		//making sure the vehicle exist to capture the right exception
+		assertEquals(0, this.center.getStations().size());
 		RentalStation station = this.createMockRentalStation("", 12);
 		this.center.addStation(station);
 		Vehicle vehicle = new mockCounterVehicle();
@@ -258,7 +260,7 @@ public abstract class ControlCenterTest {
 	}
 	
 	@Test
-	public void testApplyPeriodLauchReallocationIfAStationIsFullForTooLong() {
+	public void testApplyPeriodLaunchReallocationIfAStationIsFullForTooLong() {
 		//Adding the station
 		int toAdd = 12;
 		RentalStation station = this.createMockRentalStation("", toAdd);
@@ -274,6 +276,7 @@ public abstract class ControlCenterTest {
 		for (int i =0; i < toAdd; i++) {
 			this.center.addVehicle(new mockCounterVehicle());
 		}
+		assertEquals(this.center.getLeftVehicleCapacity(), this.center.getMaxVehicleCapacity());
 		
 		//applying as much period as needed 
 		for (int i = 0; i < this.center.MAX_FULL_DURATION; i++) {

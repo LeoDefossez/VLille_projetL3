@@ -109,6 +109,8 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 			throw new FullCenterException("the center can't manage more vehicle, not enough stations");
 		}
 		this.vehicles.add(vehicle);
+		this.reacMethod.insertVehicle(vehicle, stations);
+		this.currentUsedCapacity++;
 		vehicle.getVehicleState().addObserver(this);
 	}
 	
@@ -126,6 +128,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 			this.rentedVehicles.remove(vehicle);
 		}
 		this.vehicles.remove(vehicle);
+		this.currentUsedCapacity--;
 	}
 	
 	/**
@@ -185,6 +188,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		List<Vehicle> temp_vehicles = station.getVehicles();
 		
 		this.stations.remove(station);
+		this.currentCapacity -= station.getCapacity();
 		
 		// Redistribution of the left vehicles
 		for(Vehicle v : temp_vehicles) {
@@ -304,12 +308,15 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	protected void verifyFullStations() {
 		boolean stop = false;
 		int count;
+		Map<RentalStation,Integer> temp = this.fullStationsDuration;
+		this.fullStationsDuration = new HashMap<>();
 		java.util.Iterator<RentalStation> it = this.stations.iterator();
+		
 		while( it.hasNext() && !stop) {
 			RentalStation s = it.next();
 			if(s.numberFreeSlots() == 0) {
-				if(this.fullStationsDuration.containsKey(s)) {
-					count = this.fullStationsDuration.get(s);
+				if(temp.containsKey(s)) {
+					count = temp.get(s);
 					this.fullStationsDuration.put(s, count + 1);
 				}
 				else {
@@ -334,12 +341,15 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	protected void verifyEmptyStations() {
 		boolean stop = false;
 		int count;
+		Map<RentalStation,Integer> temp = this.emptyStationsDuration;
+		this.emptyStationsDuration = new HashMap<>();
 		java.util.Iterator<RentalStation> it = this.stations.iterator();
+		
 		while( it.hasNext() && !stop) {
 			RentalStation s = it.next();
 			if(s.numberUsedSlots() == s.getCapacity()) {
-				if(this.emptyStationsDuration.containsKey(s)) {
-					count = this.emptyStationsDuration.get(s);
+				if(temp.containsKey(s)) {
+					count = temp.get(s);
 					this.emptyStationsDuration.put(s, count + 1);
 				}
 				else {
