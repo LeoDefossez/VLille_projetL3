@@ -26,7 +26,9 @@ public class ReallocationRandom implements ReallocationMethod {
 	public void reallocateVehicles(List<RentalStation> l) {
 		List<Vehicle> temp;
 		List<Vehicle> vehicles = new ArrayList<>();
-		for(RentalStation s : l) {
+		//making a copy to make sure the suppression of stations don't impact the control center
+		List<RentalStation> copy = new ArrayList<>(l);
+		for(RentalStation s : copy) {
 			temp = s.getVehicles();
 			for(Vehicle v : temp) {
 				vehicles.add(v);
@@ -34,7 +36,7 @@ public class ReallocationRandom implements ReallocationMethod {
 			}
 		}
 		for(Vehicle v : vehicles) {
-			l =  insertVehicleAux(v,  l);
+			copy =  insertVehicleAux(v,  copy);
 		}
 	}
 	
@@ -66,7 +68,7 @@ public class ReallocationRandom implements ReallocationMethod {
 	
 	@Override
 	public void insertVehicle(Vehicle vehicle, List<RentalStation> l) {
-		this.insertVehicleAux(vehicle, l);
+		this.insertVehicleAux(vehicle, new ArrayList<>(l));
 	}
 
 }
