@@ -11,7 +11,7 @@ import Vlille.actor.Worker;
  * controlCenterUnlimitedWorker class
  * a control center that handle the vehicle with unlimited workers
  */
-public class controlCenterUnlimitedWorker extends ControlCenter {
+public class ControlCenterUnlimitedWorker extends ControlCenter {
 	
 	/**
 	 * the vehicle currently under maintenance
@@ -23,7 +23,7 @@ public class controlCenterUnlimitedWorker extends ControlCenter {
 	 * Constructor of controlCenter with unlimited workers
 	 * @param reacMethod the method used to reallocate vehicles in between stations
 	 */
-	public controlCenterUnlimitedWorker(ReallocationMethod reacMethod) {
+	public ControlCenterUnlimitedWorker(ReallocationMethod reacMethod) {
 		super(reacMethod);
 		// TODO Auto-generated constructor stub
 	}
