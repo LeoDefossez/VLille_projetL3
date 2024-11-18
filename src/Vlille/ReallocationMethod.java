@@ -18,7 +18,8 @@ public interface ReallocationMethod {
 	 * insert a vehicle between the given stations
 	 * @param vehicle the vehicle to insert in the station
 	 * @param l the list of station to insert the vehicle in
+	 * @throws IllegalArgumentException if all RentalStation are full
 	 */
-	public void insertVehicle(Vehicle vehicle, List<RentalStation> l);
+	public void insertVehicle(Vehicle vehicle, List<RentalStation> l) throws IllegalArgumentException;
 	
 }
