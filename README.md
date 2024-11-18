@@ -17,6 +17,10 @@
 - Debut d'un diagramme UML
 - Mise en place du Git
 
+
+---
+
+
 ### Semaine du 23 au 29 septembre
 - Avancement sur l'UML
 - Mise en place d'un pattern decorateur pour les vélos
@@ -26,11 +30,17 @@
 - première étape : Vélos/Vehicules, états des Véhicules et réparateurs
 
 
+---
+
+
 ## Semaine du 30 septembre au 6 octobre
 #### Problème sur la mise en place de certains points critique
 1. Les états des véhicules: les vehicules peuvent avoir plusieurs "casse" simultanéments, empêchant le pattern state
 2. Les emplacement de stoquage de vehicules: comme certains vélos peuvent être élécrtiques, on doit pouvoir les recharger.
 Princice qui s'appliquerai d'une manière similaire aux travailleurs
+
+
+---
 
 
 ## Semaine du 7 au 13 octobre
@@ -40,6 +50,10 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 
 #### Commencement d'écriture des classes
 - début de documentation pour les classes de véhicules et de vélos
+
+
+---
+
 
 ## Semaine du 14 au 20 octobre
 #### Nouveau problème d'uml
@@ -62,8 +76,15 @@ Princice qui s'appliquerai d'une manière similaire aux travailleurs
 - [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1e.png?ref_type=heads)
 
 
+---
+
+
 ### semaine du 21 au 27 octobre
 - semaine de DS : aucune avancée
+
+
+---
+
 
 ### semaine du 28 octobre au 3 novembre
 #### Approche TDD 
@@ -102,6 +123,8 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - [pattern composite pour les états](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Idee_State_Composite_1e.png?ref_type=heads)
 
 
+---
+
 
 ### semaine du 4 au 10 novembre
 #### Modélisation du reste du projet
@@ -123,6 +146,10 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - un code couleur est mis sur l'uml pour permettre une meilleur organisation, celui ci est expliquer au dessus de la classe ControlCenter
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_3e.png?ref_type=heads)
 
+
+---
+
+
 ### semaine du 11 au 17 novembre
 #### Avancée sur les test et implémentation
 - test et implémentation des modifications sur les états des vehicules
@@ -132,15 +159,19 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 #### UML Actuel
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_4e.png?ref_type=heads)
 
+
+---
+
+
 ### semaine du 18 au 24 novembre
 #### fin des tests et implémentation de l'uml actuel
 - fin des test de control center et des methodes de réallocation
 - implémentions ce ces classes
 
 #### Objectif à suivre
-1. faire un main pour s'assurer que le système fonctionne correctement, ainsi qu'avoir un rendu du programme
-2. faire une MakeFile fonctionnel
-3. ajouter certaines fonctionnalités :
-- essayer de mettre en place le pattern composite sur les états
-- ajouter une autre methode de réallocation
-- ajouter un centre de control avec des workers limités, pour avoir un résultat plus réaliste
+- faire un main pour s'assurer que le système fonctionne correctement, ainsi qu'avoir un rendu du programme
+- faire une MakeFile fonctionnel
+- ajouter certaines fonctionnalités :
+  1. essayer de mettre en place le pattern composite sur les états
+  2. ajouter une autre methode de réallocation
+  3. ajouter un centre de control avec des workers limités, pour avoir un résultat plus réaliste
