@@ -99,12 +99,19 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		return null;
 	}
 	
-	
+	/**
+	 * Returns the maximum number of vehicle the control center can manage
+	 * @return the maximum number of vehicle the control center can manage
+	 */
 	public int getMaxVehicleCapacity() {
 		//TODO
 		return 0;
 	}
 	
+	/**
+	 * Returns the left number of vehicle the control center can manage
+	 * @return the left number of vehicle the control center can manage
+	 */
 	public int getLeftVehicleCapacity() {
 		//TODO
 		return 0;
@@ -142,25 +149,40 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	}
 	
 	/**
-	 * Returns the number of period the vehicle has been rented
-	 * @param vehicle the vehicle supposed to be rented
-	 * @return the number of period the vehicle has been rented
-	 * @throws NoSuchElementException if the vehicle is not managed by the station
-	 * @throws IllegalArgumentException if the vehicle is not not actually rented
+	 * Returns a map with the rented vehicle and the time they have been rented
+	 * @return a map with the rented vehicle and the time they have been rented
 	 */
-	public int getRentingDuration(Vehicle vehicle) throws NoSuchElementException, IllegalArgumentException{
+	public Map<Vehicle,Integer> getRentedVehiclesDuration(){
 		//TODO
-		return 0;
+		return null;
+	}
+	
+	/**
+	 * Returns a map with the empty station and the time they have been empty
+	 * @return a map with the empty station and the time they have been empty
+	 */
+	public Map<RentalStation,Integer> getEmptyStationsDuration(){
+		//TODO
+		return null;
+	}
+	
+	/**
+	 * Returns a map with the full station and the time they have been full
+	 * @return a map with the full station and the time they have been full
+	 */
+	public Map<RentalStation,Integer> getFullStationsDuration(){
+		//TODO
+		return null;
 	}
 	
 	@Override
-	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) {
+	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) throws NoSuchElementException{
 		// TODO Auto-generated method stub
 
 	}
 
 	@Override
-	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
+	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) throws NoSuchElementException {
 		// TODO Auto-generated method stub
 	}
 	
