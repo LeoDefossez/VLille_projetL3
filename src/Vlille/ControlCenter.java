@@ -1,8 +1,13 @@
 package Vlille;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.NoSuchElementException;
+
+import javax.swing.text.html.HTMLDocument.Iterator;
 
 import Vlille.exceptions.FullCenterException;
 
@@ -66,8 +71,15 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * constructor of ControlCenter
 	 * @param reacMethod the method used to reallocate vehicles in between stations
 	 */
-	public ControlCenter(ReallocationMethod reacMethod) {
-		//TODO
+	protected ControlCenter(ReallocationMethod reacMethod) {
+		this.vehicles = new ArrayList<>();
+		this.stations = new ArrayList<>();
+		this.reacMethod = reacMethod;
+		this.currentCapacity = 0;
+		this.currentUsedCapacity = 0;
+		this.rentedVehicles = new HashMap<>();
+		this.emptyStationsDuration = new HashMap<>();
+		this.fullStationsDuration = new HashMap<>();
 	}
 	
 	/**
@@ -75,7 +87,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @param reacMethod the new ReallocationMethod
 	 */
 	public void setReallocationMethod(ReallocationMethod reacMethod) {
-		//TODO
+		this.reacMethod = reacMethod;
 	}
 	
 	/**
@@ -83,8 +95,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return the current ReallocationMethod of the center
 	 */
 	public ReallocationMethod getReallocationMethod() {
-		//TODO
-		return null;
+		return this.reacMethod;
 	}
 	
 	
@@ -94,7 +105,11 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @throws FullCenterException if the number of vehicle is equals to the capacity of all stations
 	 */
 	public void addVehicle(Vehicle vehicle) throws FullCenterException{
-		//TODO
+		if(this.currentCapacity == this.currentUsedCapacity ) {
+			throw new FullCenterException("the center can't manage more vehicle, not enough stations");
+		}
+		this.vehicles.add(vehicle);
+		vehicle.getVehicleState().addObserver(this);
 	}
 	
 	/**
@@ -104,7 +119,13 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @throws NoSuchElementException if the vehicle isn't managed by the control center
 	 */
 	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException {
-		//TODO
+		if(! this.vehicles.contains(vehicle)) {
+			throw new NoSuchElementException("the given vehicle isn't managed by the station");
+		}
+		if(this.rentedVehicles.containsKey(vehicle)) {
+			this.rentedVehicles.remove(vehicle);
+		}
+		this.vehicles.remove(vehicle);
 	}
 	
 	/**
@@ -112,8 +133,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return all the vehicles managed by the control center
 	 */
 	public List<Vehicle> getVehicles(){
-		//TODO
-		return null;
+		return this.vehicles;
 	}
 	
 	/**
@@ -121,8 +141,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return the maximum number of vehicle the control center can manage
 	 */
 	public int getMaxVehicleCapacity() {
-		//TODO
-		return 0;
+		return this.currentCapacity;
 	}
 	
 	/**
@@ -130,8 +149,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return the left number of vehicle the control center can manage
 	 */
 	public int getLeftVehicleCapacity() {
-		//TODO
-		return 0;
+		return this.currentUsedCapacity;
 	}
 	
 	/**
@@ -141,7 +159,12 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @throws IllegalArgumentException if the station is not empty
 	 */
 	public void addStation(RentalStation station) throws IllegalArgumentException{
-		//TODO
+		if(station.numberUsedSlots() != 0) {
+			throw new IllegalArgumentException("the given station already have vehicle in it, the control center can't manage it");
+		}
+		this.stations.add(station);
+		this.currentCapacity += station.getCapacity();
+		station.addObserver(this);
 	}
 	
 	/**
@@ -152,8 +175,22 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @throws IllegalStateException if by removing the station the control center won't be able to manage all the vehicle currently being managed
 	 */
 	public void removeStation(RentalStation station) throws NoSuchElementException, IllegalStateException {
-		//TODO
-		// si la station peut être enlever mais possède des vehicules ils faut les redistribuer aux autres stations
+		if(! this.stations.contains(station)) {
+			throw new NoSuchElementException("the given station ins't managed by the control center");
+		}
+		if(this.currentUsedCapacity - station.getCapacity() < 0) {
+			throw new IllegalStateException("can't remove the station, the control center would'nt have enough capacity");
+		}
+		//getting the vehicle in the station
+		List<Vehicle> temp_vehicles = station.getVehicles();
+		
+		this.stations.remove(station);
+		
+		// Redistribution of the left vehicles
+		for(Vehicle v : temp_vehicles) {
+			this.reacMethod.insertVehicle(v, this.stations);
+		}
+	
 	}
 	
 	/**
@@ -161,8 +198,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return all the stations managed by the control center
 	 */
 	public List<RentalStation> getStations(){
-		//TODO
-		return null;
+		return this.stations;
 	}
 	
 	/**
@@ -170,8 +206,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return a map with the rented vehicle and the time they have been rented
 	 */
 	public Map<Vehicle,Integer> getRentedVehiclesDuration(){
-		//TODO
-		return null;
+		return this.rentedVehicles;
 	}
 	
 	/**
@@ -179,8 +214,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return a map with the empty station and the time they have been empty
 	 */
 	public Map<RentalStation,Integer> getEmptyStationsDuration(){
-		//TODO
-		return null;
+		return this.emptyStationsDuration;
 	}
 	
 	/**
@@ -188,26 +222,56 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * @return a map with the full station and the time they have been full
 	 */
 	public Map<RentalStation,Integer> getFullStationsDuration(){
-		//TODO
-		return null;
+		return this.fullStationsDuration;
 	}
 	
 	@Override
 	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) throws NoSuchElementException{
-		// TODO Auto-generated method stub
-
+		if(! this.stations.contains(station)) {
+			throw new NoSuchElementException("the given station isn't managed by the control center");
+		}
+		if(! this.vehicles.contains(vehicle)) {
+			throw new NoSuchElementException("the given vehicle isn't managed by the control center");
+		}
+		int period = this.rentedVehicles.get(vehicle);
+		this.rentedVehicles.remove(vehicle);
+		vehicle.use(period);
 	}
 
 	@Override
 	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) throws NoSuchElementException {
-		// TODO Auto-generated method stub
+		if(! this.stations.contains(station)) {
+			throw new NoSuchElementException("the given station isn't managed by the control center");
+		}
+		if(! this.vehicles.contains(vehicle)) {
+			throw new NoSuchElementException("the given vehicle isn't managed by the control center");
+		}
+		
+		this.rentedVehicles.put(vehicle, 0);
+		
 	}
 	
 	/**
 	 * apply the effect of a period on the control center and it's elements
 	 */
 	public void applyPeriod() {
-		//TODO
+		// incrementation of all rent periods
+		for(Entry<Vehicle, Integer> entry : this.rentedVehicles.entrySet()) {
+			entry.setValue(entry.getValue() + 1);
+		}
+		
+		// using the verify methods
+		this.verifyFullStations();
+		this.verifyEmptyStations();
+		this.verifyVehiclesInStations();
+		
+		// using the applyPeriod method for all stations
+		for(RentalStation s : this.stations) {
+			s.applyPeriod();
+		}
+		
+		// applying the effect of the workers
+		this.applyWorkerEffects();
 	}
 	
 	/**
@@ -215,16 +279,81 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 * Either way, the control center consider it as stolen, and stop managing it
 	 */
 	protected void verifyVehiclesInStations() {
-		//TODO
+		List<Vehicle> currentVehicles = new ArrayList<>();
+		
+		for(RentalStation s : this.stations) {
+			currentVehicles.addAll(s.getVehicles());
+		}
+		
+		if(!(currentVehicles.size() == this.vehicles.size())) {
+			java.util.Iterator<Vehicle> it = this.vehicles.iterator();
+			while (it.hasNext()) {
+				Vehicle v = it.next();
+				if(! currentVehicles.contains(v)) {
+					v.getVehicleState().changeToStolenState();
+				}
+			}
+		}
 	}
 	
 	/**
-	 * verify all stations to know which of them are empty or full
-	 * if a station has been empty or full for too long, reallocate all vehicles
+	 * verify all stations to know which of them are full
+	 * if a station has been full for too long, reallocate all vehicles
 	 * reseting the counters after reallocating
 	 */
-	protected void verifyFullOrEmptyStations() {
-		//TODO
+	protected void verifyFullStations() {
+		boolean stop = false;
+		int count;
+		java.util.Iterator<RentalStation> it = this.stations.iterator();
+		while( it.hasNext() && !stop) {
+			RentalStation s = it.next();
+			if(s.numberFreeSlots() == 0) {
+				if(this.fullStationsDuration.containsKey(s)) {
+					count = this.fullStationsDuration.get(s);
+					this.fullStationsDuration.put(s, count + 1);
+				}
+				else {
+					this.fullStationsDuration.put(s, 1);
+				}
+				stop = this.fullStationsDuration.get(s) == this.MAX_FULL_DURATION;
+			}
+		}
+		
+		if(stop) {
+			this.reacMethod.reallocateVehicles(this.stations);
+			this.emptyStationsDuration = new HashMap<>();
+			this.fullStationsDuration = new HashMap<>();
+		}
+	}
+	
+	/**
+	 * verify all stations to know which of them are empty 
+	 * if a station has been empty for too long, reallocate all vehicles
+	 * reseting the counters after reallocating
+	 */
+	protected void verifyEmptyStations() {
+		boolean stop = false;
+		int count;
+		java.util.Iterator<RentalStation> it = this.stations.iterator();
+		while( it.hasNext() && !stop) {
+			RentalStation s = it.next();
+			if(s.numberUsedSlots() == s.getCapacity()) {
+				if(this.emptyStationsDuration.containsKey(s)) {
+					count = this.emptyStationsDuration.get(s);
+					this.emptyStationsDuration.put(s, count + 1);
+				}
+				else {
+					this.emptyStationsDuration.put(s, 1);
+				}
+				stop = this.emptyStationsDuration.get(s) == this.MAX_FULL_DURATION;
+			}
+		}
+		
+		if(stop) {
+			this.reacMethod.reallocateVehicles(this.stations);
+			this.emptyStationsDuration = new HashMap<>();
+			this.fullStationsDuration = new HashMap<>();
+		}
 	}
 	
 	/**
