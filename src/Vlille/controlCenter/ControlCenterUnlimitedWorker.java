@@ -1,11 +1,14 @@
 package Vlille.controlCenter;
 
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import Vlille.ControlCenter;
 import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
+import Vlille.actor.worker.abstractWorker.Repairer;
 
 /**
  * controlCenterUnlimitedWorker class
@@ -25,43 +28,46 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 	 */
 	public ControlCenterUnlimitedWorker(ReallocationMethod reacMethod) {
 		super(reacMethod);
-		// TODO Auto-generated constructor stub
+		this.underMaintenanceVehicles = new HashMap<>();
 	}
 	
 	@Override
 	protected void applyWorkerEffects() {
-		// TODO Auto-generated method stub
-
+		//using a copy to make sure there is no interference on the used map when changing the state of a vehicle
+		Map<Vehicle,Worker> copy = this.underMaintenanceVehicles;
+		for(Entry<Vehicle, Worker> entry : copy.entrySet()) {
+			int period = entry.getValue().actOnVehicle(entry.getKey());
+			if (period == 0) {
+				entry.getKey().getVehicleState().changeToNormalState();
+			}
+		}
 	}
 
 	@Override
 	public void reactToNormalState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-
+		this.underMaintenanceVehicles.remove(vehicle);
 	}
 
 	@Override
 	public void reactToDischargedState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-
+		//Nothing
+		//here we just let the bike recharges itself (hoping it is on an emplacement that can recharges it) 
 	}
 
 	@Override
 	public void reactToBrokenState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-
+		this.underMaintenanceVehicles.put(vehicle, new Repairer());
+		vehicle.getVehicleState().changeToMaintenanceState();
 	}
 
 	@Override
 	public void reactToStolenState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-
+		this.removeVehicle(vehicle);
 	}
 
 	@Override
 	public void reactToMaintenanceState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-
+		//Nothing
 	}
 
 }
