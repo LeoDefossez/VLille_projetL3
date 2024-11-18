@@ -4,6 +4,10 @@ import Vlille.RentalStation;
 import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.ALLInOneEmplacement;
 
+/**
+ * RentalStationALLInOne class
+ * Represent a station with all it's emplacements defined as ALLInOneEmplacement
+ */
 public class RentalStationALLInOne extends RentalStation {
 
 	/**

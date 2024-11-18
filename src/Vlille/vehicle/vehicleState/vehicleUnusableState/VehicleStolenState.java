@@ -6,6 +6,10 @@ import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
 import Vlille.vehicle.vehicleState.VehicleUnusableState;
 
+/**
+ * VehicleStolenState class
+ * Represent the state of vehicle that has been stolen
+ */
 public class VehicleStolenState extends VehicleUnusableState {
 
 	/**

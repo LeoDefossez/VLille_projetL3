@@ -43,6 +43,7 @@ public abstract class RentalStation {
 	 * constructor of RentalStations
 	 * @param id the id of the station
 	 * @param capacity the number of emplacements in the station
+	 * @param emplacements all the emplacements of this station
 	 * @throws IllegalArgumentException if the capacity given isn't between 10 and 20 included
 	 * @throws IllegalArgumentException if the number of given emplacements don't match the capacity
 	 * @throws IllegalArgumentException if one of the given emplacements is null

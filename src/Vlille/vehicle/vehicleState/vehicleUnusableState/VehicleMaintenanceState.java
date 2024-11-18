@@ -6,6 +6,10 @@ import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
 import Vlille.vehicle.vehicleState.VehicleUnusableState;
 
+/**
+ * VehicleMaintenanceState class
+ * Represent the state of vehicle that has been put to maintenance
+ */
 public class VehicleMaintenanceState extends VehicleUnusableState {
 	
 	/**
