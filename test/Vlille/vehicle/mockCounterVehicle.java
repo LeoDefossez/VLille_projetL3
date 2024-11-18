@@ -7,10 +7,12 @@ import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 public class mockCounterVehicle implements Vehicle{
 	
 	public int count_accept;
+	public int number_period_used;
 	private VehicleState state;
 	
 	public mockCounterVehicle(){
 		count_accept = 0;
+		number_period_used =0;
 		state = new VehicleNormalState(this);
 	}
 	
@@ -21,7 +23,7 @@ public class mockCounterVehicle implements Vehicle{
 
 	@Override
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException {
-		
+		number_period_used += nbPeriod;
 	}
 
 	@Override
