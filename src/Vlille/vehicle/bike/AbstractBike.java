@@ -85,7 +85,7 @@ public abstract class AbstractBike implements Bike {
 	
 	@Override
 	public boolean isDecoration(Bike bike) {
-		return this == bike;
+		return this.equals(bike);
 	}
 
 }
