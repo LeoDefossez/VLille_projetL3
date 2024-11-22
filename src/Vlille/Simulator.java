@@ -2,9 +2,11 @@ package Vlille;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 import Vlille.util.MutableTuple;
 
@@ -154,8 +156,8 @@ public class Simulator {
 		Random random = new Random();
 		List<RentalStation> l = new ArrayList<>(this.center.getStations());
 		int randomInt;
-		
-		for (Vehicle v : this.vehiclesInUse.keySet()) {
+		Set<Vehicle> vehicles = new HashSet<Vehicle>(this.vehiclesInUse.keySet());
+		for (Vehicle v : vehicles) {
 			//if the vehicle should be returned, remove it from the vehicle in use, and return it to a random station
 			if(this.vehiclesInUse.get(v) == 0) {
 				this.vehiclesInUse.remove(v);
