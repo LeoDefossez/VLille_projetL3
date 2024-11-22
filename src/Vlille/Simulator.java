@@ -81,7 +81,16 @@ public class Simulator {
 		this.center.applyPeriod();
 		
 		this.displayer.display("-".repeat(20));
-		//afficher les informations importantes
+		this.displayer.display("number of period simulated on this center : " + this.nbPeriodSimultated);
+		this.displayer.display("the center currently manage " + this.center.getVehicles().size() +
+				" vehicles, for a total capacity of " + this.center.getMaxVehicleCapacity());
+		this.displayer.display("currently rented vehicles : " + this.vehiclesInUse.size());
+		for(RentalStation s : this.center.getStations()) {
+			this.displayer.display("the station " + s.getId() + " currently has " +
+					s.numberUsedSlots() + " vehicles, for a capacity of " + s.getCapacity());
+		}
+		this.displayer.display("-".repeat(20));
+		
 	}
 	
 	/**
