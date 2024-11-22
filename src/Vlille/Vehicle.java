@@ -8,6 +8,8 @@ import Vlille.vehicle.VehicleState;
  */
 public interface Vehicle {
 	
+	public int getId();
+	
 	/**
 	 * Returns true if the Vehicle is usable, false otherwise.
 	 * @return True if the Vehicle is usable, False otherwise
