@@ -7,8 +7,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
 
-import javax.swing.text.html.HTMLDocument.Iterator;
-
 import Vlille.exceptions.FullCenterException;
 
 /**

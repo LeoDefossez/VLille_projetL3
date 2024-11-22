@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacement;
 import Vlille.exceptions.FullCenterException;
-import Vlille.rentalStation.RentalStationALLInOne;
 import Vlille.vehicle.mockCounterVehicle;
 import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
