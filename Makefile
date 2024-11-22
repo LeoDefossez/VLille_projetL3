@@ -4,7 +4,7 @@ CLASS_DIR := classes
 TEST_DIR := test
 TEST_CLASS_DIR := testclasses
 JAR_FILE := Vlille.jar
-MAIN_CLASS := Zombicide.Livrable4 -----------------------à changer------------------
+MAIN_CLASS := Vlille.VlilleMain 
 JUNIT_JAR := ./lib/junit-console.jar
 
 JAVAC := javac
@@ -17,7 +17,7 @@ FIND := find
 all: 	
 	make clean
 	make doc
-	make vlille.jar
+	make Vlille.jar
 	make tests
 	make run
 
@@ -26,7 +26,7 @@ doc:
 	$(JAVADOC) -sourcepath $(SRC_DIR) $(shell $(FIND) $(SRC_DIR) -name "*.java") -d $(DOC_DIR)
 	@echo "\nDoc created\n"
 
-vlille.jar:
+Vlille.jar: cls
 	@echo "\nCompiling and creating jar file\n"
 	$(JAVAC) -sourcepath $(SRC_DIR) $(shell $(FIND) $(SRC_DIR)/Vlille -name "*.java") -d $(CLASS_DIR)
 	$(JAR) cvfe $(JAR_FILE) $(MAIN_CLASS) -C $(CLASS_DIR) .
@@ -43,7 +43,7 @@ tests:
 	$(JAVA) -jar $(JUNIT_JAR) -classpath $(TEST_CLASS_DIR):$(CLASS_DIR) -scan-classpath
 	@echo "\nTests runned and compiled\n"
 
-run:
+run: Vlille.jar
 	@echo "\nExecuting main\n"
 	$(JAVA) -jar $(JAR_FILE) 
 
