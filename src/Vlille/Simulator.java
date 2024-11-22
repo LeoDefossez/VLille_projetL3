@@ -1,6 +1,10 @@
 package Vlille;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 import Vlille.util.MutableTuple;
 
@@ -49,7 +53,11 @@ public class Simulator {
 	 * @param displayer the displayer used to display useful information
 	 */
 	public Simulator(ControlCenter center, Displayer displayer) {
-		//TODO
+		this.center = center;
+		this.displayer = displayer;
+		this.nbPeriodSimultated = 0;
+		this.stationWithOneVehicle = new HashMap<>();
+		this.vehiclesInUse = new HashMap<>();
 	}
 	
 	/**
@@ -57,15 +65,20 @@ public class Simulator {
 	 * @return the control center that the simulator apply on
 	 */
 	public ControlCenter getControlCenter() {
-		//TODO
-		return null;
+		return this.center;
 	}
 	
 	/**
 	 * simulate a entire period of the simulation
 	 */
 	public void simulateOnePeriod() {
-		//TODO
+		this.verifyStationWithOneVehicle();
+		this.decrementTimeForVehicleUses();
+		this.returnSomeVehicles();
+		this.rentSomeVehicles();
+		this.center.applyPeriod();
+		
+		//afficher les informations importantes
 	}
 	
 	/**
@@ -73,7 +86,11 @@ public class Simulator {
 	 * @param nbPeriod the number of period to simulate
 	 */
 	public void simulatePeriods(int nbPeriod) {
-		//TODO
+		for (int i = 0; i < nbPeriod; i++) {
+			this.nbPeriodSimultated++;
+			this.displayer.display("-".repeat(20));
+			simulateOnePeriod();
+		}
 	}
 	
 	/**
@@ -82,14 +99,41 @@ public class Simulator {
 	 * if a same vehicle is left alone for too long, the simulation steal it
 	 */
 	private void verifyStationWithOneVehicle() {
-		//TODO
+		Map<RentalStation, MutableTuple<Vehicle,Integer>> temp = this.stationWithOneVehicle;
+		this.stationWithOneVehicle = new HashMap<>();
+		List<RentalStation> stations = this.center.getStations();
+		for (RentalStation s : stations) {
+			//verify the station has only one vehicle
+			if(s.numberUsedSlots() == 1) {
+				Vehicle v = s.getVehicles().get(0);
+				//verify if the vehicle is the same as the one from the last period
+				if(temp.containsKey(s) && temp.get(s).getFirst() == v) {
+					// if the vehicle can be robbed, robbing it
+					if(temp.get(s).getSecond() == INTERVAL_FOR_ROBBING - 1 ) {
+						s.removeVehicle(v);
+					}
+					//else incrementing the time known to the vehicle being alone
+					else {
+						MutableTuple<Vehicle,Integer> t = temp.get(s);
+						t.setSecond(t.getSecond()+1);
+						this.stationWithOneVehicle.put(s, t);
+					}
+				//else remember the new association
+				}
+				else {
+					this.stationWithOneVehicle.put(s, new MutableTuple<>(v,1));
+				}
+			}
+		}
 	}
 	
 	/**
 	 * decrements the left number of period of use for all currently rented vehicle
 	 */
 	private void decrementTimeForVehicleUses() {
-		//TODO
+		for (Vehicle v : this.vehiclesInUse.keySet()) {
+			this.vehiclesInUse.put(v, this.vehiclesInUse.get(v) - 1);
+		}
 	}
 	
 	/**
@@ -97,7 +141,24 @@ public class Simulator {
 	 * return them to random stations of the control center
 	 */
 	private void returnSomeVehicles() {
-		//TODO
+		Random random = new Random();
+		List<RentalStation> l = new ArrayList<>(this.center.getStations());
+		int randomInt;
+		
+		for (Vehicle v : this.vehiclesInUse.keySet()) {
+			//if the vehicle should be returned, remove it from the vehicle in use, and return it to a random station
+			if(this.vehiclesInUse.get(v) == 0) {
+				this.vehiclesInUse.remove(v);
+				//finding a station to add the vehicle to
+				randomInt = random.nextInt(l.size());
+				while(l.get(randomInt).numberFreeSlots() == 0) {
+					l.remove(randomInt);
+					randomInt = random.nextInt(l.size());
+				}
+				//add the vehicle to the first station with enough free slots found
+				l.get(randomInt).returnVehicle(v);
+			}
+		}
 	}
 	
 	/**
@@ -105,7 +166,35 @@ public class Simulator {
 	 * during a random number of periods
 	 */
 	private void rentSomeVehicles() {
-		//TODO
+		Random random = new Random();
+		int randomInt;
+		int randomInt2;
+		int randomInt3;
+		int randomInt4;
+		List<Vehicle> vehicles = new ArrayList<>(this.center.getVehicles());
+		List<RentalStation> stations = new ArrayList<>(this.center.getStations());
+		// to not rent all vehicle at the same time we rent at much,
+		// 1/2 of all the vehicles (+1, so that if there is only 1 we can still rent it)
+		randomInt = random.nextInt(vehicles.size()/2 + 1);
+		
+		for (int i = 0; i < randomInt; i++) {
+			randomInt2 = random.nextInt(stations.size());
+			//making sure the station has a used slot
+			while(stations.get(randomInt2).numberUsedSlots() == 0) {
+				stations.remove(randomInt2);
+				randomInt2 = random.nextInt(stations.size());
+			}
+			//getting a random Vehicle
+			RentalStation s = stations.get(randomInt2);
+			randomInt3 = random.nextInt(s.getVehicles().size());
+			Vehicle v = s.getVehicles().get(randomInt3);
+			s.rentVehicle(v);
+			
+			//deciding how much time to rent the vehicle
+			//we put it between 1 and 5
+			randomInt4 = random.nextInt(5) + 1;
+			this.vehiclesInUse.put(v, randomInt4);
+		}
 	}
 	
 	
