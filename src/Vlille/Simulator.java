@@ -89,7 +89,8 @@ public class Simulator {
 		this.displayer.display("currently rented vehicles : " + this.vehiclesInUse.size());
 		for(RentalStation s : this.center.getStations()) {
 			this.displayer.display("the station " + s.getId() + " currently has " +
-					s.numberUsedSlots() + " vehicles, for a capacity of " + s.getCapacity());
+					s.numberUsedSlots() + " vehicles, for a capacity of " + s.getCapacity() +
+					", " + s.availableVehicles().size() + " of them are usables");
 		}
 		this.displayer.display("-".repeat(20));
 		
@@ -189,17 +190,18 @@ public class Simulator {
 		// 1/2 of all the vehicles (+1, so that if there is only 1 we can still rent it)
 		randomInt = random.nextInt(vehicles.size()/2 + 1);
 		
-		for (int i = 0; i < randomInt; i++) {
+		for (int i = 0; i < randomInt && stations.size() != 0; i++) {
 			randomInt2 = random.nextInt(stations.size());
-			//making sure the station has a used slot
-			while(stations.get(randomInt2).numberUsedSlots() == 0 && stations.size() != 0) {
+			//making sure the station has a some availaibles vehicles
+			while(stations.get(randomInt2).availableVehicles().size() == 0 && stations.size() > 1) {
 				stations.remove(randomInt2);
 				randomInt2 = random.nextInt(stations.size());
 			}
 			//getting a random Vehicle
 			RentalStation s = stations.get(randomInt2);
-			randomInt3 = random.nextInt(s.getVehicles().size());
-			Vehicle v = s.getVehicles().get(randomInt3);
+			
+			randomInt3 = random.nextInt(s.availableVehicles().size());
+			Vehicle v = s.availableVehicles().get(randomInt3);
 			s.rentVehicle(v);
 			
 			//deciding how much time to rent the vehicle
