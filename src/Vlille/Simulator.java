@@ -86,13 +86,26 @@ public class Simulator {
 		this.displayer.display("number of period simulated on this center : " + this.nbPeriodSimultated);
 		this.displayer.display("the center currently manage " + this.center.getVehicles().size() +
 				" vehicles, for a total capacity of " + this.center.getMaxVehicleCapacity());
-		this.displayer.display("currently rented vehicles : " + this.vehiclesInUse.size());
+		this.displayer.display("currently rented vehicles (knwon from the simulation) : " 
+				+ this.vehiclesInUse.size());
+		this.displayer.display("currently rented vehicles (knwon from the center) : " 
+				+ this.center.getRentedVehiclesDuration().size());
 		for(RentalStation s : this.center.getStations()) {
 			this.displayer.display("the station " + s.getId() + " currently has " +
 					s.numberUsedSlots() + " vehicles, for a capacity of " + s.getCapacity() +
 					", " + s.availableVehicles().size() + " of them are usables");
 		}
 		this.displayer.display("-".repeat(20));
+		
+		//test
+		int count = this.vehiclesInUse.size();
+		for(RentalStation s : this.center.getStations()) {
+			count += s.getVehicles().size();
+		}
+		
+		if(count != this.center.getVehicles().size()) {
+			throw new IllegalStateException("some vehicles disapeared here");
+		}
 		
 	}
 	
@@ -197,6 +210,12 @@ public class Simulator {
 				stations.remove(randomInt2);
 				randomInt2 = random.nextInt(stations.size());
 			}
+			//if the while has stopped, and the station is empty, then there is no availables vehicle
+			//so we stop the search
+			if(stations.get(randomInt2).availableVehicles().size() == 0) {
+				break;
+			}
+			
 			//getting a random Vehicle
 			RentalStation s = stations.get(randomInt2);
 			

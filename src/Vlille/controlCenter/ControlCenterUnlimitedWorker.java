@@ -9,6 +9,7 @@ import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 import Vlille.actor.worker.abstractWorker.Repairer;
+import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
 /**
  * controlCenterUnlimitedWorker class
@@ -46,28 +47,44 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 	@Override
 	public void reactToNormalState(Vehicle vehicle) {
 		this.underMaintenanceVehicles.remove(vehicle);
+		System.out.println("reactToNormalState");
 	}
 
 	@Override
 	public void reactToDischargedState(Vehicle vehicle) {
 		//Nothing
 		//here we just let the bike recharges itself (hoping it is on an emplacement that can recharges it) 
+		System.out.println("reactToDischargedState");
 	}
 
 	@Override
 	public void reactToBrokenState(Vehicle vehicle) {
 		this.underMaintenanceVehicles.put(vehicle, new Repairer());
 		vehicle.getVehicleState().changeToMaintenanceState();
+		System.out.println("reactToBrokenState");
 	}
 
 	@Override
 	public void reactToStolenState(Vehicle vehicle) {
+		System.out.println(vehicle.vehicleSpecificity());
+		System.out.println(this.vehicles.contains(vehicle));
+		System.out.println(this.vehicles.size());
+		for(Vehicle v : this.vehicles) {
+			if(v == vehicle) {
+				System.out.println("THIS TWO");
+			}
+			if (v.getVehicleState() instanceof VehicleStolenState) {
+				System.out.println("THIS ONE");
+			}
+		}
 		this.removeVehicle(vehicle);
+		System.out.println("reactToStolenState");
 	}
 
 	@Override
 	public void reactToMaintenanceState(Vehicle vehicle) {
 		//Nothing
+		System.out.println("reactToMaintenanceState");
 	}
 
 }
