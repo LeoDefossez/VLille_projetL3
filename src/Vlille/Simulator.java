@@ -192,7 +192,7 @@ public class Simulator {
 		for (int i = 0; i < randomInt; i++) {
 			randomInt2 = random.nextInt(stations.size());
 			//making sure the station has a used slot
-			while(stations.get(randomInt2).numberUsedSlots() == 0) {
+			while(stations.get(randomInt2).numberUsedSlots() == 0 && stations.size() != 0) {
 				stations.remove(randomInt2);
 				randomInt2 = random.nextInt(stations.size());
 			}
