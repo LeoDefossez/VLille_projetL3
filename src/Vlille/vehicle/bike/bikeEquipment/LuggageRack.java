@@ -13,7 +13,7 @@ public class LuggageRack extends BikeEquipment {
 	 * constructor a LugguageRack, which is a decorator of bike
 	 * @param bike, the bike which is equipped with the LugguageRack
 	 */
-	protected LuggageRack(Bike bike) {
+	public LuggageRack(Bike bike) {
 		super(bike);
 	}
 	

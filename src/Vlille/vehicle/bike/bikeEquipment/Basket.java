@@ -13,7 +13,7 @@ public class Basket extends BikeEquipment {
 	 * constructor a Basket, which is a decorator of bike
 	 * @param bike, the bike which is equipped with the Basket
 	 */
-	protected Basket(Bike bike) {
+	public Basket(Bike bike) {
 		super(bike);
 	}
 	
