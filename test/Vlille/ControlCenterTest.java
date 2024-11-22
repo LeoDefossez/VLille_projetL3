@@ -278,7 +278,7 @@ public abstract class ControlCenterTest {
 		assertEquals(this.center.getLeftVehicleCapacity(), this.center.getMaxVehicleCapacity());
 		
 		//applying as much period as needed 
-		for (int i = 0; i < this.center.MAX_FULL_DURATION; i++) {
+		for (int i = 0; i <= this.center.MAX_FULL_DURATION; i++) {
 			this.center.applyPeriod();
 		}
 		
@@ -310,7 +310,7 @@ public abstract class ControlCenterTest {
 		int count = realloc.count_reallocate;
 		
 		//applying as much period as needed 
-		for (int i = 0; i < this.center.MAX_EMPTY_DURATION; i++) {
+		for (int i = 0; i <= this.center.MAX_EMPTY_DURATION; i++) {
 			this.center.applyPeriod();
 		}
 		

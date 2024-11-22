@@ -336,7 +336,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 				else {
 					this.fullStationsDuration.put(s, 1);
 				}
-				stop = this.fullStationsDuration.get(s) == this.MAX_FULL_DURATION;
+				stop = this.fullStationsDuration.get(s) > this.MAX_FULL_DURATION;
 			}
 		}
 		
@@ -369,7 +369,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 				else {
 					this.emptyStationsDuration.put(s, 1);
 				}
-				stop = this.emptyStationsDuration.get(s) == this.MAX_EMPTY_DURATION;
+				stop = this.emptyStationsDuration.get(s) > this.MAX_EMPTY_DURATION;
 			}
 		}
 		
