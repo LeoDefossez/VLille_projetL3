@@ -120,7 +120,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	 */
 	public void removeVehicle(Vehicle vehicle) throws NoSuchElementException {
 		boolean done = false;
-		if(! this.vehicles.contains(vehicle)) {
+		if(! this.containVehicle(vehicle)) {
 			throw new NoSuchElementException("the given vehicle isn't managed by the station");
 		}
 		if(this.rentedVehicles.containsKey(vehicle)) {
@@ -137,9 +137,23 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 				i++;
 			}
 		}
-		this.vehicles.remove(vehicle);
+		List<Vehicle> temp = new ArrayList<>(this.vehicles);
+		for (Vehicle v : temp) {
+			if(v.equals(vehicle)) {
+				this.vehicles.remove(v);
+			}
+		}
 		this.currentUsedCapacity--;
 	}
+	
+	public boolean containVehicle(Vehicle vehicle) {
+		boolean b = false;
+		for (Vehicle v : this.vehicles) {
+			b = b || v.equals(vehicle);
+		}
+		return b;
+	}
+	
 	
 	/**
 	 * Returns all the vehicles managed by the control center
