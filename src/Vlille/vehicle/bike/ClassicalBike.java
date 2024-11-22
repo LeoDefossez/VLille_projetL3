@@ -1,5 +1,7 @@
 package Vlille.vehicle.bike;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import Vlille.Actor;
 
 /**
@@ -37,7 +39,13 @@ public class ClassicalBike extends AbstractBike {
 		return ClassicalBike.DURABILITY_MAX;
 	}
 
-	
-
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof ClassicalBike)) {
+			return false;
+		}
+		ClassicalBike b = (ClassicalBike) o;
+		return b.getId() == this.getId();
+	}
 
 }

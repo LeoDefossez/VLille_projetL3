@@ -1,5 +1,7 @@
 package Vlille.vehicle.bike;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
@@ -9,6 +11,11 @@ import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
  * Giving the common behavior between all Bikes
  */
 public abstract class AbstractBike implements Bike {
+	
+	private static final AtomicInteger counter = new AtomicInteger();
+
+    private final int id;
+	
 	
 	/**
 	 * the current durability of the Bike
@@ -28,6 +35,12 @@ public abstract class AbstractBike implements Bike {
 	protected AbstractBike() {
 		this.durability = this.getMaxDurability();
 		this.state = new VehicleNormalState(this);
+
+		this.id = counter.incrementAndGet();
+	}
+	
+	public int getId() {
+		return this.id;
 	}
 	
 	@Override

@@ -1,5 +1,7 @@
 package Vlille.vehicle.bike;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import Vlille.Actor;
 import Vlille.vehicle.ElectricalVehicle;
 
@@ -35,6 +37,8 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 		this.battery = this.getMaxBattery();
 	}
 	
+	
+	
 	@Override
 	public int acceptActor(Actor actor) {
 		return actor.actOnVehicle(this);
@@ -66,6 +70,15 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 	public void setBattery(int battery) {
 		this.battery = Math.max(battery, 0);
 		this.state.updateBattery();
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof ElectricalBike)) {
+			return false;
+		}
+		ElectricalBike b = (ElectricalBike) o;
+		return b.getId() == this.getId();
 	}
 
 }
