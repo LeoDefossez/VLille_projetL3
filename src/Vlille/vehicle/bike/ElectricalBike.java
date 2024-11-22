@@ -1,7 +1,5 @@
 package Vlille.vehicle.bike;
 
-import java.util.concurrent.atomic.AtomicInteger;
-
 import Vlille.Actor;
 import Vlille.vehicle.ElectricalVehicle;
 

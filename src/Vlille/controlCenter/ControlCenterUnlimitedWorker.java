@@ -9,9 +9,6 @@ import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 import Vlille.actor.worker.abstractWorker.Repairer;
-import Vlille.vehicle.Bike;
-import Vlille.vehicle.bike.AbstractBike;
-import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
 /**
  * controlCenterUnlimitedWorker class

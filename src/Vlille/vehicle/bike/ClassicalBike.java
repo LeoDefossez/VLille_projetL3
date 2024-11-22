@@ -1,7 +1,5 @@
 package Vlille.vehicle.bike;
 
-import java.util.concurrent.atomic.AtomicInteger;
-
 import Vlille.Actor;
 
 /**
@@ -13,7 +11,7 @@ public class ClassicalBike extends AbstractBike {
 	/**
 	 * the max durability of every ClassicalBike
 	 */
-	public static final int DURABILITY_MAX = 400;
+	public static final int DURABILITY_MAX = 4;
 	
 	/**
 	 * constructor of ClassicalBike

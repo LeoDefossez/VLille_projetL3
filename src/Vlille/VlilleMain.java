@@ -40,7 +40,7 @@ public class VlilleMain {
 		center.addVehicle(new Basket(new ElectricalBike()));
 		center.addVehicle(new LuggageRack(new Basket(new ElectricalBike())));
 		
-		sim.simulatePeriods(200);
+		sim.simulatePeriods(80);
 	}
 
 }
