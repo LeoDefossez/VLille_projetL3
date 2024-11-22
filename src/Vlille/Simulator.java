@@ -61,7 +61,52 @@ public class Simulator {
 		return null;
 	}
 	
+	/**
+	 * simulate a entire period of the simulation
+	 */
+	public void simulateOnePeriod() {
+		//TODO
+	}
 	
-	///TODO 
-	// ecrire les autre methodes
+	/**
+	 * simulate a given number of period
+	 * @param nbPeriod the number of period to simulate
+	 */
+	public void simulatePeriods(int nbPeriod) {
+		//TODO
+	}
+	
+	/**
+	 * verify in all the station of the control center
+	 * which one of them only have one vehicle, and remember it
+	 * if a same vehicle is left alone for too long, the simulation steal it
+	 */
+	private void verifyStationWithOneVehicle() {
+		//TODO
+	}
+	
+	/**
+	 * decrements the left number of period of use for all currently rented vehicle
+	 */
+	private void decrementTimeForVehicleUses() {
+		//TODO
+	}
+	
+	/**
+	 * return all vehicle that has no time of use left
+	 * return them to random stations of the control center
+	 */
+	private void returnSomeVehicles() {
+		//TODO
+	}
+	
+	/**
+	 * rent a random number of vehicle in the control center, 
+	 * during a random number of periods
+	 */
+	private void rentSomeVehicles() {
+		//TODO
+	}
+	
+	
 }
