@@ -72,12 +72,15 @@ public class Simulator {
 	 * simulate a entire period of the simulation
 	 */
 	public void simulateOnePeriod() {
+		this.nbPeriodSimultated++;
+
 		this.verifyStationWithOneVehicle();
 		this.decrementTimeForVehicleUses();
 		this.returnSomeVehicles();
 		this.rentSomeVehicles();
 		this.center.applyPeriod();
 		
+		this.displayer.display("-".repeat(20));
 		//afficher les informations importantes
 	}
 	
@@ -87,8 +90,6 @@ public class Simulator {
 	 */
 	public void simulatePeriods(int nbPeriod) {
 		for (int i = 0; i < nbPeriod; i++) {
-			this.nbPeriodSimultated++;
-			this.displayer.display("-".repeat(20));
 			simulateOnePeriod();
 		}
 	}
