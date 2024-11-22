@@ -72,6 +72,14 @@ public abstract class RentalStation {
 	}
 	
 	/**
+	 * Returns the id of the station
+	 * @return the id of the station
+	 */
+	public String getId() {
+		return this.id;
+	}
+	
+	/**
 	 * apply the effect of a period on the station and it's elements
 	 */
 	public void applyPeriod() {
