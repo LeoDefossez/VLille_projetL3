@@ -18,7 +18,7 @@ public class ClassicalBike extends AbstractBike {
 	 * Initialize the durability and max durability with the attribute ClassicalBike.DURABILITY_MAX
 	 * Initialize it's state with a functional state common between all vehicle.
 	 */
-	protected ClassicalBike() {
+	public ClassicalBike() {
 		super();
 	}
 	
