@@ -1,5 +1,10 @@
 package Vlille.util;
 
+/**
+ * A tuple with mutable elements
+ * @param <T1> the type of the first element
+ * @param <T2> the type of the second element
+ */
 public class MutableTuple<T1,T2> {
 	
 	/**
@@ -48,7 +53,7 @@ public class MutableTuple<T1,T2> {
 	
 	/**
 	 * set a new second element in the tuple
-	 * @param first the new second element of the tuple
+	 * @param second the new second element of the tuple
 	 */
 	public void setSecond(T2 second) {
 		this.second = second;

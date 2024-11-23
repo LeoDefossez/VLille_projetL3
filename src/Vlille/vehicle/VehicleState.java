@@ -120,6 +120,9 @@ public abstract class VehicleState {
 	 */
 	public abstract void updateBatteryAux();
 	
+	/**
+	 * define what react method to use when the state change
+	 */
 	public abstract void reactToChanges();
 	
 	/**

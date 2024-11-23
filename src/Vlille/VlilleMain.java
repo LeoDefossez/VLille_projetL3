@@ -13,7 +13,11 @@ import Vlille.vehicle.bike.bikeEquipment.LuggageRack;
  * main class of the program
  */
 public class VlilleMain {
-
+	
+	/**
+	 * main method for the program
+	 * @param args all arguments for the main class
+	 */
 	public static void main(String[] args) {
 		ReallocationMethod reacMethod = new ReallocationRandom();
 		ControlCenter center = new ControlCenterUnlimitedWorker(reacMethod);
@@ -24,7 +28,6 @@ public class VlilleMain {
 		center.addStation(new RentalStationALLInOne("station_1", 12));
 		center.addStation(new RentalStationALLInOne("station_2", 18));
 		center.addStation(new RentalStationALLInOne("station_3", 10));
-		center.addStation(new RentalStationALLInOne("station_4", 17));
 		
 		
 		// adding some vehicles to the center
@@ -40,7 +43,7 @@ public class VlilleMain {
 		center.addVehicle(new Basket(new ElectricalBike()));
 		center.addVehicle(new LuggageRack(new Basket(new ElectricalBike())));
 		
-		sim.simulatePeriods(80);
+		sim.simulatePeriods(200);
 	}
 
 }

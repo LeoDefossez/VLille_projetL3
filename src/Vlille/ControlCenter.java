@@ -146,6 +146,11 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		this.currentUsedCapacity--;
 	}
 	
+	/**
+	 * tell if the given vehicle is managed by the station
+	 * @param vehicle the vehicle supposed to be managed by the station
+	 * @return true iff the vehicle is managed by the station
+	 */
 	public boolean containVehicle(Vehicle vehicle) {
 		boolean b = false;
 		for (Vehicle v : this.vehicles) {
