@@ -12,8 +12,14 @@ import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
  */
 public abstract class AbstractBike implements Bike {
 	
+	/**
+	 * counter to create unique id for vehicles
+	 */
 	private static final AtomicInteger counter = new AtomicInteger();
-
+	
+	/**
+	 * the id of the vehicle
+	 */
     private final int id;
 	
 	
@@ -39,9 +45,6 @@ public abstract class AbstractBike implements Bike {
 		this.id = counter.incrementAndGet();
 	}
 	
-	public int getId() {
-		return this.id;
-	}
 	
 	@Override
 	public boolean isUsable() {
@@ -92,6 +95,11 @@ public abstract class AbstractBike implements Bike {
 	@Override
 	public String vehicleSpecificity() {
 		return "(ID : " + this.getId() + ")";
+	}
+	
+	@Override
+	public int getId() {
+		return this.id;
 	}
 
 }

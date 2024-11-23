@@ -8,8 +8,6 @@ import Vlille.vehicle.VehicleState;
  */
 public interface Vehicle {
 	
-	public int getId();
-	
 	/**
 	 * Returns true if the Vehicle is usable, false otherwise.
 	 * @return True if the Vehicle is usable, False otherwise
@@ -71,6 +69,10 @@ public interface Vehicle {
 	 */
 	public int getMaxDurability();
 	
-	
+	/**
+	 * Returns the id of the vehicle
+	 * @return the id of the vehicle
+	 */
+	public int getId();
 	
 }

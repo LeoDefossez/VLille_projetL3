@@ -24,11 +24,6 @@ public class BikeEquipment implements Bike {
 	}
 	
 	@Override
-	public int getId() {
-		return this.bike.getId();
-	}
-	
-	@Override
 	public boolean isUsable() {
 		return this.bike.isUsable();
 	}
@@ -88,5 +83,9 @@ public class BikeEquipment implements Bike {
 		return b == this || this.isDecoration(b);
 	}
 	
-
+	
+	@Override
+	public int getId() {
+		return this.bike.getId();
+	}
 }
