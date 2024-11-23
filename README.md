@@ -168,10 +168,23 @@ l'états peut se mettre à jour en fonction de certaines caractéristiques du v�
 - fin des test de control center et des methodes de réallocation
 - implémentions ce ces classes
 
+#### Creation d'une classe simulation
+Cette classe permet d'appliquer tout les effets exterieurs sur le centre de contrôle.  
+- Comme par exemple le vol des vélos. 
+- Elle permet aussi de faire découler le temps.
+- Et de plus elle renvoie une trace des information importante, à l'aide d'un displayer que l'on lui procure à sa création.
+
+#### Création d'un Main
+Création d'un main simple, permettant d'obtenir des information clés sur le projet
+
+#### Quelques correction importantes du projet pour la mise en oeuvre du main
+- Ajout d'un identifiant autogénéré pour les vehicules pour permettre une de les différentiés simplement
+- Modification des notifications aux observeurs d'états de vehicules, pour que la notification se fasse au bon moment
+- Implémentation d'une methode equals dans les vehicules pour qu'un vehicule soit égal à une décoration de lui même
+
+
 #### Objectif à suivre
-- faire un main pour s'assurer que le système fonctionne correctement, ainsi qu'avoir un rendu du programme
-- faire une MakeFile fonctionnel
-- ajouter certaines fonctionnalités :
-  1. essayer de mettre en place le pattern composite sur les états
-  2. ajouter une autre methode de réallocation
-  3. ajouter un centre de control avec des workers limités, pour avoir un résultat plus réaliste
+ajouter certaines fonctionnalités :
+1. essayer de mettre en place le pattern composite sur les états
+2. ajouter une autre methode de réallocation
+3. ajouter un centre de control avec des workers limités, pour avoir un résultat plus réaliste
