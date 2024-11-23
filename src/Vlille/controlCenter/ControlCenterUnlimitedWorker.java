@@ -9,6 +9,7 @@ import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 import Vlille.actor.worker.abstractWorker.Repairer;
+import Vlille.vehicle.vehicleState.VehicleUnusableState;
 
 /**
  * controlCenterUnlimitedWorker class
@@ -34,7 +35,7 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 	@Override
 	protected void applyWorkerEffects() {
 		//using a copy to make sure there is no interference on the used map when changing the state of a vehicle
-		Map<Vehicle,Worker> copy = this.underMaintenanceVehicles;
+		Map<Vehicle,Worker> copy = new HashMap<>(this.underMaintenanceVehicles);
 		for(Entry<Vehicle, Worker> entry : copy.entrySet()) {
 			int period = entry.getValue().actOnVehicle(entry.getKey());
 			if (period == 0) {
@@ -45,7 +46,12 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 
 	@Override
 	public void reactToNormalState(Vehicle vehicle) {
-		this.underMaintenanceVehicles.remove(vehicle);
+		Map<Vehicle,Worker> copy = new HashMap<>(this.underMaintenanceVehicles);
+		for(Vehicle v : copy.keySet()) {
+			if(v.equals(vehicle)) {
+				this.underMaintenanceVehicles.remove(v);
+			}
+		}
 	}
 
 	@Override
