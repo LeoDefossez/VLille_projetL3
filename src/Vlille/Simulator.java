@@ -200,8 +200,8 @@ public class Simulator {
 		List<Vehicle> vehicles = new ArrayList<>(this.center.getVehicles());
 		List<RentalStation> stations = new ArrayList<>(this.center.getStations());
 		// to not rent all vehicle at the same time we rent at much,
-		// 1/2 of all the vehicles (+1, so that if there is only 1 we can still rent it)
-		randomInt = random.nextInt(vehicles.size()/2 + 1);
+		// 1/4 of all the vehicles (+1, so that if there is only 1 we can still rent it)
+		randomInt = random.nextInt(vehicles.size()/4 + 1);
 		
 		for (int i = 0; i < randomInt && stations.size() != 0; i++) {
 			randomInt2 = random.nextInt(stations.size());
