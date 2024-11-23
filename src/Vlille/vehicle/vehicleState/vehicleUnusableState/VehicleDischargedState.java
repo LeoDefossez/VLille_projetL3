@@ -28,10 +28,14 @@ public class VehicleDischargedState extends VehicleUnusableState {
 	 */
 	public VehicleDischargedState(Vehicle vehicle, List<VehicleStateObserver> observers){
 		super(vehicle);
-		for (VehicleStateObserver obs : observers) {
-			obs.reactToBrokenState(vehicle);
-		}
 		this.observers = observers;
+	}
+	
+	@Override
+	public  void reactToChanges() {
+		for (VehicleStateObserver obs : observers) {
+			obs.reactToDischargedState(this.vehicle);
+		}
 	}
 
 	@Override

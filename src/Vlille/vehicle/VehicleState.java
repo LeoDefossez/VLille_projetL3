@@ -120,6 +120,8 @@ public abstract class VehicleState {
 	 */
 	public abstract void updateBatteryAux();
 	
+	public abstract void reactToChanges();
+	
 	/**
 	 * make the State go to a NormalState
 	 * conserving all observers

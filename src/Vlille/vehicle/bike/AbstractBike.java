@@ -70,6 +70,7 @@ public abstract class AbstractBike implements Bike {
 			throw new IllegalArgumentException("trying to set a state of a different vehicle to the current vehicle");
 		}
 		this.state = s;
+		this.state.reactToChanges();
 	}
 
 	@Override
