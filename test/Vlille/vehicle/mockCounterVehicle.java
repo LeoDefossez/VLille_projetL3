@@ -60,5 +60,10 @@ public class mockCounterVehicle implements Vehicle{
 	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
 		this.state = s;
 	}
+
+	@Override
+	public int getId() {
+		return 0;
+	}
 	
 }

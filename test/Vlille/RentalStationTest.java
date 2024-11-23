@@ -273,5 +273,10 @@ class MockUnusableVehicle implements Vehicle{
 		//Nothing
 		return 0;
 	}
+
+	@Override
+	public int getId() {
+		return 0;
+	}
 	
 }

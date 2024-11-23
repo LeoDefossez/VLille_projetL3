@@ -59,4 +59,9 @@ public class MockClassicalVehicle implements Vehicle {
 		// Nothing
 	}
 
+	@Override
+	public int getId() {
+		return 0;
+	}
+
 }

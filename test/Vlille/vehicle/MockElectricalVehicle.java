@@ -74,4 +74,10 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	public void setBattery(int battery) {
 		this.battery = battery;
 	}
+
+
+	@Override
+	public int getId() {
+		return 0;
+	}
 }

@@ -9,7 +9,6 @@ import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 import Vlille.actor.worker.abstractWorker.Repairer;
-import Vlille.vehicle.vehicleState.VehicleUnusableState;
 
 /**
  * controlCenterUnlimitedWorker class
