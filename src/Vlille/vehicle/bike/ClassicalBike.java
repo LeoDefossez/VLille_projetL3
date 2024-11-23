@@ -11,7 +11,7 @@ public class ClassicalBike extends AbstractBike {
 	/**
 	 * the max durability of every ClassicalBike
 	 */
-	public static final int DURABILITY_MAX = 40;
+	public static final int DURABILITY_MAX = 100;
 	
 	/**
 	 * constructor of ClassicalBike
