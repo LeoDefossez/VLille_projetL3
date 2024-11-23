@@ -188,3 +188,6 @@ ajouter certaines fonctionnalités :
 1. essayer de mettre en place le pattern composite sur les états
 2. ajouter une autre methode de réallocation
 3. ajouter un centre de control avec des workers limités, pour avoir un résultat plus réaliste
+
+#### UML Actuel
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_5e.png?ref_type=heads)
