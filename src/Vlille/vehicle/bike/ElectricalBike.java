@@ -44,7 +44,7 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 	
 	@Override
 	public String vehicleSpecificity() {
-		return "ElectricalBike";
+		return super.vehicleSpecificity() + " ElectricalBike";
 	}
 	
 

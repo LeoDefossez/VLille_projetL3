@@ -11,7 +11,7 @@ public class ClassicalBike extends AbstractBike {
 	/**
 	 * the max durability of every ClassicalBike
 	 */
-	public static final int DURABILITY_MAX = 4;
+	public static final int DURABILITY_MAX = 40;
 	
 	/**
 	 * constructor of ClassicalBike
@@ -29,7 +29,7 @@ public class ClassicalBike extends AbstractBike {
 
 	@Override
 	public String vehicleSpecificity() {
-		return "ClassicalBike";
+		return super.vehicleSpecificity() + " ClassicalBike";
 	}
 
 	@Override
