@@ -20,14 +20,14 @@ public class Repairer extends AbstractWorker {
 	
 	@Override
 	public int actOnVehicle(ElectricalBike v) {
-		v.setDurability(v.getMaxDurability());
-		return 0;
+		v.setDurability(v.getDurability() + 10);
+		return Math.max(0, (v.getMaxDurability() - v.getDurability()) /10);
 	}
 
 	@Override
 	public int actOnVehicle(ClassicalBike v) {
-		v.setDurability(v.getMaxDurability());
-		return 0;
+		v.setDurability(v.getDurability() + 10);
+		return Math.max(0, (v.getMaxDurability() - v.getDurability()) /10);
 	}
 
 }
