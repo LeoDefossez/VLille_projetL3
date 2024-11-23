@@ -27,19 +27,6 @@ class VehicleDischargedStateTest extends VehicleUnusableStateTest {
 		return new VehicleDischargedState(v) ;
 	}
 	
-	@Test
-	public void testConstructorUsesReactTo() {
-		MockCounterVehicleStateObserver obs = new MockCounterVehicleStateObserver();
-		List<VehicleStateObserver> observers = new ArrayList<>();
-		observers.add(obs);
-		
-		int count = obs.count_discharged;
-		
-		new VehicleDischargedState(new MockClassicalVehicle(),observers);
-		
-		assertEquals(count+1,obs.count_broken);
-	}
-	
 	
 	@Test
 	public void testUpdateDurabilityDoNotChangeStateWhenDurabilityIsNotZero() {

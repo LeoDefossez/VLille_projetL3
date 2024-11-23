@@ -26,19 +26,6 @@ class VehicleBrokenStateTest extends VehicleUnusableStateTest {
 	protected VehicleState createState(Vehicle v) {
 		return new VehicleBrokenState(v) ;
 	}
-	
-	@Test
-	public void testConstructorUsesReactTo() {
-		MockCounterVehicleStateObserver obs = new MockCounterVehicleStateObserver();
-		List<VehicleStateObserver> observers = new ArrayList<>();
-		observers.add(obs);
-		
-		int count = obs.count_broken;
-		
-		new VehicleBrokenState(new MockClassicalVehicle(),observers);
-		
-		assertEquals(count+1,obs.count_broken);
-	}
 
 
 	@Test

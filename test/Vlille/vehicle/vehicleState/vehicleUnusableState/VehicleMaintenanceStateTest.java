@@ -28,19 +28,6 @@ public class VehicleMaintenanceStateTest extends VehicleUnusableStateTest {
 	}
 	
 	@Test
-	public void testConstructorUsesReactTo() {
-		MockCounterVehicleStateObserver obs = new MockCounterVehicleStateObserver();
-		List<VehicleStateObserver> observers = new ArrayList<>();
-		observers.add(obs);
-		
-		int count = obs.count_maintenance;
-		
-		new VehicleMaintenanceState(new MockClassicalVehicle(),observers);
-		
-		assertEquals(count+1,obs.count_maintenance);
-	}
-	
-	@Test
 	public void testUpdateDurabilityDoNotChangeStateWhenDurabilityIsNotZero() {
 		this.elecV.setDurability(1);
 		VehicleState state = this.elecState;

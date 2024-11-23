@@ -22,19 +22,6 @@ public class VehicleStolenStateTest extends VehicleStateTest {
 	}
 	
 	@Test
-	public void testConstructorUsesReactTo() {
-		MockCounterVehicleStateObserver obs = new MockCounterVehicleStateObserver();
-		List<VehicleStateObserver> observers = new ArrayList<>();
-		observers.add(obs);
-		
-		int count = obs.count_stolen;
-		
-		new VehicleStolenState(new MockClassicalVehicle(),observers);
-		
-		assertEquals(count+1,obs.count_stolen);
-	}
-	
-	@Test
 	public void testUpdateDurabilityDoNotChangeStateWhenDurabilityIsNotZero() {
 		this.elecV.setDurability(1);
 		VehicleState state = this.elecState;

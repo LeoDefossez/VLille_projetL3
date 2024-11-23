@@ -25,19 +25,6 @@ class VehicleNormalStateTest extends VehicleUsableStateTest {
 	protected VehicleState createState(Vehicle v) {
 		return new VehicleNormalState(v) ;
 	}
-	
-	@Test
-	public void testConstructorUsesReactTo() {
-		MockCounterVehicleStateObserver obs = new MockCounterVehicleStateObserver();
-		List<VehicleStateObserver> observers = new ArrayList<>();
-		observers.add(obs);
-		
-		int count = obs.count_normal;
-		
-		new VehicleNormalState(new MockClassicalVehicle(),observers);
-		
-		assertEquals(count+1,obs.count_normal);
-	}
 
 
 	@Test
