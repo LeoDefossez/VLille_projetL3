@@ -2,7 +2,6 @@ package Vlille.vehicle.vehicleState.vehicleUsableState;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.*;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.*;
 import Vlille.MockCounterVehicleStateObserver;
 import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
-import Vlille.vehicle.MockClassicalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.vehicleState.VehicleUsableStateTest;
 

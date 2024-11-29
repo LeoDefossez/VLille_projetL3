@@ -2,15 +2,9 @@ package Vlille.vehicle.vehicleState.vehicleUnusableState;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.junit.jupiter.api.Test;
 
-import Vlille.MockCounterVehicleStateObserver;
 import Vlille.Vehicle;
-import Vlille.VehicleStateObserver;
-import Vlille.vehicle.MockClassicalVehicle;
 import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.VehicleStateTest;
 
