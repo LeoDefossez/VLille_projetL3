@@ -22,13 +22,12 @@ public class VlilleMain {
 		ReallocationMethod reacMethod = new ReallocationRandom();
 		ControlCenter center = new ControlCenterUnlimitedWorker(reacMethod);
 		Displayer displayer = new TerminalDisplayer();
-		Simulator sim = new Simulator(center, displayer);
+		
 		
 		// adding some stations to the center
 		center.addStation(new RentalStationALLInOne("station_1", 12));
 		center.addStation(new RentalStationALLInOne("station_2", 18));
 		center.addStation(new RentalStationALLInOne("station_3", 10));
-		
 		
 		// adding some vehicles to the center
 		for(int i =0 ; i < 10; i++) {
@@ -43,7 +42,9 @@ public class VlilleMain {
 		center.addVehicle(new Basket(new ElectricalBike()));
 		center.addVehicle(new LuggageRack(new Basket(new ElectricalBike())));
 		
-		sim.simulatePeriods(200);
+		//creation of the simulation
+		Simulator sim = new Simulator(center, displayer);
+		sim.simulatePeriods(100);
 	}
 
 }

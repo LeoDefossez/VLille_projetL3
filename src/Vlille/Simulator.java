@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Random;
 import java.util.Set;
 
@@ -14,7 +15,7 @@ import Vlille.util.MutableTuple;
  * The simulator that apply all external effects on a Control Center
  * And display all useful information that append on the Control Center
  */
-public class Simulator {
+public class Simulator implements StationObserver, VehicleStateObserver {
 	
 	/**
 	 * The time interval at which a vehicle will be stolen 
@@ -60,6 +61,12 @@ public class Simulator {
 		this.nbPeriodSimultated = 0;
 		this.stationWithOneVehicle = new HashMap<>();
 		this.vehiclesInUse = new HashMap<>();
+		for (Vehicle v : center.getVehicles()) {
+			v.getVehicleState().addObserver(this);
+		}
+		for(RentalStation s : center.getStations()) {
+			s.addObserver(this);
+		}
 	}
 	
 	/**
@@ -86,10 +93,7 @@ public class Simulator {
 		this.displayer.display("number of period simulated on this center : " + this.nbPeriodSimultated);
 		this.displayer.display("the center currently manage " + this.center.getVehicles().size() +
 				" vehicles, for a total capacity of " + this.center.getMaxVehicleCapacity());
-		this.displayer.display("currently rented vehicles (knwon from the simulation) : " 
-				+ this.vehiclesInUse.size());
-		this.displayer.display("currently rented vehicles (knwon from the center) : " 
-				+ this.center.getRentedVehiclesDuration().size());
+		this.displayer.display("current number of rented vehicles : " + this.vehiclesInUse.size());
 		for(RentalStation s : this.center.getStations()) {
 			this.displayer.display("the station " + s.getId() + " currently has " +
 					s.numberUsedSlots() + " vehicles, for a capacity of " + s.getCapacity() +
@@ -228,6 +232,45 @@ public class Simulator {
 			randomInt4 = random.nextInt(5) + 1;
 			this.vehiclesInUse.put(v, randomInt4);
 		}
+	}
+
+	@Override
+	public void reactToNormalState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a normal state" );
+	}
+
+	@Override
+	public void reactToDischargedState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a discharged state" );
+		
+	}
+
+	@Override
+	public void reactToBrokenState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a broken state" );
+		
+	}
+
+	@Override
+	public void reactToStolenState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a stolen state" );
+		
+	}
+
+	@Override
+	public void reactToMaintenanceState(Vehicle vehicle) {
+		//Nothing
+	}
+
+	@Override
+	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) throws NoSuchElementException {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has return to the station : " + station.getId());
+		
+	}
+
+	@Override
+	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has been rented from the station : " + station.getId());
 	}
 	
 	
