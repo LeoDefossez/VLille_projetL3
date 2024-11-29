@@ -12,12 +12,12 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 	/**
 	 * the max durability of every ElectricalBike
 	 */
-	public static final int DURABILITY_MAX = 80; 
+	public static final int DURABILITY_MAX = 40; 
 	
 	/**
 	 * the max battery of every ElectricalBike
 	 */
-	public static final int BATTERY_MAX = 50; 
+	public static final int BATTERY_MAX = 30; 
 	
 	/**
 	 * the current battery of the ElectricalBike
