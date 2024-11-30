@@ -60,4 +60,16 @@ public abstract class VehicleStateContainerTest {
 		assertFalse(this.container.containState(state));
 	}
 	
+	@Test
+	public void testUse_usesUseOfContainedStates() {
+		MockUnusableVehicleState state = new MockUnusableVehicleState();
+		this.container.addState(state);
+		
+		int count = state.count_use; 
+		
+		this.container.use(1);
+		
+		assertEquals(count +1 , state.count_use);
+	}
+	
 }
