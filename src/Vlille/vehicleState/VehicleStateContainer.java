@@ -1,6 +1,7 @@
 package Vlille.vehicleState;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 import Vlille.Vehicle;
@@ -43,8 +44,8 @@ public abstract class VehicleStateContainer implements VehicleState {
 			throw new IllegalArgumentException("the given period is not strictly positive");
 		}
 		
-		
-		for(VehicleState s : this.states) {
+		List<VehicleState> temp = new LinkedList<>(this.states);
+		for(VehicleState s : temp) {
 			s.use(nbPeriod);
 		}
 	}
