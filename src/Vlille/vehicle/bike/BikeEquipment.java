@@ -70,18 +70,13 @@ public class BikeEquipment implements Bike {
 	}
 
 	@Override
-	public boolean isDecoration(Bike bike) {
-		return this.bike.isDecoration(bike) || bike.isDecoration(this.bike);
-	}
-
-	
-	@Override
 	public boolean equals(Object o) {
 		if(! (o instanceof Bike)) {
 			return false;
 		}
 		Bike b = (Bike) o;
-		return b == this || b.isDecoration(this);
+		//they are equals if they are the same object, or decorate the same bike
+		return b == this || this.bike.equals(b) || b.equals(this.bike);
 	}
 	
 	

@@ -85,11 +85,6 @@ public abstract class AbstractBike implements Bike {
 	}
 	
 	@Override
-	public boolean isDecoration(Bike bike) {
-		return this.equals(bike) || bike.isDecoration(this);
-	}
-	
-	@Override
 	public String vehicleSpecificity() {
 		return "(ID : " + this.getId() + ")";
 	}
