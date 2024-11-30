@@ -14,8 +14,11 @@ public class BasicVehicleStateContainerTest extends VehicleStateContainerTest {
 
 
 	@Override
-	protected VehicleStateContainer createContainer() {
-		return new BasicVehicleStateContainer(new MockElectricalVehicle());
+	public VehicleStateContainer createContainer() {
+		MockElectricalVehicle v = new MockElectricalVehicle();
+		BasicVehicleStateContainer state = new BasicVehicleStateContainer(v);
+		v.setVehicleState(state);
+		return state;
 	}
 	
 	

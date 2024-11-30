@@ -10,12 +10,15 @@ import Vlille.vehicleState.VehicleStateContainer;
 import Vlille.vehicleState.VehicleStateContainerTest;
 import Vlille.vehicleState.electricalVehicleState.DischargedVehicleState;
 
-class ElectricalVehicleStateContainerTest extends VehicleStateContainerTest {
+public class ElectricalVehicleStateContainerTest extends VehicleStateContainerTest {
 
 
 	@Override
-	protected VehicleStateContainer createContainer() {
-		return new ElectricalVehicleStateContainer(new MockElectricalVehicle());
+	public VehicleStateContainer createContainer() {
+		MockElectricalVehicle v = new MockElectricalVehicle();
+		ElectricalVehicleStateContainer state = new ElectricalVehicleStateContainer(v);
+		v.setVehicleState(state);
+		return state;
 	}
 	
 	@Test

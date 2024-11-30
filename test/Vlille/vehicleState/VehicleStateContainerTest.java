@@ -1,12 +1,13 @@
 package Vlille.vehicleState;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
 
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import Vlille.vehicle.MockElectricalVehicle;
 
@@ -14,12 +15,12 @@ public abstract class VehicleStateContainerTest {
 	
 	protected VehicleStateContainer container;
 	
-	 @BeforeEach
-	 public void before() {
+	@BeforeEach
+	public void before() {
 		 this.container = this.createContainer();
-	 }
+	}
 
-	protected abstract VehicleStateContainer createContainer() ;
+	public abstract VehicleStateContainer createContainer() ;
 	
 	@Test
 	public void testEmptyContainerAreUsables() {
