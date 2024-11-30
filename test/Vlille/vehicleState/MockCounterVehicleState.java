@@ -11,12 +11,20 @@ public class MockCounterVehicleState implements VehicleState {
 	public int count_updateDurability;
 	public int count_updateBattery;
 	
+	public int count_AddObserver;
+	public int count_use;
+	public int count_reactTo;
+	
 	private Vehicle v;
 	
 	public MockCounterVehicleState(Vehicle v) {
 		this.v = v;
 		this.count_updateDurability = 0;
 		this.count_updateBattery = 0;
+		
+		this.count_AddObserver = 0;
+		this.count_use = 0;
+		this.count_reactTo = 0;
 	}
 	
 	@Override
@@ -26,7 +34,7 @@ public class MockCounterVehicleState implements VehicleState {
 
 	@Override
 	public void use(int nbPeriod) {
-
+		this.count_use++;
 	}
 
 	@Override
@@ -46,7 +54,7 @@ public class MockCounterVehicleState implements VehicleState {
 
 	@Override
 	public void addObserver(VehicleStateObserver obs) {
-		// TODO Auto-generated method stub
+		this.count_AddObserver++;
 
 	}
 
@@ -58,8 +66,7 @@ public class MockCounterVehicleState implements VehicleState {
 
 	@Override
 	public void reactToAdd() {
-		// TODO Auto-generated method stub
-		
+		this.count_reactTo ++;
 	}
 
 }
