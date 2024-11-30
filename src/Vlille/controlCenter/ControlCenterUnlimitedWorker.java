@@ -1,5 +1,6 @@
 package Vlille.controlCenter;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,6 +10,8 @@ import Vlille.ControlCenter;
 import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
+import Vlille.actor.worker.abstractWorker.Repairer;
+import Vlille.vehicleState.basicVehicleState.MaintenanceVehicleState;
 
 /**
  * controlCenterUnlimitedWorker class
@@ -44,6 +47,7 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 				//if no more worker on the vehicle, remove the vehicle from the vehicle underMaintenance
 				if(this.underMaintenanceVehicles.get(key).size() == 0) {
 					this.underMaintenanceVehicles.remove(key);
+					key.getVehicleState().removeState(new MaintenanceVehicleState(key));
 				}
 			}
 		}
@@ -51,25 +55,26 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 
 	@Override
 	public void reactToAddDischargedState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-		
+		//Nothing
 	}
 
 	@Override
 	public void reactToAddBrokenState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-		
+		if(! this.underMaintenanceVehicles.containsKey(vehicle)) {
+			vehicle.getVehicleState().addState(new MaintenanceVehicleState(vehicle));
+			this.underMaintenanceVehicles.put(vehicle ,new ArrayList<>());
+		}
+		this.underMaintenanceVehicles.get(vehicle).add(new Repairer());
 	}
 
 	@Override
 	public void reactToAddStolenState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
-		
+		this.removeVehicle(vehicle);	
 	}
 
 	@Override
 	public void reactToAddMaintenanceState(Vehicle vehicle) {
-		// TODO Auto-generated method stub
+		// Nothing
 		
 	}
 
