@@ -9,10 +9,12 @@ import Vlille.VehicleStateObserver;
 public class MockUnusableVehicleState implements VehicleState {
 	
 	public int count_AddObserver;
+	public int count_use;
 	
 	
 	public MockUnusableVehicleState() {
 		this.count_AddObserver = 0;
+		this.count_use = 0;
 	}
 	
 	@Override
@@ -22,6 +24,7 @@ public class MockUnusableVehicleState implements VehicleState {
 
 	@Override
 	public void use(int nbPeriod) {
+		this.count_use++;
 	}
 
 	@Override
