@@ -46,6 +46,6 @@ public interface VehicleState {
 	 * Returns all observer on the state
 	 * @return all observer on the state
 	 */
-	public List<VehicleStateObserver> getObserver();
+	public List<VehicleStateObserver> getObservers();
 	
 }
