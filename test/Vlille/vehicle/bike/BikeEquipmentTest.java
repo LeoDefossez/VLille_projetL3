@@ -9,6 +9,7 @@ import Vlille.Vehicle;
 import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
+import Vlille.vehicleState.VehicleStateContainer;
 
 public abstract class BikeEquipmentTest extends BikeTest {
 

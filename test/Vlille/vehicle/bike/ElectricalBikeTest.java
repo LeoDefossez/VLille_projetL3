@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
 import Vlille.vehicle.ElectricalVehicle;
-import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
+import Vlille.vehicleState.MockCounterVehicleState;
 
 public class ElectricalBikeTest extends BikeFrameTest {
 	
@@ -69,7 +69,7 @@ public class ElectricalBikeTest extends BikeFrameTest {
 	@Test
 	public void testSetBatteryUsesUpdateBatteryFromState() {
 		MockCounterVehicleState s = new MockCounterVehicleState(this.electricVehicle);
-		this.electricVehicle.setVehicleState(s);
+		this.electricVehicle.getVehicleState().addState(s);
 		
 		int count = s.count_updateBattery;
 		this.electricVehicle.setBattery(2);

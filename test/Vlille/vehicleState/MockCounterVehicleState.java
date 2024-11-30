@@ -9,12 +9,14 @@ import Vlille.VehicleStateObserver;
 public class MockCounterVehicleState implements VehicleState {
 	
 	public int count_updateDurability;
+	public int count_updateBattery;
 	
 	private Vehicle v;
 	
 	public MockCounterVehicleState(Vehicle v) {
 		this.v = v;
 		this.count_updateDurability = 0;
+		this.count_updateBattery = 0;
 	}
 	
 	@Override
@@ -34,8 +36,7 @@ public class MockCounterVehicleState implements VehicleState {
 
 	@Override
 	public void updateBattery() {
-		// TODO Auto-generated method stub
-
+		this.count_updateBattery++;
 	}
 
 	@Override
