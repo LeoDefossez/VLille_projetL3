@@ -191,3 +191,13 @@ ajouter certaines fonctionnalités :
 
 #### UML Actuel
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_5e.png?ref_type=heads)
+
+
+### semaine du 25 novembre au 1 decembre
+
+#### application du pattern composite sur les states
+- les vehicules peuvent maintenants avoir plusieurs problèmes simultanéments
+
+
+#### UML Actuel
+- [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_6e.png?ref_type=heads)
