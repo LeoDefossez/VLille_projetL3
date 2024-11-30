@@ -235,34 +235,6 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 	}
 
 	@Override
-	public void reactToNormalState(Vehicle vehicle) {
-		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a normal state" );
-	}
-
-	@Override
-	public void reactToDischargedState(Vehicle vehicle) {
-		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a discharged state" );
-		
-	}
-
-	@Override
-	public void reactToBrokenState(Vehicle vehicle) {
-		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a broken state" );
-		
-	}
-
-	@Override
-	public void reactToStolenState(Vehicle vehicle) {
-		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has changed to a stolen state" );
-		
-	}
-
-	@Override
-	public void reactToMaintenanceState(Vehicle vehicle) {
-		//Nothing
-	}
-
-	@Override
 	public void reactToReturnVehicleStation(RentalStation station, Vehicle vehicle) throws NoSuchElementException {
 		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has return to the station : " + station.getId());
 		
@@ -271,6 +243,26 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 	@Override
 	public void reactToRentVehicleStation(RentalStation station, Vehicle vehicle) {
 		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has been rented from the station : " + station.getId());
+	}
+
+	@Override
+	public void reactToAddDischargedState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has entered a discharged state" );
+	}
+
+	@Override
+	public void reactToAddBrokenState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has entered a broken state" );
+	}
+
+	@Override
+	public void reactToAddStolenState(Vehicle vehicle) {
+		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has entered a stolen state" );
+	}
+
+	@Override
+	public void reactToAddMaintenanceState(Vehicle vehicle) {
+		// Nothing
 	}
 	
 	

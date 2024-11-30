@@ -2,6 +2,7 @@ package Vlille.vehicle.bike;
 
 import Vlille.Actor;
 import Vlille.vehicle.ElectricalVehicle;
+import Vlille.vehicleState.vehicleStateContainer.ElectricalVehicleStateContainer;
 
 /**
  * ElectricalBike class
@@ -33,6 +34,7 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 	public ElectricalBike() {
 		super();
 		this.battery = this.getMaxBattery();
+		this.state.addState(new ElectricalVehicleStateContainer(this));
 	}
 	
 	
@@ -66,7 +68,7 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 
 	@Override
 	public void setBattery(int battery) {
-		this.battery = Math.max(battery, 0);
+		this.battery = Math.min(this.getMaxBattery(),Math.max(battery, 0));
 		this.state.updateBattery();
 	}
 	

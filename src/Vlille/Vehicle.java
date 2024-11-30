@@ -1,6 +1,6 @@
 package Vlille;
 
-import Vlille.vehicle.VehicleState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 /**
  * Vehicle interface
@@ -34,14 +34,8 @@ public interface Vehicle {
 	 * Returns the current state of the Vehicle
 	 * @return the current state of the Vehicle
 	 */
-	public VehicleState getVehicleState();
+	public VehicleStateContainer getVehicleState();
 	
-	/**
-	 * set a new current state of the Vehicle
-	 * @param s the new current state of the Vehicle
-	 * @throws IllegalArgumentException if the vehicle in the given state isn't the current vehicle
-	 */
-	public void setVehicleState(VehicleState s) throws IllegalArgumentException;
 	
 	/**
 	 * Returns a string describing the specific characteristics or features of the Vehicle.

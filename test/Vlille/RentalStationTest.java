@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacement;
 import Vlille.exceptions.FullStationException;
-import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.mockCounterVehicle;
+import Vlille.vehicleState.VehicleStateContainer;
 
 public abstract class RentalStationTest {
 
@@ -240,14 +240,9 @@ class MockUnusableVehicle implements Vehicle{
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		//Nothing
 		return null;
-	}
-
-	@Override
-	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
-		//Nothing
 	}
 
 	@Override
@@ -278,5 +273,6 @@ class MockUnusableVehicle implements Vehicle{
 	public int getId() {
 		return 0;
 	}
+
 	
 }

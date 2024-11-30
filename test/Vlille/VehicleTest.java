@@ -6,8 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.actor.worker.MockWorkerCounter;
-import Vlille.vehicle.MockElectricalVehicle;
-import Vlille.vehicle.vehicleState.vehicleUsableState.MockCounterVehicleState;
+import Vlille.vehicleState.MockCounterVehicleState;
+import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 public abstract class VehicleTest {
 	
@@ -90,31 +90,15 @@ public abstract class VehicleTest {
 		assertEquals(count_subclasses +1 , mock.get_count_subClasses());
 	}
 	
-	@Test
-	public void testSetVehicleThrowExceptionWhenNotTheSameTypeOfVehicle(){
-		MockElectricalVehicle v = new MockElectricalVehicle();
-		MockCounterVehicleState s = new MockCounterVehicleState(v);
-		
-		assertThrows(IllegalArgumentException.class, () ->this.vehicle.setVehicleState(s));
-	}
-	
-	@Test
-	public void testSetVehicleThrowExceptionWhenNotTheSameVehicleButSameType(){
-		Vehicle v = createUsableVehicle();
-		MockCounterVehicleState s = new MockCounterVehicleState(v);
-		
-		assertThrows(IllegalArgumentException.class, () ->this.vehicle.setVehicleState(s));
-	}
-	
 	
 	@Test
 	public void testSetDurabilityUsesUpdateDurabilityFromState() {
 		MockCounterVehicleState s = new MockCounterVehicleState(this.vehicle);
-		this.vehicle.setVehicleState(s);
+		this.vehicle.getVehicleState().addState(s);
 		
-		int count = s.get_count_updateDurability();
+		int count = s.count_updateDurability;
 		this.vehicle.setDurability(2);
-		assertEquals(count+1, s.get_count_updateDurability());
+		assertEquals(count+1, s.count_updateDurability);
 	}
 	
 	@Test

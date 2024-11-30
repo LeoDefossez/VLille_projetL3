@@ -21,7 +21,7 @@ public class ALLInOneEmplacement extends AbstractEmplacement {
 
 	@Override
 	public int actOnVehicle(ElectricalBike v) {
-		int efficiency = 10;
+		int efficiency = 1;
 		v.setBattery(v.getBattery() + efficiency);
 		return (int) (Math.ceil((v.getMaxBattery() - v.getBattery())/efficiency));
 	}

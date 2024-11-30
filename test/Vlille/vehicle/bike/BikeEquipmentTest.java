@@ -9,7 +9,7 @@ import Vlille.Vehicle;
 import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicle.Bike;
 import Vlille.vehicle.BikeTest;
-import Vlille.vehicle.VehicleState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 public abstract class BikeEquipmentTest extends BikeTest {
 
@@ -127,7 +127,7 @@ class MockBikeCounter extends ElectricalBike{
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		count_getVehicleState++;
 		return super.getVehicleState();
 	}
@@ -154,11 +154,6 @@ class MockBikeCounter extends ElectricalBike{
 	public int getMaxDurability() {
 		count_getMaxDurability++;
 		return super.getMaxDurability();
-	}
-
-	@Override
-	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
-		super.setVehicleState(s);
 	}
 	
 }

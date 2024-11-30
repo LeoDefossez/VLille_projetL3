@@ -2,16 +2,17 @@ package Vlille.vehicle;
 
 import Vlille.Actor;
 import Vlille.Vehicle;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
+import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
 
 public class MockClassicalVehicle implements Vehicle {
 
-	private VehicleState state;
+	private VehicleStateContainer state;
 	private int dura;
 	
 	public MockClassicalVehicle() {
 		dura = 5;
-		state = new VehicleNormalState(this);
+		state = new BasicVehicleStateContainer(this);
 	}
 	
 	@Override
@@ -30,7 +31,7 @@ public class MockClassicalVehicle implements Vehicle {
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		return this.state;
 	}
 
@@ -52,11 +53,6 @@ public class MockClassicalVehicle implements Vehicle {
 	@Override
 	public int getMaxDurability() {
 		return 5;
-	}
-
-	@Override
-	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
-		// Nothing
 	}
 
 	@Override

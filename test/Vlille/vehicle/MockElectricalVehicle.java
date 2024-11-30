@@ -1,18 +1,29 @@
 package Vlille.vehicle;
 
 import Vlille.Actor;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
+import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.ElectricalVehicleStateContainer;
 
 public class MockElectricalVehicle implements ElectricalVehicle {
 
-	private VehicleState state;
+	private VehicleStateContainer state;
 	private int dura;
 	private int battery;
 	
+
+	public int count_setDurablity;
+	public int count_setBattery;
+	
 	public MockElectricalVehicle() {
-		dura = 5;
-		battery = 5;
-		state = new VehicleNormalState(this);
+		this.dura = 5;
+		this.battery = 5;
+		this.state = new BasicVehicleStateContainer(this);
+		this.state.addState(new ElectricalVehicleStateContainer(this));
+		
+		this.count_setDurablity = 0;
+		this.count_setBattery = 0;
+		
 	}
 	
 	
@@ -32,12 +43,8 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		return this.state;
-	}
-	
-	public void setVehicleState(VehicleState s) {
-		this.state = s;
 	}
 
 	@Override
@@ -52,7 +59,9 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 
 	@Override
 	public void setDurability(int durability) {
-		this.dura = durability;
+		this.dura = Math.max(0, durability);
+		this.count_setDurablity++;
+		this.state.updateDurability();
 	}
 
 	@Override
@@ -72,12 +81,18 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 
 	@Override
 	public void setBattery(int battery) {
-		this.battery = battery;
+		this.battery = Math.max(0, battery);
+		this.count_setBattery++;;
+		this.state.updateBattery();
 	}
 
 
 	@Override
 	public int getId() {
 		return 0;
+	}
+	
+	public void setVehicleState(VehicleStateContainer state) {
+		this.state = state;
 	}
 }
