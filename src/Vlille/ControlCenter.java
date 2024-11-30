@@ -8,6 +8,7 @@ import java.util.Map.Entry;
 import java.util.NoSuchElementException;
 
 import Vlille.exceptions.FullCenterException;
+import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 /**
  * ControlCenter class
@@ -327,7 +328,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		if(!(currentVehicles.size() == copy.size())) {
 			for(Vehicle v : copy) {
 				if(! currentVehicles.contains(v)) {
-					v.steal();
+					v.getVehicleState().addState(new StolenVehicleState(v));;
 				}
 			}
 		}

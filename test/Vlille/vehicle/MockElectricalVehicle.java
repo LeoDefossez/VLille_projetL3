@@ -91,13 +91,6 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	public int getId() {
 		return 0;
 	}
-
-
-	@Override
-	public void steal() {
-		// TODO Auto-generated method stub
-		
-	}
 	
 	public void setVehicleState(VehicleStateContainer state) {
 		this.state = state;

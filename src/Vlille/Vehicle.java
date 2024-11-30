@@ -24,11 +24,6 @@ public interface Vehicle {
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException;
 	
 	/**
-	 * apply the effect of being stolen on a vehicle
-	 */
-	public void steal();
-	
-	/**
 	 * permit the actor to know dynamically what is the exact class of the Vehicle 
 	 * @param actor, the actor that need to perform an action on the vehicle
 	 * @return the number of period of work remaining on the vehicle

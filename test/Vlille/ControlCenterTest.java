@@ -11,6 +11,7 @@ import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacement;
 import Vlille.exceptions.FullCenterException;
 import Vlille.vehicle.mockCounterVehicle;
+import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 public abstract class ControlCenterTest {
 	
@@ -238,7 +239,7 @@ public abstract class ControlCenterTest {
 		
 		this.center.applyPeriod();
 		
-		assertTrue(vehicle.getVehicleState() instanceof VehicleStolenState);
+		assertTrue(vehicle.getVehicleState().containState(new StolenVehicleState(vehicle)));
 	}
 	
 	@Test

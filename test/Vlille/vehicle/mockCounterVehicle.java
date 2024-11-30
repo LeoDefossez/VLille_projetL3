@@ -64,10 +64,5 @@ public class mockCounterVehicle implements Vehicle{
 		return 0;
 	}
 
-	@Override
-	public void steal() {
-		// TODO Auto-generated method stub
-		
-	}
 	
 }

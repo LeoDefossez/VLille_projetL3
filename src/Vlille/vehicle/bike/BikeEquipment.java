@@ -34,11 +34,6 @@ public class BikeEquipment implements Bike {
 	}
 	
 	@Override
-	public void steal() {
-		this.bike.steal();
-	}
-	
-	@Override
 	public int acceptActor(Actor actor) {
 		return this.bike.acceptActor(actor);
 	}

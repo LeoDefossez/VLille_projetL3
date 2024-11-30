@@ -107,13 +107,6 @@ public abstract class VehicleTest {
 		assertEquals(this.vehicle.getDurability(), 0);
 	}
 	
-	@Test
-	public void testStealAddTheStolenState() {
-		this.vehicle.steal();
-		
-		assertTrue(this.vehicle.getVehicleState().containState(new StolenVehicleState(this.vehicle)));
-	}
-	
 }
 
 
