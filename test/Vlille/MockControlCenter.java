@@ -18,38 +18,26 @@ public class MockControlCenter extends ControlCenter {
 	}
 
 	@Override
-	public void reactToNormalState(Vehicle vehicle) {
-		// Nothing
-
-	}
-
-	@Override
-	public void reactToDischargedState(Vehicle vehicle) {
-		// Nothing
-
-	}
-
-	@Override
-	public void reactToBrokenState(Vehicle vehicle) {
-		// Nothing
-
-	}
-
-	@Override
-	public void reactToStolenState(Vehicle vehicle) {
-		// Nothing
-
-	}
-
-	@Override
-	public void reactToMaintenanceState(Vehicle vehicle) {
-		// Nothing
-
-	}
-
-	@Override
 	protected void applyWorkerEffects() {
 		this.count_applyWorker++;
+	}
+
+	@Override
+	public void reactAddDischargedState(Vehicle vehicle) {
+		// Nothing
+		
+	}
+
+	@Override
+	public void reactAddBrokenState(Vehicle vehicle) {
+		// Nothing
+		
+	}
+
+	@Override
+	public void reactAddStolenState(Vehicle vehicle) {
+		// Nothing
+		
 	}
 
 }
