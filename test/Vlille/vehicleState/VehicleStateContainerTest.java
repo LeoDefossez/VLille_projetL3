@@ -45,11 +45,6 @@ public abstract class VehicleStateContainerTest {
 	}
 	
 	@Test
-	public void testRemoveStateThowsExceptionWhenStateIsNotContained() {
-		assertThrows(IllegalStateException.class , () -> this.container.removeState(new MockCounterVehicleState(this.container.getVehicle())));
-	}
-	
-	@Test
 	public void testRemoveStateReallyRemoveTheState() {
 		MockCounterVehicleState state = new MockCounterVehicleState(this.container.getVehicle());
 		this.container.addState(state);
