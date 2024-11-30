@@ -8,6 +8,8 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
 
+import Vlille.vehicle.MockElectricalVehicle;
+
 public abstract class VehicleStateContainerTest {
 	
 	protected VehicleStateContainer container;
@@ -26,13 +28,13 @@ public abstract class VehicleStateContainerTest {
 	
 	@Test
 	public void testContainerIsUnusableWithAnUnusableStateContained() {
-		this.container.addState(new MockUnusableVehicleState());
+		this.container.addState(new MockCounterVehicleState(this.container.getVehicle()));
 		assertFalse(this.container.isUsable());
 	}
 	
 	@Test
 	public void testAddObserverAddThemToStatesContained() {
-		MockUnusableVehicleState state = new MockUnusableVehicleState();
+		MockCounterVehicleState state = new MockCounterVehicleState(this.container.getVehicle());
 		this.container.addState(state);
 		
 		int count = state.count_AddObserver;
@@ -44,12 +46,12 @@ public abstract class VehicleStateContainerTest {
 	
 	@Test
 	public void testRemoveStateThowsExceptionWhenStateIsNotContained() {
-		assertThrows(IllegalStateException.class , () -> this.container.removeState(new MockUnusableVehicleState()));
+		assertThrows(IllegalStateException.class , () -> this.container.removeState(new MockCounterVehicleState(this.container.getVehicle())));
 	}
 	
 	@Test
 	public void testRemoveStateReallyRemoveTheState() {
-		MockUnusableVehicleState state = new MockUnusableVehicleState();
+		MockCounterVehicleState state = new MockCounterVehicleState(this.container.getVehicle());
 		this.container.addState(state);
 		
 		//verification
@@ -62,7 +64,7 @@ public abstract class VehicleStateContainerTest {
 	
 	@Test
 	public void testUse_usesUseOfContainedStates() {
-		MockUnusableVehicleState state = new MockUnusableVehicleState();
+		MockCounterVehicleState state = new MockCounterVehicleState(this.container.getVehicle());
 		this.container.addState(state);
 		
 		int count = state.count_use; 
@@ -74,13 +76,20 @@ public abstract class VehicleStateContainerTest {
 	
 	@Test
 	public void testAddStateUseReactToAddMethod() {
-		MockUnusableVehicleState state = new MockUnusableVehicleState();
+		MockCounterVehicleState state = new MockCounterVehicleState(this.container.getVehicle());
 		
 		int count = state.count_reactTo; 
 		
 		this.container.addState(state);
 		
 		assertEquals(count +1 , state.count_reactTo);
+	}
+	
+	@Test
+	public void testAddStateThrowsExceptionIfNewStateIsNotForTheVehicle() {
+		MockCounterVehicleState state = new MockCounterVehicleState(new MockElectricalVehicle());
+		
+		assertThrows(IllegalArgumentException.class, () -> this.container.addState(state));
 	}
 	
 }
