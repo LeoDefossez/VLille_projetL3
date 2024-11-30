@@ -66,7 +66,7 @@ public class MaintenanceVehicleState implements BasicVehicleState {
 	@Override
 	public void reactToAdd() {
 		for(VehicleStateObserver obs : this.observers) {
-			obs.reactAddBrokenState(vehicle);
+			obs.reactToAddMaintenaceState(vehicle);
 		}
 	}
 	

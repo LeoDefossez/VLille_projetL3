@@ -24,4 +24,10 @@ public interface VehicleStateObserver {
 	 */
 	public void reactAddStolenState(Vehicle vehicle);
 	
+	/**
+	 * Define how the observer react when a state of a vehicle add a maintenance state
+	 * @param vehicle the vehicle that has changed state
+	 */
+	public void reactAddMaintenanceState(Vehicle vehicle);
+	
 }

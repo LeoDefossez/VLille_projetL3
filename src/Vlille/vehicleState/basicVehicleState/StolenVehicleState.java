@@ -69,7 +69,7 @@ public class StolenVehicleState implements BasicVehicleState {
 	@Override
 	public void reactToAdd() {
 		for(VehicleStateObserver obs : this.observers) {
-			obs.reactAddBrokenState(vehicle);
+			obs.reactAddStolenState(vehicle);
 		}
 	}
 	
