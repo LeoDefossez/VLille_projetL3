@@ -1,6 +1,6 @@
 package Vlille;
 
-import Vlille.vehicle.VehicleState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 /**
  * Vehicle interface
@@ -34,7 +34,7 @@ public interface Vehicle {
 	 * Returns the current state of the Vehicle
 	 * @return the current state of the Vehicle
 	 */
-	public VehicleState getVehicleState();
+	public VehicleStateContainer getVehicleState();
 	
 	
 	/**

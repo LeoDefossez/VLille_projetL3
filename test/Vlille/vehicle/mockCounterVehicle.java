@@ -8,13 +8,11 @@ public class mockCounterVehicle implements Vehicle{
 	
 	public int count_accept;
 	public int number_period_used;
-	public int count_setDurablity;
 	private VehicleStateContainer state;
 	
 	public mockCounterVehicle(){
 		count_accept = 0;
 		number_period_used =0;
-		this.count_setDurablity = 0;
 		
 		state = new VehicleNormalState(this);
 	}
@@ -52,7 +50,6 @@ public class mockCounterVehicle implements Vehicle{
 
 	@Override
 	public void setDurability(int durability) {
-		this.count_setDurablity ++;
 	}
 
 	@Override

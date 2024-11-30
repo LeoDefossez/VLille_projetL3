@@ -9,10 +9,18 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	private int dura;
 	private int battery;
 	
+
+	public int count_setDurablity;
+	public int count_setBattery;
+	
 	public MockElectricalVehicle() {
 		dura = 5;
 		battery = 5;
 		state = new VehicleNormalState(this);
+		
+		this.count_setDurablity = 0;
+		this.count_setBattery = 0;
+		
 	}
 	
 	
@@ -49,6 +57,7 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	@Override
 	public void setDurability(int durability) {
 		this.dura = durability;
+		this.count_setDurablity++;
 	}
 
 	@Override
@@ -69,6 +78,7 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	@Override
 	public void setBattery(int battery) {
 		this.battery = battery;
+		this.count_setBattery++;;
 	}
 
 
