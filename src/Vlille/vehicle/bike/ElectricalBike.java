@@ -68,7 +68,7 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 
 	@Override
 	public void setBattery(int battery) {
-		this.battery = Math.max(battery, 0);
+		this.battery = Math.min(this.getMaxBattery(),Math.max(battery, 0));
 		this.state.updateBattery();
 	}
 	

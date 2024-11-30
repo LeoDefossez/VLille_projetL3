@@ -73,7 +73,7 @@ public abstract class AbstractBike implements Bike {
 
 	@Override
 	public void setDurability(int durability) {
-		this.durability = Math.max(durability, 0);
+		this.durability = Math.min(this.getMaxDurability(),Math.max(durability, 0));
 		this.state.updateDurability();
 	}
 	
