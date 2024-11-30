@@ -11,7 +11,6 @@ import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacement;
 import Vlille.exceptions.FullCenterException;
 import Vlille.vehicle.mockCounterVehicle;
-import Vlille.vehicle.vehicleState.vehicleUnusableState.VehicleStolenState;
 
 public abstract class ControlCenterTest {
 	

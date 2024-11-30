@@ -40,4 +40,10 @@ public class MockControlCenter extends ControlCenter {
 		
 	}
 
+	@Override
+	public void reactToAddMaintenanceState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

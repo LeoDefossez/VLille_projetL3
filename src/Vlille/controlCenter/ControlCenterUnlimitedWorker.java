@@ -9,7 +9,6 @@ import Vlille.ControlCenter;
 import Vlille.ReallocationMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
-import Vlille.actor.worker.abstractWorker.Repairer;
 
 /**
  * controlCenterUnlimitedWorker class
@@ -64,6 +63,12 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 
 	@Override
 	public void reactToAddStolenState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void reactToAddMaintenanceState(Vehicle vehicle) {
 		// TODO Auto-generated method stub
 		
 	}

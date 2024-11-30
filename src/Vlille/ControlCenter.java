@@ -327,7 +327,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		if(!(currentVehicles.size() == copy.size())) {
 			for(Vehicle v : copy) {
 				if(! currentVehicles.contains(v)) {
-					v.getVehicleState().changeToStolenState();
+					v.steal();
 				}
 			}
 		}

@@ -28,6 +28,12 @@ public class MockCounterVehicleStateObserver implements VehicleStateObserver {
 		this.count_stolen++;
 	}
 
+	@Override
+	public void reactToAddMaintenanceState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 
 }
