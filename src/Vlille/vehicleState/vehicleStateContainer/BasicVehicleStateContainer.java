@@ -19,6 +19,7 @@ public class BasicVehicleStateContainer extends VehicleStateContainer {
 
 	@Override
 	public void use(int nbPeriod) {
+		super.use(nbPeriod);
 		this.vehicle.setDurability(this.vehicle.getDurability() - nbPeriod);
 	}
 
