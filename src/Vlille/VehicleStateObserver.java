@@ -7,33 +7,21 @@ package Vlille;
 public interface VehicleStateObserver {
 	
 	/**
-	 * Define how the observer react when the state of a vehicle is set to NormalState
+	 * Define how the observer react when a state of a vehicle add a discharged state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactToNormalState(Vehicle vehicle);
+	public void reactAddDischargedState(Vehicle vehicle);
 	
 	/**
-	 * Define how the observer react when the state of a vehicle is set to DischargedState
+	 * Define how the observer react when a state of a vehicle add a broken state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactToDischargedState(Vehicle vehicle);
+	public void reactAddBrokenState(Vehicle vehicle);
 	
 	/**
-	 * Define how the observer react when the state of a vehicle is set to BrokenState
+	 * Define how the observer react when a state of a vehicle add a stolen state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactToBrokenState(Vehicle vehicle);
-	
-	/**
-	 * Define how the observer react when the state of a vehicle is set to StolenState
-	 * @param vehicle the vehicle that has changed state
-	 */
-	public void reactToStolenState(Vehicle vehicle);
-	
-	/**
-	 * Define how the observer react when the state of a vehicle is set to MaintenanceState
-	 * @param vehicle the vehicle that has changed state
-	 */
-	public void reactToMaintenanceState(Vehicle vehicle);
+	public void reactAddStolenState(Vehicle vehicle);
 	
 }
