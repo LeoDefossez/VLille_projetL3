@@ -3,8 +3,7 @@ package Vlille.vehicle.bike;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import Vlille.vehicle.Bike;
-import Vlille.vehicle.VehicleState;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 /**
  * AbstractBike class
@@ -30,7 +29,7 @@ public abstract class AbstractBike implements Bike {
 	/**
 	 * the current State of the Bike
 	 */
-	protected VehicleState state;
+	protected VehicleStateContainer state;
 	
 	
 	/**
@@ -59,7 +58,7 @@ public abstract class AbstractBike implements Bike {
 	
 	
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		return this.state;
 	}
 

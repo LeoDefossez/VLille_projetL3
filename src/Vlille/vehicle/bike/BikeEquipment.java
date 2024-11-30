@@ -2,7 +2,7 @@ package Vlille.vehicle.bike;
 
 import Vlille.Actor;
 import Vlille.vehicle.Bike;
-import Vlille.vehicle.VehicleState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 /**
  * BikeEquipment class
@@ -39,7 +39,7 @@ public class BikeEquipment implements Bike {
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		return this.bike.getVehicleState();
 	}
 

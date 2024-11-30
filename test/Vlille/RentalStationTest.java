@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacement;
 import Vlille.exceptions.FullStationException;
-import Vlille.vehicle.VehicleState;
 import Vlille.vehicle.mockCounterVehicle;
 
 public abstract class RentalStationTest {
