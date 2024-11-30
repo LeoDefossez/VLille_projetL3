@@ -20,6 +20,7 @@ public class ElectricalVehicleStateContainer extends VehicleStateContainer {
 
 	@Override
 	public void use(int nbPeriod) {
+		super.use(nbPeriod);
 		//the vehicle should be electrical
 		ElectricalVehicle v = (ElectricalVehicle) this.vehicle ;
 		v.setBattery(v.getBattery() - nbPeriod);

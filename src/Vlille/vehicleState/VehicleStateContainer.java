@@ -34,6 +34,19 @@ public abstract class VehicleStateContainer implements VehicleState {
 	protected VehicleStateContainer(Vehicle v) {
 		this.vehicle = v;
 		this.observers = new ArrayList<>();
+		this.states =  new ArrayList<>();
+	}
+	
+	@Override
+	public void use(int nbPeriod) throws IllegalArgumentException{
+		if(nbPeriod <= 0) {
+			throw new IllegalArgumentException("the given period is not strictly positive");
+		}
+		
+		
+		for(VehicleState s : this.states) {
+			s.use(nbPeriod);
+		}
 	}
 	
 	
@@ -55,6 +68,9 @@ public abstract class VehicleStateContainer implements VehicleState {
 	@Override
 	public void addObserver(VehicleStateObserver obs) {
 		this.observers.add(obs);
+		for (VehicleState s : this.states) {
+			s.addObserver(obs);
+		}
 	}
 
 	@Override
@@ -89,8 +105,9 @@ public abstract class VehicleStateContainer implements VehicleState {
 	 * @param state, the state to remove from the container
 	 */
 	public void removeState(VehicleState state){
+		List<VehicleState> temp = new ArrayList<>(this.states);
 		
-		for(VehicleState s : this.states) {
+		for(VehicleState s : temp) {
 			if(s.equals(state)) {
 				this.states.remove(s);
 			}
