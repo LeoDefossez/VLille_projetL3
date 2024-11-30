@@ -1,7 +1,9 @@
 package Vlille.vehicleState.vehicleStateContainer;
 
 import Vlille.Vehicle;
+import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.electricalVehicleState.DischargedVehicleState;
 
 /**
  * container of electrical vehicles states
@@ -14,25 +16,25 @@ public class ElectricalVehicleStateContainer extends VehicleStateContainer {
 	 */
 	public ElectricalVehicleStateContainer(Vehicle v) {
 		super(v);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public void use(int nbPeriod) {
-		// TODO Auto-generated method stub
-
+		//the vehicle should be electrical
+		ElectricalVehicle v = (ElectricalVehicle) this.vehicle ;
+		v.setBattery(v.getBattery() - nbPeriod);
 	}
 
 	@Override
 	public void updateDurability() {
-		// TODO Auto-generated method stub
-
+		// Nothing
 	}
 
 	@Override
 	public void updateBattery() {
-		// TODO Auto-generated method stub
-
+		if(((ElectricalVehicle) this.vehicle).getBattery() == 0) {
+			this.vehicle.getVehicleState().addState(new DischargedVehicleState(this.vehicle));
+		}
 	}
 	
 	@Override
