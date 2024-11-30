@@ -3,7 +3,6 @@ package Vlille.vehicle.bike;
 import Vlille.Actor;
 import Vlille.vehicle.Bike;
 import Vlille.vehicleState.VehicleStateContainer;
-import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 /**
  * BikeEquipment class
