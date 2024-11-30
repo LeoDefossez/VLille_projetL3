@@ -43,7 +43,7 @@ public class MockUnusableVehicleState implements VehicleState {
 	}
 
 	@Override
-	public List<VehicleStateObserver> getObserver() {
+	public List<VehicleStateObserver> getObservers() {
 		return null;
 	}
 

@@ -54,7 +54,7 @@ public abstract class VehicleStateContainer implements VehicleState {
 	}
 
 	@Override
-	public List<VehicleStateObserver> getObserver() {
+	public List<VehicleStateObserver> getObservers() {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -85,4 +85,6 @@ public abstract class VehicleStateContainer implements VehicleState {
 		//TODO
 		return false;
 	}
+	
+	
 }

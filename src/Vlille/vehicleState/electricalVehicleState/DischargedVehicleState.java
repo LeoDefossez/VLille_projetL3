@@ -66,7 +66,7 @@ public class DischargedVehicleState implements ElectricalVehicleState {
 	}
 
 	@Override
-	public List<VehicleStateObserver> getObserver() {
+	public List<VehicleStateObserver> getObservers() {
 		// TODO Auto-generated method stub
 		return null;
 	}

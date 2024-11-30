@@ -63,7 +63,7 @@ public class BrokenVehicleState implements BasicVehicleState {
 	}
 
 	@Override
-	public List<VehicleStateObserver> getObserver() {
+	public List<VehicleStateObserver> getObservers() {
 		// TODO Auto-generated method stub
 		return null;
 	}
