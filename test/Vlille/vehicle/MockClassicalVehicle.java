@@ -2,8 +2,8 @@ package Vlille.vehicle;
 
 import Vlille.Actor;
 import Vlille.Vehicle;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
 
 public class MockClassicalVehicle implements Vehicle {
 
@@ -12,7 +12,7 @@ public class MockClassicalVehicle implements Vehicle {
 	
 	public MockClassicalVehicle() {
 		dura = 5;
-		state = new VehicleNormalState(this);
+		state = new BasicVehicleStateContainer(this);
 	}
 	
 	@Override

@@ -3,6 +3,7 @@ package Vlille.vehicle;
 import Vlille.Actor;
 import Vlille.Vehicle;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
 
 public class mockCounterVehicle implements Vehicle{
 	
@@ -14,7 +15,7 @@ public class mockCounterVehicle implements Vehicle{
 		count_accept = 0;
 		number_period_used =0;
 		
-		state = new VehicleNormalState(this);
+		state = new BasicVehicleStateContainer(this);
 	}
 	
 	@Override

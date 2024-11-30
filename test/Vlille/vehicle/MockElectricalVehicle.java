@@ -2,6 +2,8 @@ package Vlille.vehicle;
 
 import Vlille.Actor;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.ElectricalVehicleStateContainer;
 
 public class MockElectricalVehicle implements ElectricalVehicle {
 
@@ -14,9 +16,10 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	public int count_setBattery;
 	
 	public MockElectricalVehicle() {
-		dura = 5;
-		battery = 5;
-		state = new VehicleNormalState(this);
+		this.dura = 5;
+		this.battery = 5;
+		this.state = new BasicVehicleStateContainer(this);
+		this.state.addState(new ElectricalVehicleStateContainer(this));
 		
 		this.count_setDurablity = 0;
 		this.count_setBattery = 0;
