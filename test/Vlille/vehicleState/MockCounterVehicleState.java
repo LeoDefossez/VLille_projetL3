@@ -29,7 +29,7 @@ public class MockCounterVehicleState implements VehicleState {
 	
 	@Override
 	public boolean isUsable() {
-		return true;
+		return false;
 	}
 
 	@Override

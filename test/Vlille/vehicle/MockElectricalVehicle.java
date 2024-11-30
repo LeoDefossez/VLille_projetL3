@@ -59,8 +59,9 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 
 	@Override
 	public void setDurability(int durability) {
-		this.dura = durability;
+		this.dura = Math.max(0, durability);
 		this.count_setDurablity++;
+		this.state.updateDurability();
 	}
 
 	@Override
@@ -80,8 +81,9 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 
 	@Override
 	public void setBattery(int battery) {
-		this.battery = battery;
+		this.battery = Math.max(0, battery);
 		this.count_setBattery++;;
+		this.state.updateBattery();
 	}
 
 
@@ -95,5 +97,9 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	public void steal() {
 		// TODO Auto-generated method stub
 		
+	}
+	
+	public void setVehicleState(VehicleStateContainer state) {
+		this.state = state;
 	}
 }
