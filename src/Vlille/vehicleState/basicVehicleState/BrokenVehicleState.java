@@ -73,5 +73,13 @@ public class BrokenVehicleState implements BasicVehicleState {
 		// TODO Auto-generated method stub
 		
 	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof BrokenVehicleState)) {
+			return false;
+		}
+		return true;
+	}
 
 }

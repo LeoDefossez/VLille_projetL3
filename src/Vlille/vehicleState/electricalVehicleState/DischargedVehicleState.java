@@ -74,7 +74,14 @@ public class DischargedVehicleState implements ElectricalVehicleState {
 	@Override
 	public void reactToAdd() {
 		// TODO Auto-generated method stub
-		
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof DischargedVehicleState)) {
+			return false;
+		}
+		return true;
 	}
 
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
 import Vlille.vehicleState.BasicVehicleState;
+import Vlille.vehicleState.vehicleStateContainer.ElectricalVehicleStateContainer;
 
 /**
  * StolenVehicleState class
@@ -76,5 +77,13 @@ public class StolenVehicleState implements BasicVehicleState {
 		// TODO Auto-generated method stub
 		
 	}
-
+	
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof StolenVehicleState)) {
+			return false;
+		}
+		return true;
+	}
 }

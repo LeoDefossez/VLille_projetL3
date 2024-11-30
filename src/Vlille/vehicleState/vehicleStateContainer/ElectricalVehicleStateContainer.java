@@ -34,5 +34,13 @@ public class ElectricalVehicleStateContainer extends VehicleStateContainer {
 		// TODO Auto-generated method stub
 
 	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof ElectricalVehicleStateContainer)) {
+			return false;
+		}
+		return true;
+	}
 
 }

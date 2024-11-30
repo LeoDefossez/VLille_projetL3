@@ -2,6 +2,7 @@ package Vlille.vehicleState.vehicleStateContainer;
 
 import Vlille.Vehicle;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.electricalVehicleState.DischargedVehicleState;
 
 /**
  * container of basic vehicles states
@@ -33,6 +34,14 @@ public class BasicVehicleStateContainer extends VehicleStateContainer {
 	public void updateBattery() {
 		// TODO Auto-generated method stub
 
+	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof BasicVehicleStateContainer)) {
+			return false;
+		}
+		return true;
 	}
 
 }
