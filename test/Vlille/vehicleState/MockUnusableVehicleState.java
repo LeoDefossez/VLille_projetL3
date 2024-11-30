@@ -10,11 +10,13 @@ public class MockUnusableVehicleState implements VehicleState {
 	
 	public int count_AddObserver;
 	public int count_use;
+	public int count_reactTo;
 	
 	
 	public MockUnusableVehicleState() {
 		this.count_AddObserver = 0;
 		this.count_use = 0;
+		this.count_reactTo = 0;
 	}
 	
 	@Override
@@ -48,6 +50,11 @@ public class MockUnusableVehicleState implements VehicleState {
 	@Override
 	public List<VehicleStateObserver> getObservers() {
 		return null;
+	}
+
+	@Override
+	public void reactToAdd() {
+		this.count_reactTo++;
 	}
 
 }

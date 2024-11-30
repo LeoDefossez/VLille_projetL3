@@ -48,4 +48,9 @@ public interface VehicleState {
 	 */
 	public List<VehicleStateObserver> getObservers();
 	
+	/**
+	 * define the react method that the state will use to notify the observer when being added to a vehicle
+	 */
+	public void reactToAdd();
+	
 }

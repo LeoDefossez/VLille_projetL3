@@ -71,4 +71,10 @@ public class DischargedVehicleState implements ElectricalVehicleState {
 		return null;
 	}
 
+	@Override
+	public void reactToAdd() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

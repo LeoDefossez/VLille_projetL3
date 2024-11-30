@@ -71,4 +71,10 @@ public class StolenVehicleState implements BasicVehicleState {
 		return null;
 	}
 
+	@Override
+	public void reactToAdd() {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

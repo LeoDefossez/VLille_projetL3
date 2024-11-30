@@ -59,6 +59,11 @@ public abstract class VehicleStateContainer implements VehicleState {
 		return null;
 	}
 	
+	@Override
+	public void reactToAdd() {
+		//TODO
+	}
+	
 	/**
 	 * add the given state to the container
 	 * @param state, the state to add in the container

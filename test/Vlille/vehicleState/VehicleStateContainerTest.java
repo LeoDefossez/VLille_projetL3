@@ -72,4 +72,15 @@ public abstract class VehicleStateContainerTest {
 		assertEquals(count +1 , state.count_use);
 	}
 	
+	@Test
+	public void testAddStateUseReactToAddMethod() {
+		MockUnusableVehicleState state = new MockUnusableVehicleState();
+		
+		int count = state.count_reactTo; 
+		
+		this.container.addState(state);
+		
+		assertEquals(count +1 , state.count_reactTo);
+	}
+	
 }
