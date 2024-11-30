@@ -68,5 +68,13 @@ public class MockCounterVehicleState implements VehicleState {
 	public void reactToAdd() {
 		this.count_reactTo ++;
 	}
+	
+	@Override
+	public boolean equals(Object o) {
+		if(! (o instanceof MockCounterVehicleState)) {
+			return false;
+		}
+		return true;
+	}
 
 }

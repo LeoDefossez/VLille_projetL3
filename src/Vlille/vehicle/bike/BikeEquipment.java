@@ -71,7 +71,7 @@ public class BikeEquipment implements Bike {
 
 	@Override
 	public boolean isDecoration(Bike bike) {
-		return this.bike.isDecoration(bike);
+		return this.bike.isDecoration(bike) || bike.isDecoration(this.bike);
 	}
 
 	
@@ -81,7 +81,7 @@ public class BikeEquipment implements Bike {
 			return false;
 		}
 		Bike b = (Bike) o;
-		return b == this || this.isDecoration(b);
+		return b == this || b.isDecoration(this);
 	}
 	
 	

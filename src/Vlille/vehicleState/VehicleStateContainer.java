@@ -83,13 +83,31 @@ public abstract class VehicleStateContainer implements VehicleState {
 		// Nothing
 	}
 	
+	@Override
+	public void updateDurability() {
+		List<VehicleState> temp = new ArrayList<>(this.states);
+		for(VehicleState s : temp) {
+			s.updateDurability();
+		}
+	}
+	
+	@Override
+	public void updateBattery() {
+		List<VehicleState> temp = new ArrayList<>(this.states);
+		for(VehicleState s : temp) {
+			s.updateBattery();
+		}
+	}
+	
+	
+	
 	/**
 	 * add the given state to the container
 	 * @param state, the state to add in the container
 	 * @throws IllegalArgumentException iff the vehicle of the given do not correspond to the vehicle of this state
 	 */
 	public void addState(VehicleState state) throws IllegalArgumentException{
-		if(! this.vehicle.equals(state.getVehicle())) {
+		if(! state.getVehicle().equals(this.vehicle)) {
 			throw new IllegalArgumentException("the vehicle of the given state is not the same as the vehicle of this state");
 		}
 		

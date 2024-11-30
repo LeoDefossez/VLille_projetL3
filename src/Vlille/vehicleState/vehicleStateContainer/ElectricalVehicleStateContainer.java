@@ -28,11 +28,12 @@ public class ElectricalVehicleStateContainer extends VehicleStateContainer {
 
 	@Override
 	public void updateDurability() {
-		// Nothing
+		super.updateDurability();
 	}
 
 	@Override
 	public void updateBattery() {
+		super.updateBattery();
 		if(((ElectricalVehicle) this.vehicle).getBattery() == 0) {
 			this.vehicle.getVehicleState().addState(new DischargedVehicleState(this.vehicle));
 		}

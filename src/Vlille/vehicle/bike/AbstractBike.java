@@ -54,6 +54,10 @@ public abstract class AbstractBike implements Bike {
 
 	@Override
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
+		if(! this.isUsable()) {
+			throw new IllegalStateException("the vehicle is not usable");
+		}
+		
 		//Exceptions will be throws in the method use of VehicleState
 		this.state.use(nbPeriod);
 	}
@@ -82,7 +86,7 @@ public abstract class AbstractBike implements Bike {
 	
 	@Override
 	public boolean isDecoration(Bike bike) {
-		return this.equals(bike);
+		return this.equals(bike) || bike.isDecoration(this);
 	}
 	
 	@Override

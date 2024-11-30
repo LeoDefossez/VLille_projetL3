@@ -25,6 +25,7 @@ public class BasicVehicleStateContainer extends VehicleStateContainer {
 
 	@Override
 	public void updateDurability() {
+		super.updateDurability();
 		if(this.vehicle.getDurability() == 0) {
 			this.vehicle.getVehicleState().addState(new BrokenVehicleState(this.vehicle));
 		}
@@ -32,7 +33,7 @@ public class BasicVehicleStateContainer extends VehicleStateContainer {
 
 	@Override
 	public void updateBattery() {
-		// Nothing
+		super.updateBattery();
 	}
 	
 	@Override
