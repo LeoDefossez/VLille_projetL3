@@ -4,6 +4,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import Vlille.vehicle.Bike;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
 
 /**
  * AbstractBike class
@@ -39,7 +40,7 @@ public abstract class AbstractBike implements Bike {
 	 */
 	protected AbstractBike() {
 		this.durability = this.getMaxDurability();
-		this.state = new VehicleNormalState(this);
+		this.state = new BasicVehicleStateContainer(this);
 
 		this.id = counter.incrementAndGet();
 	}
