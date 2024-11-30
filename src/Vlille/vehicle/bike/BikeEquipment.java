@@ -3,6 +3,7 @@ package Vlille.vehicle.bike;
 import Vlille.Actor;
 import Vlille.vehicle.Bike;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 /**
  * BikeEquipment class
@@ -31,6 +32,11 @@ public class BikeEquipment implements Bike {
 	@Override
 	public void use(int nbPeriod){
 		this.bike.use(nbPeriod);
+	}
+	
+	@Override
+	public void steal() {
+		this.bike.steal();
 	}
 	
 	@Override

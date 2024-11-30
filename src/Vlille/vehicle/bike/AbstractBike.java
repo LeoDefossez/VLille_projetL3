@@ -4,6 +4,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import Vlille.vehicle.Bike;
 import Vlille.vehicleState.VehicleStateContainer;
+import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 import Vlille.vehicleState.vehicleStateContainer.BasicVehicleStateContainer;
 
 /**
@@ -55,6 +56,11 @@ public abstract class AbstractBike implements Bike {
 	public void use(int nbPeriod) throws IllegalArgumentException, IllegalStateException{
 		//Exceptions will be throws in the method use of VehicleState
 		this.state.use(nbPeriod);
+	}
+	
+	@Override
+	public void steal() {
+		this.state.addState(new StolenVehicleState(this));
 	}
 	
 	
