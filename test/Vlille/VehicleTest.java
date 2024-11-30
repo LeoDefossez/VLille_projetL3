@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicleState.MockCounterVehicleState;
+import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 public abstract class VehicleTest {
 	
@@ -104,6 +105,13 @@ public abstract class VehicleTest {
 	public void testSetDurbilityIsMinimumZero() {
 		this.vehicle.setDurability(-1);
 		assertEquals(this.vehicle.getDurability(), 0);
+	}
+	
+	@Test
+	public void testStealAddTheStolenState() {
+		this.vehicle.steal();
+		
+		assertTrue(this.vehicle.getVehicleState().containState(new StolenVehicleState(this.vehicle)));
 	}
 	
 }
