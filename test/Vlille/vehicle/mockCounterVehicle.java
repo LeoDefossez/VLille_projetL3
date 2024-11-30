@@ -2,17 +2,20 @@ package Vlille.vehicle;
 
 import Vlille.Actor;
 import Vlille.Vehicle;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 public class mockCounterVehicle implements Vehicle{
 	
 	public int count_accept;
 	public int number_period_used;
-	private VehicleState state;
+	public int count_setDurablity;
+	private VehicleStateContainer state;
 	
 	public mockCounterVehicle(){
 		count_accept = 0;
 		number_period_used =0;
+		this.count_setDurablity = 0;
+		
 		state = new VehicleNormalState(this);
 	}
 	
@@ -33,7 +36,7 @@ public class mockCounterVehicle implements Vehicle{
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		return state;
 	}
 
@@ -49,6 +52,7 @@ public class mockCounterVehicle implements Vehicle{
 
 	@Override
 	public void setDurability(int durability) {
+		this.count_setDurablity ++;
 	}
 
 	@Override
@@ -56,10 +60,6 @@ public class mockCounterVehicle implements Vehicle{
 		return 0;
 	}
 
-	@Override
-	public void setVehicleState(VehicleState s) throws IllegalArgumentException {
-		this.state = s;
-	}
 
 	@Override
 	public int getId() {

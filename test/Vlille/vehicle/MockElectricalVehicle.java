@@ -1,11 +1,11 @@
 package Vlille.vehicle;
 
 import Vlille.Actor;
-import Vlille.vehicle.vehicleState.vehicleUsableState.VehicleNormalState;
+import Vlille.vehicleState.VehicleStateContainer;
 
 public class MockElectricalVehicle implements ElectricalVehicle {
 
-	private VehicleState state;
+	private VehicleStateContainer state;
 	private int dura;
 	private int battery;
 	
@@ -32,12 +32,8 @@ public class MockElectricalVehicle implements ElectricalVehicle {
 	}
 
 	@Override
-	public VehicleState getVehicleState() {
+	public VehicleStateContainer getVehicleState() {
 		return this.state;
-	}
-	
-	public void setVehicleState(VehicleState s) {
-		this.state = s;
 	}
 
 	@Override
