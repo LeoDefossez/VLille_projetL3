@@ -1,6 +1,7 @@
 package Vlille.controlCenter;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -19,7 +20,7 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 	/**
 	 * the vehicle currently under maintenance
 	 */
-	protected Map<Vehicle,Worker> underMaintenanceVehicles;
+	protected Map<Vehicle,List<Worker>> underMaintenanceVehicles;
 	
 	
 	/**
@@ -34,45 +35,38 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 	@Override
 	protected void applyWorkerEffects() {
 		//using a copy to make sure there is no interference on the used map when changing the state of a vehicle
-		Map<Vehicle,Worker> copy = new HashMap<>(this.underMaintenanceVehicles);
-		for(Entry<Vehicle, Worker> entry : copy.entrySet()) {
-			int period = entry.getValue().actOnVehicle(entry.getKey());
+		Map<Vehicle,List<Worker>> copy = new HashMap<>(this.underMaintenanceVehicles);
+		for(Entry<Vehicle, List<Worker>> entry : copy.entrySet()) {
+			int period = entry.getValue().get(0).actOnVehicle(entry.getKey());
+			//if the period is zero, remove the first worker
 			if (period == 0) {
-				entry.getKey().getVehicleState().changeToNormalState();
+				Vehicle key = entry.getKey();
+				this.underMaintenanceVehicles.get(key).remove(0);
+				//if no more worker on the vehicle, remove the vehicle from the vehicle underMaintenance
+				if(this.underMaintenanceVehicles.get(key).size() == 0) {
+					this.underMaintenanceVehicles.remove(key);
+				}
 			}
 		}
 	}
 
 	@Override
-	public void reactToNormalState(Vehicle vehicle) {
-		Map<Vehicle,Worker> copy = new HashMap<>(this.underMaintenanceVehicles);
-		for(Vehicle v : copy.keySet()) {
-			if(v.equals(vehicle)) {
-				this.underMaintenanceVehicles.remove(v);
-			}
-		}
+	public void reactToAddDischargedState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	@Override
-	public void reactToDischargedState(Vehicle vehicle) {
-		//Nothing
-		//here we just let the bike recharges itself (hoping it is on an emplacement that can recharges it) 
+	public void reactToAddBrokenState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	@Override
-	public void reactToBrokenState(Vehicle vehicle) {
-		this.underMaintenanceVehicles.put(vehicle, new Repairer());
-		vehicle.getVehicleState().changeToMaintenanceState();
+	public void reactToAddStolenState(Vehicle vehicle) {
+		// TODO Auto-generated method stub
+		
 	}
 
-	@Override
-	public void reactToStolenState(Vehicle vehicle) {
-		this.removeVehicle(vehicle);
-	}
-
-	@Override
-	public void reactToMaintenanceState(Vehicle vehicle) {
-		//Nothing
-	}
 
 }

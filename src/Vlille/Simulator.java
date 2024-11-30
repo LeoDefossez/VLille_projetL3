@@ -246,22 +246,22 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 	}
 
 	@Override
-	public void reactAddDischargedState(Vehicle vehicle) {
+	public void reactToAddDischargedState(Vehicle vehicle) {
 		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has enter a discharged state" );
 	}
 
 	@Override
-	public void reactAddBrokenState(Vehicle vehicle) {
+	public void reactToAddBrokenState(Vehicle vehicle) {
 		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has enter a broken state" );
 	}
 
 	@Override
-	public void reactAddStolenState(Vehicle vehicle) {
+	public void reactToAddStolenState(Vehicle vehicle) {
 		this.displayer.display("the vehicle : " + vehicle.vehicleSpecificity() + " has enter a stolen state" );
 	}
 
 	@Override
-	public void reactAddMaintenanceState(Vehicle vehicle) {
+	public void reactToAddMaintenanceState(Vehicle vehicle) {
 		// Nothing
 	}
 	

@@ -74,7 +74,7 @@ public class DischargedVehicleState implements ElectricalVehicleState {
 	@Override
 	public void reactToAdd() {
 		for(VehicleStateObserver obs : this.observers) {
-			obs.reactAddDischargedState(vehicle);
+			obs.reactToAddDischargedState(vehicle);
 		}
 	}
 	

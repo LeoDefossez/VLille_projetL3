@@ -10,24 +10,24 @@ public interface VehicleStateObserver {
 	 * Define how the observer react when a state of a vehicle add a discharged state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactAddDischargedState(Vehicle vehicle);
+	public void reactToAddDischargedState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when a state of a vehicle add a broken state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactAddBrokenState(Vehicle vehicle);
+	public void reactToAddBrokenState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when a state of a vehicle add a stolen state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactAddStolenState(Vehicle vehicle);
+	public void reactToAddStolenState(Vehicle vehicle);
 	
 	/**
 	 * Define how the observer react when a state of a vehicle add a maintenance state
 	 * @param vehicle the vehicle that has changed state
 	 */
-	public void reactAddMaintenanceState(Vehicle vehicle);
+	public void reactToAddMaintenanceState(Vehicle vehicle);
 	
 }

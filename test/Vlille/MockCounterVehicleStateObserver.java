@@ -13,18 +13,18 @@ public class MockCounterVehicleStateObserver implements VehicleStateObserver {
 	}
 
 	@Override
-	public void reactAddDischargedState(Vehicle vehicle) {
+	public void reactToAddDischargedState(Vehicle vehicle) {
 		this.count_discharged++;
 	}
 
 	@Override
-	public void reactAddBrokenState(Vehicle vehicle) {
+	public void reactToAddBrokenState(Vehicle vehicle) {
 		this.count_broken++;
 	}
 	
 
 	@Override
-	public void reactAddStolenState(Vehicle vehicle) {
+	public void reactToAddStolenState(Vehicle vehicle) {
 		this.count_stolen++;
 	}
 
