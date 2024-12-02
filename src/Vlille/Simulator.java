@@ -78,6 +78,20 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 	}
 	
 	/**
+	 * Returns all vehicle that are currently known to be alone in the stations, and the duration
+	 * Does not uses the verify method, hence the vehicle returned are the last known vehicle to be alone since the last verification
+	 * @return all vehicle that are currently known to be alone in the stations, and the duration
+	 */
+	public List<MutableTuple<Vehicle,Integer>> getAloneVehicles(){
+		List<MutableTuple<Vehicle,Integer>> res = new ArrayList<>();
+		for (RentalStation s : this.stationWithOneVehicle.keySet()) {
+			res.add(this.stationWithOneVehicle.get(s));
+		}
+		return res;
+	}
+	
+	
+	/**
 	 * simulate a entire period of the simulation
 	 */
 	public void simulateOnePeriod() {
@@ -101,16 +115,6 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 		}
 		this.displayer.display("-".repeat(20));
 		
-		//test
-		int count = this.vehiclesInUse.size();
-		for(RentalStation s : this.center.getStations()) {
-			count += s.getVehicles().size();
-		}
-		
-		if(count != this.center.getVehicles().size()) {
-			throw new IllegalStateException("some vehicles disapeared here");
-		}
-		
 	}
 	
 	/**
@@ -128,7 +132,7 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 	 * which one of them only have one vehicle, and remember it
 	 * if a same vehicle is left alone for too long, the simulation steal it
 	 */
-	private void verifyStationWithOneVehicle() {
+	public void verifyStationWithOneVehicle() {
 		Map<RentalStation, MutableTuple<Vehicle,Integer>> temp = this.stationWithOneVehicle;
 		this.stationWithOneVehicle = new HashMap<>();
 		List<RentalStation> stations = this.center.getStations();
@@ -137,7 +141,7 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 			if(s.numberUsedSlots() == 1) {
 				Vehicle v = s.getVehicles().get(0);
 				//verify if the vehicle is the same as the one from the last period
-				if(temp.containsKey(s) && temp.get(s).getFirst() == v) {
+				if(temp.containsKey(s) && temp.get(s).getFirst().equals(v)) {
 					// if the vehicle can be robbed, robbing it
 					if(temp.get(s).getSecond() == INTERVAL_FOR_ROBBING - 1 ) {
 						s.removeVehicle(v);
