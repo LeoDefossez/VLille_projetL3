@@ -74,10 +74,25 @@ De plus il permet alors d'ajouter simplement de nouveau états, comme énnoncé 
 Il permet aussi d'ajouter facilement des véhicules avec de nouvelles spécifications, en ajoutant alors un nouveau conteneur, et sans modifier les états déjà existants.
 
 ### strategy
-On 
+Ce pattern as été appliquer sur les methodes de redistribution.  
+
+Les methodes de redistribution pouvant changées indépendemment du centre de controle, et celle-ci représentant uniquement différentes manières de réalisé un algorithme.  
+On se rend compte que cette définition colle parfaitement au pattern de strategy.  
+ 
+L'application de celui ci permet au centre de controle de choisir sa methode de redistribution, et nous pouvons choisir de modifier sa methode de redistribution sans créer un nouveau centre de controle.  
+
+De plus dans le sujet il nous est proposé de faire une methode de redistribution round robin, ici on as opter pour une methode random, ce pattern permet alors d'ajouter simplement cette methode de redistribution sans modification de code.  
+(par manque de temps on as implémenter que la methode de random)  
 
 
 ### observer
+Ce pattern à été appliquer sur deux classes différentes.  
+
+#### observer sur les stations
+Cet observer permet aux station de notifier les classes nécessitant l'information, sur le fait qu'un véhicule ait été louer, ou déposer dans une station.  
+
+Dans notre cas le centre de controle est observeur de ses stations, cela lui permet de savoir quels véhicules sont actuellement louer, et il peut alors en déduire si des vols on était fait. Il utilise aussi ces informations dans le but de compter la durée des emprunts de ces véhicules.  aOn l'utilisera aussi pour la classe simulateur pour display des informations pertienente (simulateur développer dans la partie ["notes particulières"](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/rendu.md?ref_type=heads#notes-particuli%C3%A8res)).  
+
 
 
 ## principes SOLID
@@ -88,7 +103,7 @@ pricipe -> respect?
 - I
 - D
 
-## notes particulières
+## notes particulièress
 - actor : problème pour le dependency inversion principle -> mis en place pour eviter la duplication du code
 - beaucoup d'exceptions pour verifier les cas imprévus
 - emplacement de véhicules
