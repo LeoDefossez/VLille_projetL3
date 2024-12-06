@@ -14,14 +14,14 @@ import Vlille.vehicle.MockClassicalVehicle;
 
 public abstract class ReallocationMethodTest {
 	
-	ReallocationMethod method;
+	RedistributionMethod method;
 	
 	@BeforeEach
 	public void before() {
 		this.method = this.createMethod();
 	}
 
-	protected abstract ReallocationMethod createMethod();
+	protected abstract RedistributionMethod createMethod();
 	
 	protected MockRentalStation createMockRentalStation(String id, int toAdd) {
 		VehicleEmplacement[] slots = new VehicleEmplacement[toAdd];

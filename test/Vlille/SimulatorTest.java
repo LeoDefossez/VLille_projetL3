@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.controlCenter.ControlCenterUnlimitedWorker;
 import Vlille.displayer.TerminalDisplayer;
-import Vlille.reallocationMethod.ReallocationRandom;
+import Vlille.redistributionMethod.RedistributionRandom;
 import Vlille.rentalStation.RentalStationALLInOne;
 import Vlille.vehicle.MockClassicalVehicle;
 
@@ -20,7 +20,7 @@ public class SimulatorTest {
 	
 	@BeforeEach
 	public void before() {
-		this.center = new ControlCenterUnlimitedWorker(new ReallocationRandom());
+		this.center = new ControlCenterUnlimitedWorker(new RedistributionRandom());
 		this.sim = new Simulator(this.center,new TerminalDisplayer());
 	}
 	

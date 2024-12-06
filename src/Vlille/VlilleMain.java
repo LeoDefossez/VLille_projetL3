@@ -2,7 +2,7 @@ package Vlille;
 
 import Vlille.controlCenter.ControlCenterUnlimitedWorker;
 import Vlille.displayer.TerminalDisplayer;
-import Vlille.reallocationMethod.ReallocationRandom;
+import Vlille.redistributionMethod.RedistributionRandom;
 import Vlille.rentalStation.RentalStationALLInOne;
 import Vlille.vehicle.bike.ClassicalBike;
 import Vlille.vehicle.bike.ElectricalBike;
@@ -19,7 +19,7 @@ public class VlilleMain {
 	 * @param args all arguments for the main class
 	 */
 	public static void main(String[] args) {
-		ReallocationMethod reacMethod = new ReallocationRandom();
+		RedistributionMethod reacMethod = new RedistributionRandom();
 		ControlCenter center = new ControlCenterUnlimitedWorker(reacMethod);
 		Displayer displayer = new TerminalDisplayer();
 		

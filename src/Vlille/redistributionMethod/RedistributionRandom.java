@@ -1,29 +1,29 @@
-package Vlille.reallocationMethod;
+package Vlille.redistributionMethod;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import Vlille.ReallocationMethod;
+import Vlille.RedistributionMethod;
 import Vlille.RentalStation;
 import Vlille.Vehicle;
 import java.util.Random;
 
 /**
- * ReallocationRandom class
+ * RedistributionRandom class
  * implements the reallocation method using a randomized approach
  */
-public class ReallocationRandom implements ReallocationMethod {
+public class RedistributionRandom implements RedistributionMethod {
 	
 	/**
-	 * Constructor of ReallocationRandom
+	 * Constructor of RedistributionRandom
 	 * A reallocation method using a randomized approach
 	 */
-	public ReallocationRandom() {
+	public RedistributionRandom() {
 		//Nothing
 	}
 	
 	@Override
-	public void reallocateVehicles(List<RentalStation> l) {
+	public void redistributeVehicles(List<RentalStation> l) {
 		List<Vehicle> temp;
 		List<Vehicle> vehicles = new ArrayList<>();
 		//making a copy to make sure the suppression of stations don't impact the control center

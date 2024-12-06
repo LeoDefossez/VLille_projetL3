@@ -2,7 +2,7 @@ package Vlille;
 
 import java.util.List;
 
-public class MockReallocationMethod implements ReallocationMethod {
+public class MockReallocationMethod implements RedistributionMethod {
 	
 	int count_reallocate;
 	
@@ -11,7 +11,7 @@ public class MockReallocationMethod implements ReallocationMethod {
 	}
 	
 	@Override
-	public void reallocateVehicles(List<RentalStation> l) {
+	public void redistributeVehicles(List<RentalStation> l) {
 		this.count_reallocate++;
 
 	}

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import Vlille.ControlCenter;
-import Vlille.ReallocationMethod;
+import Vlille.RedistributionMethod;
 import Vlille.Vehicle;
 import Vlille.actor.Worker;
 import Vlille.actor.worker.abstractWorker.Repairer;
@@ -29,7 +29,7 @@ public class ControlCenterUnlimitedWorker extends ControlCenter {
 	 * Constructor of controlCenter with unlimited workers
 	 * @param reacMethod the method used to reallocate vehicles in between stations
 	 */
-	public ControlCenterUnlimitedWorker(ReallocationMethod reacMethod) {
+	public ControlCenterUnlimitedWorker(RedistributionMethod reacMethod) {
 		super(reacMethod);
 		this.underMaintenanceVehicles = new HashMap<>();
 	}

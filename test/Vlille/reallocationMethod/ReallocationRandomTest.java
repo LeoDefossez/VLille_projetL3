@@ -1,13 +1,14 @@
 package Vlille.reallocationMethod;
 
-import Vlille.ReallocationMethod;
+import Vlille.RedistributionMethod;
+import Vlille.redistributionMethod.RedistributionRandom;
 import Vlille.ReallocationMethodTest;
 
 public class ReallocationRandomTest extends ReallocationMethodTest {
 
 	@Override
-	protected ReallocationMethod createMethod() {
-		return new ReallocationRandom();
+	protected RedistributionMethod createMethod() {
+		return new RedistributionRandom();
 	}
 
 

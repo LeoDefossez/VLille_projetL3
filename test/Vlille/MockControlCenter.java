@@ -5,7 +5,7 @@ public class MockControlCenter extends ControlCenter {
 	public int count_applyWorker;
 	public int count_applyPeriod;
 	
-	public MockControlCenter(ReallocationMethod reacMethod) {
+	public MockControlCenter(RedistributionMethod reacMethod) {
 		super(reacMethod);
 		this.count_applyWorker = 0;
 		this.count_applyPeriod = 0;

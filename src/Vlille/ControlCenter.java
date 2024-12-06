@@ -39,7 +39,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	/**
 	 * the method used to reallocate vehicles in between stations
 	 */
-	protected ReallocationMethod reacMethod;
+	protected RedistributionMethod redistributionMethod;
 	
 	/**
 	 * the number max of vehicle the control center can manage
@@ -68,12 +68,12 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	
 	/**
 	 * constructor of ControlCenter
-	 * @param reacMethod the method used to reallocate vehicles in between stations
+	 * @param redistributionMethod the method used to reallocate vehicles in between stations
 	 */
-	protected ControlCenter(ReallocationMethod reacMethod) {
+	protected ControlCenter(RedistributionMethod redistributionMethod) {
 		this.vehicles = new ArrayList<>();
 		this.stations = new ArrayList<>();
-		this.reacMethod = reacMethod;
+		this.redistributionMethod = redistributionMethod;
 		this.currentCapacity = 0;
 		this.currentUsedCapacity = 0;
 		this.rentedVehicles = new HashMap<>();
@@ -82,19 +82,19 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 	}
 	
 	/**
-	 * set a new ReallocationMethod to the center
-	 * @param reacMethod the new ReallocationMethod
+	 * set a new RedistributionMethod to the center
+	 * @param redistributionMethod the new ReallocationMethod
 	 */
-	public void setReallocationMethod(ReallocationMethod reacMethod) {
-		this.reacMethod = reacMethod;
+	public void setRedistributionMethod(RedistributionMethod redistributionMethod) {
+		this.redistributionMethod = redistributionMethod;
 	}
 	
 	/**
 	 * Returns the current ReallocationMethod of the center
 	 * @return the current ReallocationMethod of the center
 	 */
-	public ReallocationMethod getReallocationMethod() {
-		return this.reacMethod;
+	public RedistributionMethod getRedistributionMethod() {
+		return this.redistributionMethod;
 	}
 	
 	
@@ -108,7 +108,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 			throw new FullCenterException("the center can't manage more vehicle, not enough stations");
 		}
 		this.vehicles.add(vehicle);
-		this.reacMethod.insertVehicle(vehicle, stations);
+		this.redistributionMethod.insertVehicle(vehicle, stations);
 		this.currentUsedCapacity++;
 		vehicle.getVehicleState().addObserver(this);
 	}
@@ -209,7 +209,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		
 		// Redistribution of the left vehicles
 		for(Vehicle v : temp_vehicles) {
-			this.reacMethod.insertVehicle(v, this.stations);
+			this.redistributionMethod.insertVehicle(v, this.stations);
 		}
 	
 	}
@@ -348,7 +348,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		}
 		
 		if(stop) {
-			this.reacMethod.reallocateVehicles(this.stations);
+			this.redistributionMethod.redistributeVehicles(this.stations);
 			this.emptyStationsDuration = new HashMap<>();
 			this.fullStationsDuration = new HashMap<>();
 		}
@@ -381,7 +381,7 @@ public abstract class ControlCenter implements StationObserver, VehicleStateObse
 		}
 		
 		if(stop) {
-			this.reacMethod.reallocateVehicles(this.stations);
+			this.redistributionMethod.redistributeVehicles(this.stations);
 			this.emptyStationsDuration = new HashMap<>();
 			this.fullStationsDuration = new HashMap<>();
 		}
