@@ -197,12 +197,18 @@ Comme on peut le voir plusieurs exception sont lancées, avec une explication cl
 3. l'un des emplacement fourni est null, pouvant entrainer une exception NullPointer dans la suite, mais avoir un emplacement null n'as pas de sens, donc on lance cette exception directement
 4. un véhicule est déjà présent dans l'un des emplacement, cela pourrait crée un conflit entre les véhicules connu par le centre de controles et les véhicules réllement dans les stations
 
+### Un très grand nombre de Mocks
+Beaucoup de Mocks sont présent dans le projet ils servent à:  
+- verifier des appels à des methodes ([exemple dans VehicleTest](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/util/exemple_mock.pdf?ref_type=heads))
+- eviter l'utilisation de classes des fichier sources pour des tests qui ne les concernent pas
+
 ### Couverture basse malgrés tout
 La couverture totale du projet est de 81.6%.  
 Et la couverture des fichiers sources ne sont que de 72.8%.  
 
 Plusieurs raison peuvent expliquer ceci:  
 - Beaucoup de getter/setter ou methode equals n'ont pas été testés.  
+- Le grand nombre de mock pour les tests implique un grand nombre de getter/setter non testés (coverage des test à 89.2%)
 - Une grande partie de la compléxitée du code réside dans des methodes impliquant des appel aux fonction Random. Or tester des fonction impliquant du random s'avère très souvent trop complexe, ou peu représentatif.  
 
 Par manque de temps étant seul pour ce projet, j'ai préférer garder un coverage bas, plûtot qu'augmenter ce coverage au prix de ne plus être représentatif.
