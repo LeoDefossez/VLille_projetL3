@@ -266,8 +266,8 @@ public abstract class ControlCenterTest {
 		this.center.addStation(station);
 		
 		//setting a reallocationMethod to count the use of the method
-		MockReallocationMethod realloc = new MockReallocationMethod();
-		this.center.setReallocationMethod(realloc);
+		MockRedistributionMethod realloc = new MockRedistributionMethod();
+		this.center.setRedistributionMethod(realloc);
 		
 		int count = realloc.count_reallocate;
 		
@@ -304,8 +304,8 @@ public abstract class ControlCenterTest {
 		this.center.addStation(station);
 		
 		//setting a reallocationMethod to count the use of the method
-		MockReallocationMethod realloc = new MockReallocationMethod();
-		this.center.setReallocationMethod(realloc);
+		MockRedistributionMethod realloc = new MockRedistributionMethod();
+		this.center.setRedistributionMethod(realloc);
 				
 		int count = realloc.count_reallocate;
 		

@@ -2,11 +2,11 @@ package Vlille;
 
 import java.util.List;
 
-public class MockReallocationMethod implements RedistributionMethod {
+public class MockRedistributionMethod implements RedistributionMethod {
 	
 	int count_reallocate;
 	
-	public MockReallocationMethod() {
+	public MockRedistributionMethod() {
 		this.count_reallocate = 0;
 	}
 	

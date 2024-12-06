@@ -12,7 +12,7 @@ import Vlille.actor.VehicleEmplacement;
 import Vlille.actor.vehicleEmplacement.abstractEmplacement.MockCounterEmplacement;
 import Vlille.vehicle.MockClassicalVehicle;
 
-public abstract class ReallocationMethodTest {
+public abstract class RedistributionMethodTest {
 	
 	RedistributionMethod method;
 	
