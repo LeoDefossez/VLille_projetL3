@@ -203,12 +203,12 @@ Beaucoup de Mocks sont présent dans le projet ils servent à:
 - eviter l'utilisation de classes des fichier sources pour des tests qui ne les concernent pas
 
 ### Couverture basse malgrés tout
-La couverture totale du projet est de 81.6%.  
-Et la couverture des fichiers sources ne sont que de 72.8%.  
+La couverture totale du projet est de 82.1%.  
+Et la couverture des fichiers sources ne sont que de 73.8%.  
 
 Plusieurs raison peuvent expliquer ceci:  
 - Beaucoup de getter/setter ou methode equals n'ont pas été testés.  
-- Le grand nombre de mock pour les tests implique un grand nombre de getter/setter non testés (coverage des test à 89.2%)
+- Le grand nombre de mock pour les tests implique un grand nombre de getter/setter non testés (coverage des test à 89.3%)
 - Une grande partie de la compléxitée du code réside dans des methodes impliquant des appel aux fonction Random. Or tester des fonction impliquant du random s'avère très souvent trop complexe, ou peu représentatif.  
 
 Par manque de temps étant seul pour ce projet, j'ai préférer garder un coverage bas, plûtot qu'augmenter ce coverage au prix de ne plus être représentatif.
