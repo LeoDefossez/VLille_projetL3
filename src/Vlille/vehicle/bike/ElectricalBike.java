@@ -71,14 +71,6 @@ public class ElectricalBike extends AbstractBike implements ElectricalVehicle {
 		this.battery = Math.min(this.getMaxBattery(),Math.max(battery, 0));
 		this.state.updateBattery();
 	}
-	
-	@Override
-	public boolean equals(Object o) {
-		if(! (o instanceof ElectricalBike)) {
-			return false;
-		}
-		ElectricalBike b = (ElectricalBike) o;
-		return b.getId() == this.getId();
-	}
+
 
 }
