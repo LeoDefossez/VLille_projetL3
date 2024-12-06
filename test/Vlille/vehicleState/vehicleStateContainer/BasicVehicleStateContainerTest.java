@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import Vlille.Vehicle;
+import Vlille.VehicleState;
 import Vlille.vehicle.MockElectricalVehicle;
-import Vlille.vehicleState.VehicleStateContainer;
 import Vlille.vehicleState.VehicleStateContainerTest;
 import Vlille.vehicleState.basicVehicleState.BrokenVehicleState;
 
@@ -14,7 +14,7 @@ public class BasicVehicleStateContainerTest extends VehicleStateContainerTest {
 
 
 	@Override
-	public VehicleStateContainer createContainer() {
+	public VehicleState createVehicleState() {
 		MockElectricalVehicle v = new MockElectricalVehicle();
 		BasicVehicleStateContainer state = new BasicVehicleStateContainer(v);
 		v.setVehicleState(state);

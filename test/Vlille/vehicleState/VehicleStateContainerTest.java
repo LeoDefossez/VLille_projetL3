@@ -9,18 +9,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import Vlille.VehicleStatesTest;
 import Vlille.vehicle.MockElectricalVehicle;
 
-public abstract class VehicleStateContainerTest {
+public abstract class VehicleStateContainerTest extends VehicleStatesTest{
 	
 	protected VehicleStateContainer container;
 	
 	@BeforeEach
 	public void before() {
-		 this.container = this.createContainer();
+		 this.container = (VehicleStateContainer) this.createVehicleState();
 	}
 
-	public abstract VehicleStateContainer createContainer() ;
 	
 	@Test
 	public void testEmptyContainerAreUsables() {

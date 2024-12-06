@@ -2,20 +2,18 @@ package Vlille.vehicleState.electricalVehicleState;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Vlille.VehicleState;
+import Vlille.VehicleStatesTest;
 import Vlille.vehicle.MockElectricalVehicle;
 import Vlille.vehicleState.basicVehicleState.MaintenanceVehicleState;
 
-public class MaintenanceVehicleStateTest {
+public class MaintenanceVehicleStateTest extends VehicleStatesTest{
 
-	private VehicleState state;
-	
-	@BeforeEach
-	public void before() {
-		this.state = new MaintenanceVehicleState(new MockElectricalVehicle()) ;
+	@Override
+	protected VehicleState createVehicleState() {
+		return new MaintenanceVehicleState(new MockElectricalVehicle());
 	}
 	
 	@Test
