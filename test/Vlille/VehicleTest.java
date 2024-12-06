@@ -107,6 +107,13 @@ public abstract class VehicleTest {
 		assertEquals(this.vehicle.getDurability(), 0);
 	}
 	
+	@Test
+	public void testTwoInstanceOfTheSameVehicleHaveDifferentId() {
+		Vehicle v1 = this.createUsableVehicle();
+		Vehicle v2 = this.createUsableVehicle();
+		assertNotEquals(v1.getId(), v2.getId());
+	}
+	
 }
 
 
