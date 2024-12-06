@@ -9,6 +9,11 @@
 [Le sujet 2024](https://www.fil.univ-lille.fr/%7Equinton/coo/projet/vlille.pdf)
 
 
+## rendu final
+[le readme du rendu]  
+[UML final](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_final.pdf?ref_type=heads)
+[UML simplifié]
+
 ## Journal de bord
 
 #### Semaine du 16 au 22 septembre 
@@ -201,3 +206,10 @@ ajouter certaines fonctionnalités :
 
 #### UML Actuel
 - [UML du code actuel](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_6e.png?ref_type=heads)
+
+### semaine du 2 au 8 decembre
+
+#### mise en place du rendu final
+- petites améliorations du programme
+- ecriture du readme de rendu
+- ecriture d'un uml simplifié
