@@ -11,8 +11,8 @@
 
 ## rendu final
 [le readme du rendu]  
-[UML final](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_final.pdf?ref_type=heads)
-[UML simplifié]
+[UML final](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_final.pdf?ref_type=heads)    
+[UML simplifié](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_simplifié.pdf?ref_type=heads) 
 
 ## Journal de bord
 
