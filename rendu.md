@@ -91,24 +91,37 @@ Ce pattern à été appliquer sur deux classes différentes.
 #### observer sur les stations
 Cet observer permet aux station de notifier les classes nécessitant l'information, sur le fait qu'un véhicule ait été louer, ou déposer dans une station.  
 
-Dans notre cas le centre de controle est observeur de ses stations, cela lui permet de savoir quels véhicules sont actuellement louer, et il peut alors en déduire si des vols on était fait. Il utilise aussi ces informations dans le but de compter la durée des emprunts de ces véhicules.  aOn l'utilisera aussi pour la classe simulateur pour display des informations pertienente (simulateur développer dans la partie ["notes particulières"](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/rendu.md?ref_type=heads#notes-particuli%C3%A8res)).  
+Dans notre cas le centre de controle est observeur de ses stations, cela lui permet de savoir quels véhicules sont actuellement louer, et il peut alors en déduire si des vols on était fait. Il utilise aussi ces informations dans le but de compter la durée des emprunts de ces véhicules.  
+On l'utilisera aussi pour la classe simulateur pour display des informations pertienente (simulateur développer dans la partie "notes particulières").  
 
 
+
+#### observer sur les states
+Cet observer permet aux états des véhicules de notifier tout les objets nécessitant l'information sur les changement d'états d'un véhicule.  
+
+Dans notre cas le centre de controle est observeur des états des véhicules, cela lui permet de réagir en conséquence à un changement d'état du véhicule.  
+Par exemple:  
+- Si le véhicule obtient l'état "broken", le centre de controle lui associra un réparateur
+- Si le véhicule obtient l'état "stolen", le centre de controle arrête la prise en charge de celui-ci
+- Si le véhicule obtient l'état "discharged", le centre de controle prendra les mesure nécessaire pour remédier à cet état (ici aucune mesure comme on n'as coder que des emplacement capable de recharger les véhicules, voir "notes particulières")
+- etc...  
+
+On utilise une fois de plus cet observer pour la classe simulateur, permettant un affichage d'informations pertinentes.  
 
 ## principes SOLID
 pricipe -> respect?
-- S 
-- O
-- L
-- I
-- D
+D
 
 ## notes particulièress
+- la classe simulator : utilité + observer pour les display
+
+- emplacement de véhicule
+
 - actor : problème pour le dependency inversion principle -> mis en place pour eviter la duplication du code
-- beaucoup d'exceptions pour verifier les cas imprévus
-- emplacement de véhicules
+- beaucoup d'exceptions pour verifier les cas imprévu
+s
 - une sous classe de rental station pour simplifié la création
 - une sous classe de control center, pour géré différement la distribution des workers
-- la classe simulator : utilité + observer pour les display
+y
 - les displayer 
 - couverture basse -> random
