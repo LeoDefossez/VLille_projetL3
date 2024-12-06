@@ -10,7 +10,7 @@
 
 
 ## rendu final
-[le readme du rendu]  
+[le readme du rendu](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/rendu.md?ref_type=heads)   
 [UML final](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_final.pdf?ref_type=heads)    
 [UML simplifié](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_simplifié.pdf?ref_type=heads) 
 

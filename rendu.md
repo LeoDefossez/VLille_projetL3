@@ -6,7 +6,7 @@
 
 ## UML du projet
 [UML](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_final.pdf?ref_type=heads)  
-[UML simplifié]
+[UML simplifié](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/diapo/Projet_S5_COO_simplifié.pdf?ref_type=heads) 
 
 ## Commandes
 En se plaçant dans le dossier coo-projet:  
