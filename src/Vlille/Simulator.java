@@ -70,14 +70,6 @@ public class Simulator implements StationObserver, VehicleStateObserver {
 	}
 	
 	/**
-	 * Returns the control center that the simulator apply on
-	 * @return the control center that the simulator apply on
-	 */
-	public ControlCenter getControlCenter() {
-		return this.center;
-	}
-	
-	/**
 	 * Returns all vehicle that are currently known to be alone in the stations, and the duration
 	 * Does not uses the verify method, hence the vehicle returned are the last known vehicle to be alone since the last verification
 	 * @return all vehicle that are currently known to be alone in the stations, and the duration
