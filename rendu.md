@@ -12,13 +12,13 @@
 En se plaçant dans le dossier coo-projet:  
 - Pour lancer toutes les commandes:  
 make all  
-- Pour créer la documentation:  
+- Pour créer la documentation (qui se seront retrouvés dans .../coo-projet/docs):  
 make doc  
-- Pour créer le Jar:  
+- Pour créer le Jar (qui se sera retouvé dans .../coo-projet):  
 make Vlille.jar  
-- Pour créer les classes:  
+- Pour créer les classes (qui se seront retrouvés dans .../coo-projet/classes):  
 make cls  
-- Pour créer et excecuter les testes:  
+- Pour créer et excecuter les testes (qui se seront retrouvés dans .../coo-projet/testclasses):  
 make tests  
 - Pour lancer le Jar:  
 make run  
