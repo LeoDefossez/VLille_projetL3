@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 
 import Vlille.actor.worker.MockWorkerCounter;
 import Vlille.vehicleState.MockCounterVehicleState;
-import Vlille.vehicleState.basicVehicleState.StolenVehicleState;
 
 public abstract class VehicleTest {
 	

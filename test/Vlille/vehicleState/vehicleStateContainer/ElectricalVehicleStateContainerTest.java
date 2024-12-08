@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import Vlille.VehicleState;
 import Vlille.vehicle.ElectricalVehicle;
 import Vlille.vehicle.MockElectricalVehicle;
-import Vlille.vehicleState.VehicleStateContainer;
 import Vlille.vehicleState.VehicleStateContainerTest;
 import Vlille.vehicleState.electricalVehicleState.DischargedVehicleState;
 
