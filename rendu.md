@@ -202,7 +202,13 @@ Beaucoup de Mocks sont présent dans le projet ils servent à:
 - verifier des appels à des methodes ([exemple dans VehicleTest](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/util/exemple_mock.pdf?ref_type=heads))
 - eviter l'utilisation de classes des fichier sources pour des tests qui ne les concernent pas
 
+### Beaucoup de classes de testes abstraites
+Pour maximiser la possibilité de créer de nouveau objets pouvants simplement être utilisés dans le programme, un maximum des tests présents dans le programme on étés écrit avec des classes abstraites.  
+
+[Pour illustrer cette exemple](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/util/VehicleTest.pdf?ref_type=heads), cette classe de test est appliquée sur une l'interface vehicle, on la met en place pour s'assurer que l'ensemble des prochain véhicules crée dans le programme soit immédiatement utilisable dans le programme du moment qu'ils vérifient ces testes.
+
 ### Couverture basse malgrés tout
+[Une capture d'écran de la couverture actuelle](https://gitlab-etu.fil.univ-lille.fr/leo.defossez.etu/coo-projet/-/blob/main/util/Coverage.pdf?ref_type=heads)
 La couverture totale du projet est de 82.1%.  
 Et la couverture des fichiers sources ne sont que de 73.8%.  
 
