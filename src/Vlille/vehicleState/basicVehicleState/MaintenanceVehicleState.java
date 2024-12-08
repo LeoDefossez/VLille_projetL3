@@ -7,6 +7,9 @@ import Vlille.Vehicle;
 import Vlille.VehicleStateObserver;
 import Vlille.vehicleState.BasicVehicleState;
 
+/**
+ * MaintenanceVehicleState class
+ */
 public class MaintenanceVehicleState implements BasicVehicleState {
 
 	/**
