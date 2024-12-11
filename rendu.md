@@ -219,6 +219,19 @@ Plusieurs raison peuvent expliquer ceci:
 
 Par manque de temps étant seul pour ce projet, j'ai préférer garder un coverage bas, plûtot qu'augmenter ce coverage au prix de ne plus être représentatif.
 
+### TDD (Test-Driven-Developpment)
+La methode du TDD à été appliquée sur tout le projet, à l'exeption des classes control center et simulator, reposant sur des methodes impliquant trop de random.  
+Normalement le TDD revient aux étapes:  
+1. faire **un** test qui échoue
+2. ecrire de façon minimale, la methode permettant de validé le test
+3. refactor le code
+4. continuer en ajoutant un nouveau test  
+
+Par question de temps, à chaque itérations, au lieu d'écrire un seul test, tout une classe de test était écrite.
+
+
+
+
 ### Mutation testing
 Aucun mutation testing n'as été réalisé par manque de temps.
 
